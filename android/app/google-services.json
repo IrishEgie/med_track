@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1087954210569",
+    "project_id": "medtrack-9e98f",
+    "storage_bucket": "medtrack-9e98f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1087954210569:android:2e99d8e9e8847c0f490dd8",
+        "android_client_info": {
+          "package_name": "com.medtrack.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEnU0iZ1-TAawvsxwtVmQue4o1rOoBY2Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
