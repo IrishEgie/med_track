@@ -1,13 +1,10 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:ui';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart'
     as smooth_page_indicator;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'on_board_model.dart';
 export 'on_board_model.dart';
@@ -19,7 +16,7 @@ class OnBoardWidget extends StatefulWidget {
   State<OnBoardWidget> createState() => _OnBoardWidgetState();
 }
 
-class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
+class _OnBoardWidgetState extends State<OnBoardWidget> {
   late OnBoardModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
@@ -35,6 +32,8 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
         context.pushNamed('Home');
       }
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -45,46 +44,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final route = DebugModalRoute.of(context);
-    if (route != null) {
-      routeObserver.subscribe(this, route);
-    }
-    debugLogGlobalProperty(context);
-  }
-
-  @override
-  void didPopNext() {
-    if (mounted && DebugFlutterFlowModelContext.maybeOf(context) == null) {
-      setState(() => _model.isRouteVisible = true);
-      debugLogWidgetClass(_model);
-    }
-  }
-
-  @override
-  void didPush() {
-    if (mounted && DebugFlutterFlowModelContext.maybeOf(context) == null) {
-      setState(() => _model.isRouteVisible = true);
-      debugLogWidgetClass(_model);
-    }
-  }
-
-  @override
-  void didPop() {
-    _model.isRouteVisible = false;
-  }
-
-  @override
-  void didPushNext() {
-    _model.isRouteVisible = false;
-  }
-
-  @override
   Widget build(BuildContext context) {
-    DebugFlutterFlowModelContext.maybeOf(context)
-        ?.parentModelCallback
-        ?.call(_model);
     context.watch<FFAppState>();
 
     return GestureDetector(
@@ -98,7 +58,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
         body: SafeArea(
           top: true,
           child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+            padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
             child: Column(
               mainAxisSize: MainAxisSize.max,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -106,21 +66,18 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                 Container(
                   width: double.infinity,
                   height: MediaQuery.sizeOf(context).height * 0.8,
-                  decoration: BoxDecoration(),
-                  child: Container(
+                  decoration: const BoxDecoration(),
+                  child: SizedBox(
                     width: double.infinity,
                     height: 500.0,
                     child: Stack(
                       children: [
                         Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 40.0),
                           child: PageView(
                             controller: _model.pageViewController ??=
-                                PageController(initialPage: 0)
-                                  ..addListener(() {
-                                    debugLogWidgetClass(_model);
-                                  }),
+                                PageController(initialPage: 0),
                             scrollDirection: Axis.horizontal,
                             children: [
                               Column(
@@ -128,7 +85,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Align(
-                                    alignment: AlignmentDirectional(0.0, -1.0),
+                                    alignment: const AlignmentDirectional(0.0, -1.0),
                                     child: Text(
                                       FFLocalizations.of(context).getText(
                                         'cp5jniws' /* Welcome to MedTrack! */,
@@ -144,7 +101,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                     ),
                                   ),
                                   Align(
-                                    alignment: AlignmentDirectional(0.0, -1.0),
+                                    alignment: const AlignmentDirectional(0.0, -1.0),
                                     child: Text(
                                       FFLocalizations.of(context).getText(
                                         '6jrp0dvk' /* Track your medications, set re... */,
@@ -162,7 +119,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                   FFButtonWidget(
                                     onPressed: () async {
                                       await _model.pageViewController?.nextPage(
-                                        duration: Duration(milliseconds: 300),
+                                        duration: const Duration(milliseconds: 300),
                                         curve: Curves.ease,
                                       );
                                     },
@@ -171,10 +128,10 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                     ),
                                     options: FFButtonOptions(
                                       height: 40.0,
-                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                      padding: const EdgeInsetsDirectional.fromSTEB(
                                           16.0, 0.0, 16.0, 0.0),
                                       iconPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
+                                          const EdgeInsetsDirectional.fromSTEB(
                                               0.0, 0.0, 0.0, 0.0),
                                       color:
                                           FlutterFlowTheme.of(context).primary,
@@ -189,7 +146,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                       borderRadius: BorderRadius.circular(64.0),
                                     ),
                                   ),
-                                ].divide(SizedBox(height: 16.0)),
+                                ].divide(const SizedBox(height: 16.0)),
                               ),
                               Column(
                                 mainAxisSize: MainAxisSize.max,
@@ -209,7 +166,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                         ),
                                   ),
                                   Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                    padding: const EdgeInsetsDirectional.fromSTEB(
                                         16.0, 0.0, 16.0, 0.0),
                                     child: Text(
                                       FFLocalizations.of(context).getText(
@@ -227,7 +184,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                   FFButtonWidget(
                                     onPressed: () async {
                                       await _model.pageViewController?.nextPage(
-                                        duration: Duration(milliseconds: 300),
+                                        duration: const Duration(milliseconds: 300),
                                         curve: Curves.ease,
                                       );
                                     },
@@ -236,10 +193,10 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                     ),
                                     options: FFButtonOptions(
                                       height: 40.0,
-                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                      padding: const EdgeInsetsDirectional.fromSTEB(
                                           16.0, 0.0, 16.0, 0.0),
                                       iconPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
+                                          const EdgeInsetsDirectional.fromSTEB(
                                               0.0, 0.0, 0.0, 0.0),
                                       color:
                                           FlutterFlowTheme.of(context).primary,
@@ -254,7 +211,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                       borderRadius: BorderRadius.circular(64.0),
                                     ),
                                   ),
-                                ].divide(SizedBox(height: 16.0)),
+                                ].divide(const SizedBox(height: 16.0)),
                               ),
                               Column(
                                 mainAxisSize: MainAxisSize.max,
@@ -289,7 +246,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                   ),
                                   FFButtonWidget(
                                     onPressed: () async {
-                                      context.pushNamed('Home');
+                                      context.goNamed('Home');
 
                                       FFAppState().newSetup = false;
                                       safeSetState(() {});
@@ -299,10 +256,10 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                     ),
                                     options: FFButtonOptions(
                                       height: 40.0,
-                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                      padding: const EdgeInsetsDirectional.fromSTEB(
                                           16.0, 0.0, 16.0, 0.0),
                                       iconPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
+                                          const EdgeInsetsDirectional.fromSTEB(
                                               0.0, 0.0, 0.0, 0.0),
                                       color:
                                           FlutterFlowTheme.of(context).primary,
@@ -317,28 +274,25 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                       borderRadius: BorderRadius.circular(64.0),
                                     ),
                                   ),
-                                ].divide(SizedBox(height: 32.0)),
+                                ].divide(const SizedBox(height: 32.0)),
                               ),
                             ],
                           ),
                         ),
                         Align(
-                          alignment: AlignmentDirectional(0.0, 1.0),
+                          alignment: const AlignmentDirectional(0.0, 1.0),
                           child: Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 16.0),
                             child: smooth_page_indicator.SmoothPageIndicator(
                               controller: _model.pageViewController ??=
-                                  PageController(initialPage: 0)
-                                    ..addListener(() {
-                                      debugLogWidgetClass(_model);
-                                    }),
+                                  PageController(initialPage: 0),
                               count: 3,
                               axisDirection: Axis.horizontal,
                               onDotClicked: (i) async {
                                 await _model.pageViewController!.animateToPage(
                                   i,
-                                  duration: Duration(milliseconds: 500),
+                                  duration: const Duration(milliseconds: 500),
                                   curve: Curves.ease,
                                 );
                                 safeSetState(() {});

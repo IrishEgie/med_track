@@ -1,15 +1,10 @@
-import '/components/header_bar/header_bar_widget.dart';
 import '/components/page_card/page_card_widget.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:ui';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'home_model.dart';
 export 'home_model.dart';
 
@@ -20,7 +15,7 @@ class HomeWidget extends StatefulWidget {
   State<HomeWidget> createState() => _HomeWidgetState();
 }
 
-class _HomeWidgetState extends State<HomeWidget> with RouteAware {
+class _HomeWidgetState extends State<HomeWidget> {
   late HomeModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
@@ -29,6 +24,8 @@ class _HomeWidgetState extends State<HomeWidget> with RouteAware {
   void initState() {
     super.initState();
     _model = createModel(context, () => HomeModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -39,47 +36,7 @@ class _HomeWidgetState extends State<HomeWidget> with RouteAware {
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final route = DebugModalRoute.of(context);
-    if (route != null) {
-      routeObserver.subscribe(this, route);
-    }
-    debugLogGlobalProperty(context);
-  }
-
-  @override
-  void didPopNext() {
-    if (mounted && DebugFlutterFlowModelContext.maybeOf(context) == null) {
-      setState(() => _model.isRouteVisible = true);
-      debugLogWidgetClass(_model);
-    }
-  }
-
-  @override
-  void didPush() {
-    if (mounted && DebugFlutterFlowModelContext.maybeOf(context) == null) {
-      setState(() => _model.isRouteVisible = true);
-      debugLogWidgetClass(_model);
-    }
-  }
-
-  @override
-  void didPop() {
-    _model.isRouteVisible = false;
-  }
-
-  @override
-  void didPushNext() {
-    _model.isRouteVisible = false;
-  }
-
-  @override
   Widget build(BuildContext context) {
-    DebugFlutterFlowModelContext.maybeOf(context)
-        ?.parentModelCallback
-        ?.call(_model);
-
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -88,123 +45,181 @@ class _HomeWidgetState extends State<HomeWidget> with RouteAware {
       child: Scaffold(
         key: scaffoldKey,
         backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
-        floatingActionButton: FloatingActionButton(
-          onPressed: () async {
-            await showDialog(
-              context: context,
-              builder: (alertDialogContext) {
-                return AlertDialog(
-                  title: Text('Oops!'),
-                  content: Text(
-                      'Nothing here yet. Stay tuned for future updates to see what this feature is all about'),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(alertDialogContext),
-                      child: Text('Ok'),
+        appBar: AppBar(
+          backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+          automaticallyImplyLeading: false,
+          title: Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                FFLocalizations.of(context).getText(
+                  'jntalnzt' /* Home */,
+                ),
+                style: FlutterFlowTheme.of(context).headlineSmall.override(
+                      fontFamily: 'Outfit',
+                      letterSpacing: 0.0,
                     ),
-                  ],
-                );
-              },
-            );
-          },
-          backgroundColor: FlutterFlowTheme.of(context).primary,
-          elevation: 8.0,
-          child: Icon(
-            Icons.chat,
-            color: FlutterFlowTheme.of(context).info,
-            size: 24.0,
+              ),
+              FlutterFlowIconButton(
+                borderRadius: 20.0,
+                buttonSize: 40.0,
+                icon: Icon(
+                  Icons.settings_rounded,
+                  color: FlutterFlowTheme.of(context).secondaryText,
+                  size: 24.0,
+                ),
+                onPressed: () async {
+                  context.pushNamed('Settings');
+                },
+              ),
+            ],
           ),
+          actions: const [],
+          centerTitle: false,
+          elevation: 2.0,
         ),
         body: SafeArea(
           top: true,
-          child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
+          child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.max,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                wrapWithModel(
-                  model: _model.headerBarModel,
-                  updateCallback: () => safeSetState(() {}),
-                  child: Builder(builder: (_) {
-                    return DebugFlutterFlowModelContext(
-                      rootModel: _model.rootModel,
-                      child: HeaderBarWidget(),
-                    );
-                  }),
+                Image.asset(
+                  'assets/images/photo-1501747315-124a0eaca060.jpg',
+                  width: double.infinity,
+                  height: MediaQuery.sizeOf(context).height * 0.2,
+                  fit: BoxFit.fitWidth,
                 ),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(16.0),
-                  child: CachedNetworkImage(
-                    fadeInDuration: Duration(milliseconds: 500),
-                    fadeOutDuration: Duration(milliseconds: 500),
-                    imageUrl:
-                        'https://images.unsplash.com/photo-1501747315-124a0eaca060?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHNlYXJjaHwyMnx8Y2FyZXxlbnwwfHx8fDE3MzgxMzIxMjV8MA&ixlib=rb-4.0.3&q=80&w=1080',
-                    width: double.infinity,
-                    height: MediaQuery.sizeOf(context).height * 0.3,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                Text(
-                  FFLocalizations.of(context).getText(
-                    'c3m9rhi3' /* How are you feeling today? */,
-                  ),
-                  style: FlutterFlowTheme.of(context).displayMedium.override(
-                        fontFamily: 'Outfit',
-                        letterSpacing: 0.0,
-                        fontWeight: FontWeight.bold,
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      Text(
+                        FFLocalizations.of(context).getText(
+                          'c3m9rhi3' /* How are you feeling today? */,
+                        ),
+                        textAlign: TextAlign.center,
+                        style:
+                            FlutterFlowTheme.of(context).displaySmall.override(
+                                  fontFamily: 'Outfit',
+                                  letterSpacing: 0.0,
+                                ),
                       ),
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
-                        context.pushNamed('Med');
-                      },
-                      child: wrapWithModel(
-                        model: _model.pageCardModel1,
-                        updateCallback: () => safeSetState(() {}),
-                        child: Builder(builder: (_) {
-                          return DebugFlutterFlowModelContext(
-                            rootModel: _model.rootModel,
-                            child: PageCardWidget(
-                              fillColor: FlutterFlowTheme.of(context).primary,
-                              cardIcon: FaIcon(
-                                FontAwesomeIcons.heartbeat,
-                                size: 48.0,
+                      Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          InkWell(
+                            splashColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () async {
+                              context.pushNamed('Med');
+                            },
+                            child: wrapWithModel(
+                              model: _model.pageCardModel1,
+                              updateCallback: () => safeSetState(() {}),
+                              child: const PageCardWidget(
+                                cardIcon: FaIcon(
+                                  FontAwesomeIcons.heartbeat,
+                                  size: 36.0,
+                                ),
+                                cardTitle: 'Meds',
                               ),
-                              cardTitle: 'Meds',
                             ),
-                          );
-                        }),
-                      ),
-                    ),
-                    wrapWithModel(
-                      model: _model.pageCardModel2,
-                      updateCallback: () => safeSetState(() {}),
-                      child: Builder(builder: (_) {
-                        return DebugFlutterFlowModelContext(
-                          rootModel: _model.rootModel,
-                          child: PageCardWidget(
-                            fillColor: FlutterFlowTheme.of(context).primary,
-                            cardIcon: Icon(
-                              Icons.call_rounded,
-                              size: 48.0,
-                            ),
-                            cardTitle: 'Call 911',
                           ),
-                        );
-                      }),
-                    ),
-                  ].divide(SizedBox(width: 8.0)),
+                          wrapWithModel(
+                            model: _model.pageCardModel2,
+                            updateCallback: () => safeSetState(() {}),
+                            child: const PageCardWidget(
+                              cardIcon: Icon(
+                                Icons.chat_rounded,
+                                size: 36.0,
+                              ),
+                              cardTitle: 'Ask a question',
+                            ),
+                          ),
+                        ].divide(const SizedBox(width: 8.0)),
+                      ),
+                      Align(
+                        alignment: const AlignmentDirectional(-1.0, 0.0),
+                        child: Text(
+                          FFLocalizations.of(context).getText(
+                            'm0ah3p8k' /* Emergency contacts */,
+                          ),
+                          textAlign: TextAlign.center,
+                          style:
+                              FlutterFlowTheme.of(context).labelLarge.override(
+                                    fontFamily: 'Manrope',
+                                    letterSpacing: 0.0,
+                                  ),
+                        ),
+                      ),
+                      Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          InkWell(
+                            splashColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () async {
+                              context.pushNamed('Emergency');
+                            },
+                            child: wrapWithModel(
+                              model: _model.pageCardModel3,
+                              updateCallback: () => safeSetState(() {}),
+                              child: const PageCardWidget(
+                                cardIcon: Icon(
+                                  Icons.contact_phone_outlined,
+                                  size: 36.0,
+                                ),
+                                cardTitle: 'Emergency\nContacts',
+                              ),
+                            ),
+                          ),
+                          InkWell(
+                            splashColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () async {
+                              await launchUrl(Uri(
+                                scheme: 'tel',
+                                path: '911',
+                              ));
+                            },
+                            child: wrapWithModel(
+                              model: _model.pageCardModel4,
+                              updateCallback: () => safeSetState(() {}),
+                              child: const PageCardWidget(
+                                cardIcon: Icon(
+                                  Icons.call_rounded,
+                                  size: 36.0,
+                                ),
+                                cardTitle: 'Call 911',
+                              ),
+                            ),
+                          ),
+                        ].divide(const SizedBox(width: 8.0)),
+                      ),
+                      Container(
+                        width: double.infinity,
+                        height: 100.0,
+                        decoration: BoxDecoration(
+                          color:
+                              FlutterFlowTheme.of(context).secondaryBackground,
+                        ),
+                      ),
+                    ].divide(const SizedBox(height: 16.0)),
+                  ),
                 ),
-              ].divide(SizedBox(height: 16.0)),
+              ].divide(const SizedBox(height: 16.0)),
             ),
           ),
         ),

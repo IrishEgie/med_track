@@ -1,19 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:go_router/go_router.dart';
-import 'package:page_transition/page_transition.dart';
 import 'package:provider/provider.dart';
-import '/backend/backend.dart';
 
 import '/index.dart';
 import '/main.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/lat_lng.dart';
-import '/flutter_flow/place.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'serialization_util.dart';
 
 export 'package:go_router/go_router.dart';
 export 'serialization_util.dart';
@@ -21,17 +13,6 @@ export 'serialization_util.dart';
 const kTransitionInfoKey = '__transition_info__';
 
 GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
-
-const debugRouteLinkMap = {
-  '/home':
-      'https://app.flutterflow.io/project/med-track-k207uy?tab=uiBuilder&page=Home',
-  '/med':
-      'https://app.flutterflow.io/project/med-track-k207uy?tab=uiBuilder&page=Med',
-  '/edu':
-      'https://app.flutterflow.io/project/med-track-k207uy?tab=uiBuilder&page=Edu',
-  '/onBoard':
-      'https://app.flutterflow.io/project/med-track-k207uy?tab=uiBuilder&page=OnBoard'
-};
 
 class AppStateNotifier extends ChangeNotifier {
   AppStateNotifier._();
@@ -52,19 +33,19 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       debugLogDiagnostics: true,
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
-      errorBuilder: (context, state) => OnBoardWidget(),
+      errorBuilder: (context, state) => const OnBoardWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
-          builder: (context, _) => OnBoardWidget(),
+          builder: (context, _) => const OnBoardWidget(),
         ),
         FFRoute(
           name: 'Home',
           path: '/home',
           builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Home')
-              : NavBarPage(
+              ? const NavBarPage(initialPage: 'Home')
+              : const NavBarPage(
                   initialPage: 'Home',
                   page: HomeWidget(),
                 ),
@@ -73,8 +54,8 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: 'Med',
           path: '/med',
           builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Med')
-              : NavBarPage(
+              ? const NavBarPage(initialPage: 'Med')
+              : const NavBarPage(
                   initialPage: 'Med',
                   page: MedWidget(),
                 ),
@@ -83,15 +64,48 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: 'Edu',
           path: '/edu',
           builder: (context, params) =>
-              params.isEmpty ? NavBarPage(initialPage: 'Edu') : EduWidget(),
+              params.isEmpty ? const NavBarPage(initialPage: 'Edu') : const EduWidget(),
         ),
         FFRoute(
           name: 'OnBoard',
           path: '/onBoard',
-          builder: (context, params) => OnBoardWidget(),
+          builder: (context, params) => const OnBoardWidget(),
+        ),
+        FFRoute(
+          name: 'Welcome',
+          path: '/welcome',
+          builder: (context, params) => const NavBarPage(
+            initialPage: '',
+            page: WelcomeWidget(),
+          ),
+        ),
+        FFRoute(
+          name: 'Articles',
+          path: '/articles',
+          builder: (context, params) => const NavBarPage(
+            initialPage: '',
+            page: ArticlesWidget(),
+          ),
+        ),
+        FFRoute(
+          name: 'Settings',
+          path: '/settings',
+          builder: (context, params) => const SettingsWidget(),
+        ),
+        FFRoute(
+          name: 'Intro',
+          path: '/Info',
+          builder: (context, params) => const NavBarPage(
+            initialPage: '',
+            page: IntroWidget(),
+          ),
+        ),
+        FFRoute(
+          name: 'Emergency',
+          path: '/emergency',
+          builder: (context, params) => const EmergencyWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
-      observers: [routeObserver],
     );
 
 extension NavParamExtensions on Map<String, String?> {
@@ -255,7 +269,7 @@ class TransitionInfo {
   final Duration duration;
   final Alignment? alignment;
 
-  static TransitionInfo appDefault() => TransitionInfo(hasTransition: false);
+  static TransitionInfo appDefault() => const TransitionInfo(hasTransition: false);
 }
 
 class RootPageContext {
