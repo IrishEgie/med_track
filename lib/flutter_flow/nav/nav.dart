@@ -104,6 +104,27 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: 'Emergency',
           path: '/emergency',
           builder: (context, params) => const EmergencyWidget(),
+        ),
+        FFRoute(
+          name: 'ReadArticl',
+          path: '/readArticl',
+          builder: (context, params) => NavBarPage(
+            initialPage: '',
+            page: ReadArticlWidget(
+              articleImage: params.getParam(
+                'articleImage',
+                ParamType.String,
+              ),
+              articleBodyMD: params.getParam(
+                'articleBodyMD',
+                ParamType.String,
+              ),
+              articleTitle: params.getParam(
+                'articleTitle',
+                ParamType.String,
+              ),
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

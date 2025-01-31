@@ -58,8 +58,8 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
               color: FlutterFlowTheme.of(context).primaryText,
               size: 30.0,
             ),
-            onPressed: () {
-              print('IconButton pressed ...');
+            onPressed: () async {
+              context.safePop();
             },
           ),
           title: Text(
@@ -421,26 +421,34 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                   Column(
                     mainAxisSize: MainAxisSize.max,
                     children: [
-                      Text(
-                        FFLocalizations.of(context).getText(
-                          'l18q7c13' /* Would you like to add a new Co... */,
+                      Align(
+                        alignment: const AlignmentDirectional(-1.0, 0.0),
+                        child: Text(
+                          FFLocalizations.of(context).getText(
+                            'l18q7c13' /* Would you like to add a new Co... */,
+                          ),
+                          textAlign: TextAlign.center,
+                          style:
+                              FlutterFlowTheme.of(context).labelLarge.override(
+                                    fontFamily: 'Manrope',
+                                    letterSpacing: 0.0,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                         ),
-                        textAlign: TextAlign.center,
-                        style:
-                            FlutterFlowTheme.of(context).labelMedium.override(
-                                  fontFamily: 'Manrope',
-                                  letterSpacing: 0.0,
-                                ),
                       ),
-                      Text(
-                        FFLocalizations.of(context).getText(
-                          'aaqggsjj' /* Seems like you do not have any... */,
+                      Align(
+                        alignment: const AlignmentDirectional(-1.0, 0.0),
+                        child: Text(
+                          FFLocalizations.of(context).getText(
+                            'aaqggsjj' /* Seems like you do not have any... */,
+                          ),
+                          textAlign: TextAlign.center,
+                          style:
+                              FlutterFlowTheme.of(context).labelSmall.override(
+                                    fontFamily: 'Manrope',
+                                    letterSpacing: 0.0,
+                                  ),
                         ),
-                        textAlign: TextAlign.center,
-                        style: FlutterFlowTheme.of(context).labelSmall.override(
-                              fontFamily: 'Manrope',
-                              letterSpacing: 0.0,
-                            ),
                       ),
                     ],
                   ),

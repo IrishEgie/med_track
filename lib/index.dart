@@ -8,4 +8,7 @@ export '/pages/subpages/articles/articles/articles_widget.dart'
     show ArticlesWidget;
 export '/pages/subpages/settings/settings_widget.dart' show SettingsWidget;
 export '/pages/subpages/intro/intro_widget.dart' show IntroWidget;
-export '/emergency/emergency_widget.dart' show EmergencyWidget;
+export '/pages/subpages/emergencies/emergency/emergency_widget.dart'
+    show EmergencyWidget;
+export '/pages/subpages/articles/read_articl/read_articl_widget.dart'
+    show ReadArticlWidget;

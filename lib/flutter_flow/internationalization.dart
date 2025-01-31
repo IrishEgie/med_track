@@ -258,11 +258,14 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': ' Glow Up: Taking Care of Your Skin',
       'tl': 'Glow Up: Pangangalaga sa Iyong Balat',
     },
-    'x25u8qia': {
+    'a8ppbcup': {
       'en':
-          '### **1. Glow Up: Taking Care of Your Skin**  \nYour skin is your body’s largest organ and deserves some TLC! Start by staying hydrated—drink at least 8 glasses of water daily. Incorporate a balanced diet rich in antioxidants, such as berries, spinach, and nuts, to combat free radicals and promote healthy skin. \n\nDon’t forget sunscreen (SPF 30 or higher) to protect against harmful UV rays, even on cloudy days. \n\nFor a natural remedy, try applying aloe vera gel to soothe irritation or honey as a gentle moisturizer. \n\nRegular exfoliation (1-2 times a week) can also help remove dead skin cells and reveal a brighter complexion. Remember, consistency is key to achieving that healthy, radiant glow!  \n',
-      'tl':
-          '### **4. Muscle Mastery: Pagbuo at Pagpapanatili ng Lakas**  \nAng malalakas na kalamnan ay mahalaga para sa pangkalahatang kalusugan at kadaliang kumilos. \n\nIsama ang mga pagsasanay sa lakas tulad ng weightlifting, resistance band, o bodyweight exercises (hal., push-up, squats) sa iyong routine nang hindi bababa sa 2-3 beses sa isang linggo. \n\nAng mga pagkaing mayaman sa protina tulad ng mga itlog, lean meat, beans, at lentils ay mahalaga para sa pagkumpuni at paglaki ng kalamnan. Para sa paggaling, tiyaking nakakakuha ka ng sapat na tulog at manatiling hydrated. \n\nAng pag-stretch pagkatapos ng pag-eehersisyo ay maaaring makatulong na maiwasan ang pananakit at mapabuti ang kakayahang umangkop. \n\nKung nakakaranas ka ng pananakit ng kalamnan, ang isang mainit na paliguan o banayad na masahe ay maaaring makapagbigay ng ginhawa. Tandaan, ang pahinga at wastong nutrisyon ay kasinghalaga ng pag-eehersisyo mismo!',
+          '### **1. Glow Up: Taking Care of Your Skin**  Your skin is your body’s largest organ and deserves some TLC! Start by staying hydrated—drink at least 8 glasses of water daily. Incorporate a balanced diet rich in antioxidants, such as berries, spinach, and nuts, to combat free radicals and promote healthy skin. Don’t forget sunscreen (SPF 30 or higher) to protect against harmful UV rays, even on cloudy days. For a natural remedy, try applying aloe vera gel to soothe irritation or honey as a gentle moisturizer. Regular exfoliation (1-2 times a week) can also help remove dead skin cells and reveal a brighter complexion. Remember, consistency is key to achieving that healthy, radiant glow!  ',
+      'tl': '',
+    },
+    'cy0ftjrn': {
+      'en': 'Glow Up: Taking Care of Your Skin',
+      'tl': '',
     },
     'l6y4xcap': {
       'en': 'Heart Matters: Boosting Your Cardiovascular Health',
@@ -271,8 +274,11 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'ug6u0xy1': {
       'en':
           '### **2. Heart Matters: Boosting Your Cardiovascular Health**  \nYour heart works hard, so show it some love! \n\nRegular cardio exercises like brisk walking, jogging, or cycling can improve circulation and strengthen your heart. \n\nPair this with a diet low in saturated fats and high in omega-3s, found in foods like salmon, walnuts, and flaxseeds. Incorporate garlic into your meals, as it’s known to support heart health by reducing blood pressure and cholesterol. \n\nAdditionally, deep breathing exercises or yoga can help reduce stress, which is crucial for maintaining a healthy heart. \n\nDon’t forget to monitor your blood pressure regularly and consult your doctor for personalized advice.  \n',
-      'tl':
-          '### **4. Muscle Mastery: Pagbuo at Pagpapanatili ng Lakas**  \nAng malalakas na kalamnan ay mahalaga para sa pangkalahatang kalusugan at kadaliang kumilos. \n\nIsama ang mga pagsasanay sa lakas tulad ng weightlifting, resistance band, o bodyweight exercises (hal., push-up, squats) sa iyong routine nang hindi bababa sa 2-3 beses sa isang linggo. \n\nAng mga pagkaing mayaman sa protina tulad ng mga itlog, lean meat, beans, at lentils ay mahalaga para sa pagkumpuni at paglaki ng kalamnan. Para sa paggaling, tiyaking nakakakuha ka ng sapat na tulog at manatiling hydrated. \n\nAng pag-stretch pagkatapos ng pag-eehersisyo ay maaaring makatulong na maiwasan ang pananakit at mapabuti ang kakayahang umangkop. \n\nKung nakakaranas ka ng pananakit ng kalamnan, ang isang mainit na paliguan o banayad na masahe ay maaaring makapagbigay ng ginhawa. Tandaan, ang pahinga at wastong nutrisyon ay kasinghalaga ng pag-eehersisyo mismo!',
+      'tl': '',
+    },
+    'n90koa8k': {
+      'en': 'Heart Matters: Boosting Your Cardiovascular Health',
+      'tl': '',
     },
     'q9a159ct': {
       'en': 'Joint Joy: Keeping Your Joints Healthy',
@@ -282,8 +288,11 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     '6zh70dvg': {
       'en':
           '### **3. Joint Joy: Keeping Your Joints Healthy**  \nJoints are the unsung heroes of movement, so keep them in top shape! \n\nLow-impact exercises like swimming, yoga, or tai chi can improve flexibility and reduce stiffness. \n\nIncorporate anti-inflammatory foods like turmeric, ginger, and leafy greens into your diet to support joint health. For natural relief, try warm compresses or Epsom salt baths to ease discomfort and improve mobility. Stretching daily can also help maintain joint flexibility and prevent injuries. \n\nIf you experience persistent pain, consult a healthcare professional for tailored recommendations.  \n',
-      'tl':
-          '### **4. Muscle Mastery: Pagbuo at Pagpapanatili ng Lakas**  \nAng malalakas na kalamnan ay mahalaga para sa pangkalahatang kalusugan at kadaliang kumilos. \n\nIsama ang mga pagsasanay sa lakas tulad ng weightlifting, resistance band, o bodyweight exercises (hal., push-up, squats) sa iyong routine nang hindi bababa sa 2-3 beses sa isang linggo. \n\nAng mga pagkaing mayaman sa protina tulad ng mga itlog, lean meat, beans, at lentils ay mahalaga para sa pagkumpuni at paglaki ng kalamnan. Para sa paggaling, tiyaking nakakakuha ka ng sapat na tulog at manatiling hydrated. \n\nAng pag-stretch pagkatapos ng pag-eehersisyo ay maaaring makatulong na maiwasan ang pananakit at mapabuti ang kakayahang umangkop. \n\nKung nakakaranas ka ng pananakit ng kalamnan, ang isang mainit na paliguan o banayad na masahe ay maaaring makapagbigay ng ginhawa. Tandaan, ang pahinga at wastong nutrisyon ay kasinghalaga ng pag-eehersisyo mismo!',
+      'tl': '',
+    },
+    '61r35ved': {
+      'en': 'Joint Joy: Keeping Your Joints Healthy',
+      'tl': '',
     },
     'a1286pbc': {
       'en': 'Muscle Mastery: Building and Maintaining Strength',
@@ -292,8 +301,11 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     '3vkatgb8': {
       'en':
           '### **4. Muscle Mastery: Building and Maintaining Strength**  \nStrong muscles are essential for overall health and mobility. \n\nIncorporate strength training exercises like weightlifting, resistance bands, or bodyweight exercises (e.g., push-ups, squats) into your routine at least 2-3 times a week. \n\nProtein-rich foods like eggs, lean meat, beans, and lentils are crucial for muscle repair and growth. For recovery, ensure you’re getting enough sleep and staying hydrated. \n\nStretching after workouts can help prevent soreness and improve flexibility. \n\nIf you experience muscle pain, a warm bath or gentle massage can provide relief. Remember, rest and proper nutrition are just as important as the workout itself!  \n',
-      'tl':
-          '### **4. Muscle Mastery: Pagbuo at Pagpapanatili ng Lakas**  \nAng malalakas na kalamnan ay mahalaga para sa pangkalahatang kalusugan at kadaliang kumilos. \n\nIsama ang mga pagsasanay sa lakas tulad ng weightlifting, resistance band, o bodyweight exercises (hal., push-up, squats) sa iyong routine nang hindi bababa sa 2-3 beses sa isang linggo. \n\nAng mga pagkaing mayaman sa protina tulad ng mga itlog, lean meat, beans, at lentils ay mahalaga para sa pagkumpuni at paglaki ng kalamnan. Para sa paggaling, tiyaking nakakakuha ka ng sapat na tulog at manatiling hydrated. \n\nAng pag-stretch pagkatapos ng pag-eehersisyo ay maaaring makatulong na maiwasan ang pananakit at mapabuti ang kakayahang umangkop. \n\nKung nakakaranas ka ng pananakit ng kalamnan, ang isang mainit na paliguan o banayad na masahe ay maaaring makapagbigay ng ginhawa. Tandaan, ang pahinga at wastong nutrisyon ay kasinghalaga ng pag-eehersisyo mismo!',
+      'tl': '',
+    },
+    '9ssvwrk7': {
+      'en': 'Muscle Mastery: Building and Maintaining Strength',
+      'tl': '',
     },
     'wfh0y58j': {
       'en': 'Articles',
@@ -441,6 +453,13 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'tl': '',
     },
   },
+  // ReadArticl
+  {
+    'hwrjebw5': {
+      'en': 'Home',
+      'tl': 'Bahay',
+    },
+  },
   // AuthUserInfoForm
   {
     'vbi3yjm2': {
@@ -506,25 +525,113 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Dosage',
       'tl': 'Dosis',
     },
+    '282vv7tl': {
+      'en': 'pill(s)',
+      'tl': '',
+    },
     'x0ot7tz7': {
       'en': 'Unit',
       'tl': 'Yunit',
     },
     'w9mrmled': {
-      'en': 'Search...',
+      'en': 'Search unit ...',
       'tl': 'Hanapin...',
     },
     'vwms9pz8': {
-      'en': 'Option 1',
+      'en': 'IU',
       'tl': 'Opsyon 1',
     },
     '8smznu1q': {
-      'en': 'Option 2',
+      'en': 'ampoule(s)',
       'tl': 'Opsyon 2',
     },
     'o02j1wkl': {
-      'en': 'Option 3',
+      'en': 'capsule(s)',
       'tl': 'Opsyon 3',
+    },
+    'f60vpg5d': {
+      'en': 'drop(s)',
+      'tl': '',
+    },
+    'li92vn42': {
+      'en': 'gram(s)',
+      'tl': '',
+    },
+    'tigatge9': {
+      'en': 'injection(s)',
+      'tl': '',
+    },
+    'k9jg7ooe': {
+      'en': 'miligram(s)',
+      'tl': '',
+    },
+    '6jnz9ii3': {
+      'en': 'milliliter(s)',
+      'tl': '',
+    },
+    'l7p2sj5f': {
+      'en': 'mm',
+      'tl': '',
+    },
+    'c3hie01x': {
+      'en': 'packet(s)',
+      'tl': '',
+    },
+    '9riag6w4': {
+      'en': 'patch(es)',
+      'tl': '',
+    },
+    'hyehbkow': {
+      'en': 'piece(s)',
+      'tl': '',
+    },
+    'asd1wlxt': {
+      'en': 'pill(s)',
+      'tl': '',
+    },
+    '404ref3l': {
+      'en': 'portion(s)',
+      'tl': '',
+    },
+    's32vgtpg': {
+      'en': 'puff(s)',
+      'tl': '',
+    },
+    'jkun9znc': {
+      'en': 'spray(s)',
+      'tl': '',
+    },
+    '2xymbr12': {
+      'en': 'suppository(ies)',
+      'tl': '',
+    },
+    'cdak5ev9': {
+      'en': 'tablespoon(s)',
+      'tl': '',
+    },
+    'iht2stf5': {
+      'en': 'teaspoon(s)',
+      'tl': '',
+    },
+    'e63ax9d3': {
+      'en': 'unit(s)',
+      'tl': '',
+    },
+    'ltkmvnc5': {
+      'en': 'vaginal capsule(s)',
+      'tl': '',
+    },
+    'afu6t81n': {
+      'en': 'vaginal suppository(ies)',
+      'tl': '',
+    },
+    'cxuqkazn': {
+      'en': 'vaginal tablet(s)',
+      'tl': '',
+    },
+    'qhxat5j7': {
+      'en': 'μg',
+      'tl': '',
     },
     '5xf92ffl': {
       'en': 'Reminder Time',
@@ -554,6 +661,10 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'On demand',
       'tl': 'On demand',
     },
+    '1wfuwc3y': {
+      'en': 'More options please 🤗',
+      'tl': '',
+    },
     '553n428r': {
       'en': 'Interval',
       'tl': 'Pagitan',
@@ -562,44 +673,25 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'e.g. once every day, or every 4 hours',
       'tl': 'hal. isang beses bawat araw, o bawat 4 na oras',
     },
-    'y4co6ykw': {
-      'en': 'Next',
-      'tl': 'Susunod',
-    },
-    '4w4l5dq6': {
+    'ielir52y': {
       'en': '',
       'tl': '',
     },
-    'o5n5a6g4': {
+    'uy447gih': {
       'en': 'When would you like to be reminded?',
       'tl': 'Kailan mo gustong mapaalalahanan?',
     },
-    'gve2j7s3': {
+    'jbk9o4ga': {
       'en': 'Time',
       'tl': 'Oras',
     },
-    'a059g70o': {
+    'wy92ttj6': {
       'en': 'Time',
       'tl': 'Oras',
     },
-    'a4g1rcsc': {
-      'en': 'Dose',
-      'tl': 'Dosis',
-    },
-    'r0czx7z4': {
-      'en': 'Dose',
-      'tl': 'Dosis',
-    },
-    'pi6teoe6': {
+    'y4co6ykw': {
       'en': 'Save',
-      'tl': 'I-save',
-    },
-  },
-  // HeaderBar
-  {
-    'u2w8xnas': {
-      'en': 'Hello, John!',
-      'tl': '',
+      'tl': 'Susunod',
     },
   },
   // counter
@@ -620,18 +712,26 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   // SchedCard
   {
     '28j222uw': {
-      'en': 'Remind every',
+      'en': 'Remind every (hrs)',
       'tl': '',
     },
-    '50dyhkue': {
+    '7g3l4623': {
+      'en': 'Select...',
+      'tl': '',
+    },
+    'sqouhnat': {
+      'en': 'Search...',
+      'tl': '',
+    },
+    'jxauqhm1': {
       'en': 'Option 1',
       'tl': '',
     },
-    'pou8syug': {
+    'u1zuxh0r': {
       'en': 'Option 2',
       'tl': '',
     },
-    'ey1cmbcf': {
+    '28xbp3ut': {
       'en': 'Option 3',
       'tl': '',
     },
@@ -645,13 +745,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     '6kvezd7f': {
       'en': '[Medicine intake time]',
       'tl': '[Tagal ng pag-inom ng gamot]',
-    },
-  },
-  // ReadArticle
-  {
-    'moicga4i': {
-      'en': 'Close',
-      'tl': 'Isara',
     },
   },
   // Miscellaneous

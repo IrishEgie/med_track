@@ -5,6 +5,10 @@ import 'med_ask_widget.dart' show MedAskWidget;
 import 'package:flutter/material.dart';
 
 class MedAskModel extends FlutterFlowModel<MedAskWidget> {
+  ///  Local state fields for this component.
+
+  bool? isMoreOptions = false;
+
   ///  State fields for stateful widgets in this component.
 
   // State field(s) for PageView widget.
@@ -32,7 +36,6 @@ class MedAskModel extends FlutterFlowModel<MedAskWidget> {
   // Model for SchedCard component.
   late SchedCardModel schedCardModel;
   DateTime? datePicked2;
-  DateTime? datePicked3;
 
   @override
   void initState(BuildContext context) {

@@ -1,8 +1,10 @@
-import '/flutter_flow/flutter_flow_choice_chips.dart';
+import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'sched_card_model.dart';
 export 'sched_card_model.dart';
 
@@ -11,12 +13,10 @@ class SchedCardWidget extends StatefulWidget {
     super.key,
     required this.sched,
     required this.schedSub,
-    this.options,
   });
 
   final String? sched;
   final String? schedSub;
-  final List<String>? options;
 
   @override
   State<SchedCardWidget> createState() => _SchedCardWidgetState();
@@ -49,6 +49,8 @@ class _SchedCardWidgetState extends State<SchedCardWidget> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<FFAppState>();
+
     return Container(
       decoration: BoxDecoration(
         color: FlutterFlowTheme.of(context).secondaryBackground,
@@ -107,58 +109,57 @@ class _SchedCardWidgetState extends State<SchedCardWidget> {
               thickness: 2.0,
               color: FlutterFlowTheme.of(context).alternate,
             ),
-            Text(
-              FFLocalizations.of(context).getText(
-                '28j222uw' /* Remind every */,
-              ),
-              style: FlutterFlowTheme.of(context).bodyMedium.override(
-                    fontFamily: 'Manrope',
-                    letterSpacing: 0.0,
+            Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  FFLocalizations.of(context).getText(
+                    '28j222uw' /* Remind every (hrs) */,
                   ),
-            ),
-            if (widget.options != null && (widget.options)!.isNotEmpty)
-              Container(
-                child: FlutterFlowChoiceChips(
-                  options:
-                      widget.options!.map((label) => ChipData(label)).toList(),
-                  onChanged: (val) => safeSetState(
-                      () => _model.choiceChipsValue = val?.firstOrNull),
-                  selectedChipStyle: ChipStyle(
-                    backgroundColor: FlutterFlowTheme.of(context).primary,
-                    textStyle: FlutterFlowTheme.of(context).bodyMedium.override(
-                          fontFamily: 'Manrope',
-                          color: FlutterFlowTheme.of(context).info,
-                          letterSpacing: 0.0,
-                        ),
-                    iconColor: FlutterFlowTheme.of(context).info,
-                    iconSize: 16.0,
-                    elevation: 0.0,
-                    borderRadius: BorderRadius.circular(8.0),
-                  ),
-                  unselectedChipStyle: ChipStyle(
-                    backgroundColor:
-                        FlutterFlowTheme.of(context).secondaryBackground,
-                    textStyle: FlutterFlowTheme.of(context).bodyMedium.override(
-                          fontFamily: 'Manrope',
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          letterSpacing: 0.0,
-                        ),
-                    iconColor: FlutterFlowTheme.of(context).secondaryText,
-                    iconSize: 16.0,
-                    elevation: 0.0,
-                    borderRadius: BorderRadius.circular(8.0),
-                  ),
-                  chipSpacing: 8.0,
-                  rowSpacing: 8.0,
-                  multiselect: false,
-                  alignment: WrapAlignment.start,
-                  controller: _model.choiceChipsValueController ??=
-                      FormFieldController<List<String>>(
-                    [],
-                  ),
-                  wrapped: true,
+                  style: FlutterFlowTheme.of(context).bodyMedium.override(
+                        fontFamily: 'Manrope',
+                        letterSpacing: 0.0,
+                      ),
                 ),
-              ),
+                Container(
+                  decoration: const BoxDecoration(),
+                  child: FlutterFlowDropDown<String>(
+                    controller: _model.dropDownValueController ??=
+                        FormFieldController<String>(null),
+                    options: functions.convertDoubleToString(
+                        FFAppState().Intervals.toList())!,
+                    onChanged: (val) =>
+                        safeSetState(() => _model.dropDownValue = val),
+                    width: 150.0,
+                    height: 40.0,
+                    textStyle: FlutterFlowTheme.of(context).bodyMedium.override(
+                          fontFamily: 'Manrope',
+                          letterSpacing: 0.0,
+                        ),
+                    hintText: FFLocalizations.of(context).getText(
+                      '7g3l4623' /* Select... */,
+                    ),
+                    icon: Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      color: FlutterFlowTheme.of(context).secondaryText,
+                      size: 24.0,
+                    ),
+                    fillColor: FlutterFlowTheme.of(context).secondaryBackground,
+                    elevation: 2.0,
+                    borderColor: Colors.transparent,
+                    borderWidth: 0.0,
+                    borderRadius: 8.0,
+                    margin:
+                        const EdgeInsetsDirectional.fromSTEB(12.0, 0.0, 12.0, 0.0),
+                    hidesUnderline: true,
+                    isOverButton: false,
+                    isSearchable: false,
+                    isMultiSelect: false,
+                  ),
+                ),
+              ],
+            ),
           ].divide(const SizedBox(height: 8.0)),
         ),
       ),

@@ -132,15 +132,40 @@ class _HomeWidgetState extends State<HomeWidget> {
                               ),
                             ),
                           ),
-                          wrapWithModel(
-                            model: _model.pageCardModel2,
-                            updateCallback: () => safeSetState(() {}),
-                            child: const PageCardWidget(
-                              cardIcon: Icon(
-                                Icons.chat_rounded,
-                                size: 36.0,
+                          InkWell(
+                            splashColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () async {
+                              await showDialog(
+                                context: context,
+                                builder: (alertDialogContext) {
+                                  return AlertDialog(
+                                    title: const Text('Oops!'),
+                                    content: const Text(
+                                        'Nothing here yet. Stay tuned for future updates to see what this feature is all about'),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.pop(alertDialogContext),
+                                        child: const Text('Ok'),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              );
+                            },
+                            child: wrapWithModel(
+                              model: _model.pageCardModel2,
+                              updateCallback: () => safeSetState(() {}),
+                              child: const PageCardWidget(
+                                cardIcon: Icon(
+                                  Icons.chat_rounded,
+                                  size: 36.0,
+                                ),
+                                cardTitle: 'Ask a question',
                               ),
-                              cardTitle: 'Ask a question',
                             ),
                           ),
                         ].divide(const SizedBox(width: 8.0)),
@@ -211,10 +236,7 @@ class _HomeWidgetState extends State<HomeWidget> {
                       Container(
                         width: double.infinity,
                         height: 100.0,
-                        decoration: BoxDecoration(
-                          color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
-                        ),
+                        decoration: const BoxDecoration(),
                       ),
                     ].divide(const SizedBox(height: 16.0)),
                   ),

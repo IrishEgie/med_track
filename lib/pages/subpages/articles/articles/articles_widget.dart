@@ -1,4 +1,3 @@
-import '/components/edu/read_article/read_article_widget.dart';
 import '/components/page_card/page_card_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -132,112 +131,88 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Builder(
-                              builder: (context) => InkWell(
-                                splashColor: Colors.transparent,
-                                focusColor: Colors.transparent,
-                                hoverColor: Colors.transparent,
-                                highlightColor: Colors.transparent,
-                                onTap: () async {
-                                  await showDialog(
-                                    context: context,
-                                    builder: (dialogContext) {
-                                      return Dialog(
-                                        elevation: 0,
-                                        insetPadding: EdgeInsets.zero,
-                                        backgroundColor: Colors.transparent,
-                                        alignment:
-                                            const AlignmentDirectional(0.0, 0.0)
-                                                .resolve(
-                                                    Directionality.of(context)),
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            FocusScope.of(dialogContext)
-                                                .unfocus();
-                                            FocusManager.instance.primaryFocus
-                                                ?.unfocus();
-                                          },
-                                          child: ReadArticleWidget(
-                                            image:
-                                                'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/man2sbrij0yg/carolina-heza-zwPYmB1GlNE-unsplash.jpg',
-                                            markdown:
-                                                FFLocalizations.of(context)
-                                                    .getText(
-                                              'x25u8qia' /* ### **1. Glow Up: Taking Care ... */,
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  );
-                                },
-                                child: wrapWithModel(
-                                  model: _model.pageCardModel1,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: PageCardWidget(
-                                    cardIcon: const Icon(
-                                      Icons.brightness_low,
-                                      size: 36.0,
+                            InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                context.pushNamed(
+                                  'ReadArticl',
+                                  queryParameters: {
+                                    'articleImage': serializeParam(
+                                      'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/man2sbrij0yg/carolina-heza-zwPYmB1GlNE-unsplash.jpg',
+                                      ParamType.String,
                                     ),
-                                    cardTitle:
-                                        FFLocalizations.of(context).getText(
-                                      'v6942wom' /*  Glow Up: Taking Care of Your ... */,
+                                    'articleBodyMD': serializeParam(
+                                      FFLocalizations.of(context).getText(
+                                        'a8ppbcup' /* ### **1. Glow Up: Taking Care ... */,
+                                      ),
+                                      ParamType.String,
                                     ),
+                                    'articleTitle': serializeParam(
+                                      FFLocalizations.of(context).getText(
+                                        'cy0ftjrn' /* Glow Up: Taking Care of Your S... */,
+                                      ),
+                                      ParamType.String,
+                                    ),
+                                  }.withoutNulls,
+                                );
+                              },
+                              child: wrapWithModel(
+                                model: _model.pageCardModel1,
+                                updateCallback: () => safeSetState(() {}),
+                                child: PageCardWidget(
+                                  cardIcon: const Icon(
+                                    Icons.brightness_low,
+                                    size: 36.0,
+                                  ),
+                                  cardTitle:
+                                      FFLocalizations.of(context).getText(
+                                    'v6942wom' /*  Glow Up: Taking Care of Your ... */,
                                   ),
                                 ),
                               ),
                             ),
-                            Builder(
-                              builder: (context) => InkWell(
-                                splashColor: Colors.transparent,
-                                focusColor: Colors.transparent,
-                                hoverColor: Colors.transparent,
-                                highlightColor: Colors.transparent,
-                                onTap: () async {
-                                  await showDialog(
-                                    context: context,
-                                    builder: (dialogContext) {
-                                      return Dialog(
-                                        elevation: 0,
-                                        insetPadding: EdgeInsets.zero,
-                                        backgroundColor: Colors.transparent,
-                                        alignment:
-                                            const AlignmentDirectional(0.0, 0.0)
-                                                .resolve(
-                                                    Directionality.of(context)),
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            FocusScope.of(dialogContext)
-                                                .unfocus();
-                                            FocusManager.instance.primaryFocus
-                                                ?.unfocus();
-                                          },
-                                          child: ReadArticleWidget(
-                                            image:
-                                                'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/l5b58fxbslul/designecologist-ACt2UZwHsIk-unsplash.jpg',
-                                            markdown:
-                                                FFLocalizations.of(context)
-                                                    .getText(
-                                              'ug6u0xy1' /* ### **2. Heart Matters: Boosti... */,
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  );
-                                },
-                                child: wrapWithModel(
-                                  model: _model.pageCardModel2,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: PageCardWidget(
-                                    cardIcon: const FaIcon(
-                                      FontAwesomeIcons.heartbeat,
-                                      size: 36.0,
+                            InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                context.pushNamed(
+                                  'ReadArticl',
+                                  queryParameters: {
+                                    'articleImage': serializeParam(
+                                      'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/l5b58fxbslul/designecologist-ACt2UZwHsIk-unsplash.jpg',
+                                      ParamType.String,
                                     ),
-                                    cardTitle:
-                                        FFLocalizations.of(context).getText(
-                                      'l6y4xcap' /* Heart Matters: Boosting Your C... */,
+                                    'articleBodyMD': serializeParam(
+                                      FFLocalizations.of(context).getText(
+                                        'ug6u0xy1' /* ### **2. Heart Matters: Boosti... */,
+                                      ),
+                                      ParamType.String,
                                     ),
+                                    'articleTitle': serializeParam(
+                                      FFLocalizations.of(context).getText(
+                                        'n90koa8k' /* Heart Matters: Boosting Your C... */,
+                                      ),
+                                      ParamType.String,
+                                    ),
+                                  }.withoutNulls,
+                                );
+                              },
+                              child: wrapWithModel(
+                                model: _model.pageCardModel2,
+                                updateCallback: () => safeSetState(() {}),
+                                child: PageCardWidget(
+                                  cardIcon: const FaIcon(
+                                    FontAwesomeIcons.heartbeat,
+                                    size: 36.0,
+                                  ),
+                                  cardTitle:
+                                      FFLocalizations.of(context).getText(
+                                    'l6y4xcap' /* Heart Matters: Boosting Your C... */,
                                   ),
                                 ),
                               ),
@@ -249,106 +224,86 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Builder(
-                            builder: (context) => InkWell(
-                              splashColor: Colors.transparent,
-                              focusColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () async {
-                                await showDialog(
-                                  context: context,
-                                  builder: (dialogContext) {
-                                    return Dialog(
-                                      elevation: 0,
-                                      insetPadding: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      alignment: const AlignmentDirectional(0.0, 0.0)
-                                          .resolve(Directionality.of(context)),
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          FocusScope.of(dialogContext)
-                                              .unfocus();
-                                          FocusManager.instance.primaryFocus
-                                              ?.unfocus();
-                                        },
-                                        child: ReadArticleWidget(
-                                          image:
-                                              'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/25zi9alamk07/sporlab-XiZ7pRvCzro-unsplash.jpg',
-                                          markdown: FFLocalizations.of(context)
-                                              .getText(
-                                            '6zh70dvg' /* ### **3. Joint Joy: Keeping Yo... */,
-                                          ),
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                );
-                              },
-                              child: wrapWithModel(
-                                model: _model.pageCardModel3,
-                                updateCallback: () => safeSetState(() {}),
-                                child: PageCardWidget(
-                                  cardIcon: const FaIcon(
-                                    FontAwesomeIcons.bone,
-                                    size: 36.0,
+                          InkWell(
+                            splashColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () async {
+                              context.pushNamed(
+                                'ReadArticl',
+                                queryParameters: {
+                                  'articleImage': serializeParam(
+                                    'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/25zi9alamk07/sporlab-XiZ7pRvCzro-unsplash.jpg',
+                                    ParamType.String,
                                   ),
-                                  cardTitle:
-                                      FFLocalizations.of(context).getText(
-                                    'q9a159ct' /* Joint Joy: Keeping Your Joints... */,
+                                  'articleBodyMD': serializeParam(
+                                    FFLocalizations.of(context).getText(
+                                      '6zh70dvg' /* ### **3. Joint Joy: Keeping Yo... */,
+                                    ),
+                                    ParamType.String,
                                   ),
+                                  'articleTitle': serializeParam(
+                                    FFLocalizations.of(context).getText(
+                                      '61r35ved' /* Joint Joy: Keeping Your Joints... */,
+                                    ),
+                                    ParamType.String,
+                                  ),
+                                }.withoutNulls,
+                              );
+                            },
+                            child: wrapWithModel(
+                              model: _model.pageCardModel3,
+                              updateCallback: () => safeSetState(() {}),
+                              child: PageCardWidget(
+                                cardIcon: const FaIcon(
+                                  FontAwesomeIcons.bone,
+                                  size: 36.0,
+                                ),
+                                cardTitle: FFLocalizations.of(context).getText(
+                                  'q9a159ct' /* Joint Joy: Keeping Your Joints... */,
                                 ),
                               ),
                             ),
                           ),
-                          Builder(
-                            builder: (context) => InkWell(
-                              splashColor: Colors.transparent,
-                              focusColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () async {
-                                await showDialog(
-                                  context: context,
-                                  builder: (dialogContext) {
-                                    return Dialog(
-                                      elevation: 0,
-                                      insetPadding: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      alignment: const AlignmentDirectional(0.0, 0.0)
-                                          .resolve(Directionality.of(context)),
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          FocusScope.of(dialogContext)
-                                              .unfocus();
-                                          FocusManager.instance.primaryFocus
-                                              ?.unfocus();
-                                        },
-                                        child: ReadArticleWidget(
-                                          image:
-                                              'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/b7b2opxuvzp4/nigel-msipa-bKaS5pM4Rak-unsplash.jpg',
-                                          markdown: FFLocalizations.of(context)
-                                              .getText(
-                                            '3vkatgb8' /* ### **4. Muscle Mastery: Build... */,
-                                          ),
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                );
-                              },
-                              child: wrapWithModel(
-                                model: _model.pageCardModel4,
-                                updateCallback: () => safeSetState(() {}),
-                                child: PageCardWidget(
-                                  cardIcon: const Icon(
-                                    Icons.surfing,
-                                    size: 36.0,
+                          InkWell(
+                            splashColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () async {
+                              context.pushNamed(
+                                'ReadArticl',
+                                queryParameters: {
+                                  'articleImage': serializeParam(
+                                    'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/b7b2opxuvzp4/nigel-msipa-bKaS5pM4Rak-unsplash.jpg',
+                                    ParamType.String,
                                   ),
-                                  cardTitle:
-                                      FFLocalizations.of(context).getText(
-                                    'a1286pbc' /* Muscle Mastery: Building and M... */,
+                                  'articleBodyMD': serializeParam(
+                                    FFLocalizations.of(context).getText(
+                                      '3vkatgb8' /* ### **4. Muscle Mastery: Build... */,
+                                    ),
+                                    ParamType.String,
                                   ),
+                                  'articleTitle': serializeParam(
+                                    FFLocalizations.of(context).getText(
+                                      '9ssvwrk7' /* Muscle Mastery: Building and M... */,
+                                    ),
+                                    ParamType.String,
+                                  ),
+                                }.withoutNulls,
+                              );
+                            },
+                            child: wrapWithModel(
+                              model: _model.pageCardModel4,
+                              updateCallback: () => safeSetState(() {}),
+                              child: PageCardWidget(
+                                cardIcon: const Icon(
+                                  Icons.surfing,
+                                  size: 36.0,
+                                ),
+                                cardTitle: FFLocalizations.of(context).getText(
+                                  'a1286pbc' /* Muscle Mastery: Building and M... */,
                                 ),
                               ),
                             ),

@@ -60,6 +60,35 @@ class FFAppState extends ChangeNotifier {
   set sysTheme(String value) {
     _sysTheme = value;
   }
+
+  List<double> _Intervals = [1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0];
+  List<double> get Intervals => _Intervals;
+  set Intervals(List<double> value) {
+    _Intervals = value;
+  }
+
+  void addToIntervals(double value) {
+    Intervals.add(value);
+  }
+
+  void removeFromIntervals(double value) {
+    Intervals.remove(value);
+  }
+
+  void removeAtIndexFromIntervals(int index) {
+    Intervals.removeAt(index);
+  }
+
+  void updateIntervalsAtIndex(
+    int index,
+    double Function(double) updateFn,
+  ) {
+    Intervals[index] = updateFn(_Intervals[index]);
+  }
+
+  void insertAtIndexInIntervals(int index, double value) {
+    Intervals.insert(index, value);
+  }
 }
 
 void _safeInit(Function() initializeField) {

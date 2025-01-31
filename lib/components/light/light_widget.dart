@@ -89,7 +89,7 @@ class _LightWidgetState extends State<LightWidget>
           }
         },
         child: Container(
-          width: 65.0,
+          width: 80.0,
           height: 35.0,
           decoration: BoxDecoration(
             color: FlutterFlowTheme.of(context).alternate,
@@ -125,8 +125,8 @@ class _LightWidgetState extends State<LightWidget>
                 Align(
                   alignment: const AlignmentDirectional(1.0, 0.0),
                   child: Container(
-                    width: 30.0,
-                    height: 30.0,
+                    width: 36.0,
+                    height: 36.0,
                     decoration: BoxDecoration(
                       color: FlutterFlowTheme.of(context).secondaryBackground,
                       boxShadow: const [
