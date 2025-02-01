@@ -4,11 +4,11 @@ import '/flutter_flow/flutter_flow_util.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'read_articl_model.dart';
-export 'read_articl_model.dart';
+import 'read_article_model.dart';
+export 'read_article_model.dart';
 
-class ReadArticlWidget extends StatefulWidget {
-  const ReadArticlWidget({
+class ReadArticleWidget extends StatefulWidget {
+  const ReadArticleWidget({
     super.key,
     required this.articleImage,
     required this.articleBodyMD,
@@ -20,18 +20,18 @@ class ReadArticlWidget extends StatefulWidget {
   final String? articleTitle;
 
   @override
-  State<ReadArticlWidget> createState() => _ReadArticlWidgetState();
+  State<ReadArticleWidget> createState() => _ReadArticleWidgetState();
 }
 
-class _ReadArticlWidgetState extends State<ReadArticlWidget> {
-  late ReadArticlModel _model;
+class _ReadArticleWidgetState extends State<ReadArticleWidget> {
+  late ReadArticleModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => ReadArticlModel());
+    _model = createModel(context, () => ReadArticleModel());
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }

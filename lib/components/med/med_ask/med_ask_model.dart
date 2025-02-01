@@ -1,4 +1,3 @@
-import '/components/med/sched_card/sched_card_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'med_ask_widget.dart' show MedAskWidget;
@@ -11,6 +10,8 @@ class MedAskModel extends FlutterFlowModel<MedAskWidget> {
 
   ///  State fields for stateful widgets in this component.
 
+  final formKey1 = GlobalKey<FormState>();
+  final formKey2 = GlobalKey<FormState>();
   // State field(s) for PageView widget.
   PageController? pageViewController;
 
@@ -19,40 +20,62 @@ class MedAskModel extends FlutterFlowModel<MedAskWidget> {
           pageViewController!.page != null
       ? pageViewController!.page!.round()
       : 0;
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode1;
-  TextEditingController? textController1;
-  String? Function(BuildContext, String?)? textController1Validator;
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode2;
-  TextEditingController? textController2;
-  String? Function(BuildContext, String?)? textController2Validator;
-  // State field(s) for DropDown widget.
-  String? dropDownValue;
-  FormFieldController<String>? dropDownValueController;
+  // State field(s) for MedName widget.
+  FocusNode? medNameFocusNode;
+  TextEditingController? medNameTextController;
+  String? Function(BuildContext, String?)? medNameTextControllerValidator;
+  String? _medNameTextControllerValidator(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return FFLocalizations.of(context).getText(
+        '9pwunylj' /* Medication name is required */,
+      );
+    }
+
+    return null;
+  }
+
+  // State field(s) for Dosage widget.
+  FocusNode? dosageFocusNode;
+  TextEditingController? dosageTextController;
+  String? Function(BuildContext, String?)? dosageTextControllerValidator;
+  String? _dosageTextControllerValidator(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return FFLocalizations.of(context).getText(
+        'r2p7qper' /* Please input the prescribed am... */,
+      );
+    }
+
+    return null;
+  }
+
+  // State field(s) for UnitDD widget.
+  String? unitDDValue;
+  FormFieldController<String>? unitDDValueController;
   DateTime? datePicked1;
-  // State field(s) for RadioButton widget.
-  FormFieldController<String>? radioButtonValueController;
-  // Model for SchedCard component.
-  late SchedCardModel schedCardModel;
+  // State field(s) for FrequencyRB widget.
+  FormFieldController<String>? frequencyRBValueController;
+  // State field(s) for Switch widget.
+  bool? switchValue;
+  // State field(s) for IntervalDD widget.
+  String? intervalDDValue;
+  FormFieldController<String>? intervalDDValueController;
   DateTime? datePicked2;
 
   @override
   void initState(BuildContext context) {
-    schedCardModel = createModel(context, () => SchedCardModel());
+    medNameTextControllerValidator = _medNameTextControllerValidator;
+    dosageTextControllerValidator = _dosageTextControllerValidator;
   }
 
   @override
   void dispose() {
-    textFieldFocusNode1?.dispose();
-    textController1?.dispose();
+    medNameFocusNode?.dispose();
+    medNameTextController?.dispose();
 
-    textFieldFocusNode2?.dispose();
-    textController2?.dispose();
-
-    schedCardModel.dispose();
+    dosageFocusNode?.dispose();
+    dosageTextController?.dispose();
   }
 
   /// Additional helper methods.
-  String? get radioButtonValue => radioButtonValueController?.value;
+  String? get frequencyRBValue => frequencyRBValueController?.value;
 }

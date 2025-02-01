@@ -138,7 +138,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                               highlightColor: Colors.transparent,
                               onTap: () async {
                                 context.pushNamed(
-                                  'ReadArticl',
+                                  'ReadArticle',
                                   queryParameters: {
                                     'articleImage': serializeParam(
                                       'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/man2sbrij0yg/carolina-heza-zwPYmB1GlNE-unsplash.jpg',
@@ -181,7 +181,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                               highlightColor: Colors.transparent,
                               onTap: () async {
                                 context.pushNamed(
-                                  'ReadArticl',
+                                  'ReadArticle',
                                   queryParameters: {
                                     'articleImage': serializeParam(
                                       'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/l5b58fxbslul/designecologist-ACt2UZwHsIk-unsplash.jpg',
@@ -231,7 +231,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                             highlightColor: Colors.transparent,
                             onTap: () async {
                               context.pushNamed(
-                                'ReadArticl',
+                                'ReadArticle',
                                 queryParameters: {
                                   'articleImage': serializeParam(
                                     'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/25zi9alamk07/sporlab-XiZ7pRvCzro-unsplash.jpg',
@@ -273,7 +273,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                             highlightColor: Colors.transparent,
                             onTap: () async {
                               context.pushNamed(
-                                'ReadArticl',
+                                'ReadArticle',
                                 queryParameters: {
                                   'articleImage': serializeParam(
                                     'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/b7b2opxuvzp4/nigel-msipa-bKaS5pM4Rak-unsplash.jpg',

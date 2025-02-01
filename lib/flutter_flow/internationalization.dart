@@ -453,9 +453,32 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'tl': '',
     },
   },
-  // ReadArticl
+  // ReadArticle
   {
     'hwrjebw5': {
+      'en': 'Home',
+      'tl': 'Bahay',
+    },
+  },
+  // MedDetails
+  {
+    'cj4ze9pe': {
+      'en': 'Medication Schedule',
+      'tl': '',
+    },
+    'ydqfld8p': {
+      'en': 'Pause reminders',
+      'tl': '',
+    },
+    'gk73omvi': {
+      'en': 'Delete medication',
+      'tl': '',
+    },
+    'ytcp6vaq': {
+      'en': 'Medication Details',
+      'tl': 'Bahay',
+    },
+    '2ivn6q3u': {
       'en': 'Home',
       'tl': 'Bahay',
     },
@@ -633,17 +656,37 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'μg',
       'tl': '',
     },
-    '5xf92ffl': {
-      'en': 'Reminder Time',
-      'tl': 'Oras ng Paalala',
+    'flctln7s': {
+      'en': '',
+      'tl': '',
     },
-    'e8bsnw1c': {
-      'en': 'Select Time',
-      'tl': 'Piliin ang Oras',
+    '3gyyqtng': {
+      'en': 'When would you like to be reminded?',
+      'tl': 'Kailan mo gustong mapaalalahanan?',
+    },
+    'oq83v20u': {
+      'en': 'Time',
+      'tl': 'Oras',
     },
     'ch3opv9u': {
       'en': 'Next',
       'tl': 'Susunod',
+    },
+    '9pwunylj': {
+      'en': 'Medication name is required',
+      'tl': '',
+    },
+    'as66i214': {
+      'en': 'Please choose an option from the dropdown',
+      'tl': '',
+    },
+    'r2p7qper': {
+      'en': 'Please input the prescribed amount of dosage for this medicaton ',
+      'tl': '',
+    },
+    'jo659ss7': {
+      'en': 'Please choose an option from the dropdown',
+      'tl': '',
     },
     'zith5rza': {
       'en': 'How often do you take this medication',
@@ -665,27 +708,47 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'More options please 🤗',
       'tl': '',
     },
-    '553n428r': {
+    '73sh2uw4': {
       'en': 'Interval',
-      'tl': 'Pagitan',
+      'tl': '',
     },
-    '4xv7l05m': {
-      'en': 'e.g. once every day, or every 4 hours',
-      'tl': 'hal. isang beses bawat araw, o bawat 4 na oras',
+    '48huzgnb': {
+      'en': 'E.g. once every 4 hours, every 6 hours  ',
+      'tl': '',
     },
-    'ielir52y': {
+    'sj6j4te3': {
+      'en': 'Remind every (hrs)',
+      'tl': '',
+    },
+    '1dmorj3y': {
+      'en': 'Select...',
+      'tl': '',
+    },
+    'l3bfcwwv': {
+      'en': 'Search...',
+      'tl': '',
+    },
+    'cirsbm61': {
+      'en': 'Option 1',
+      'tl': '',
+    },
+    '8w1tt00x': {
+      'en': 'Option 2',
+      'tl': '',
+    },
+    'kd0crouj': {
+      'en': 'Option 3',
+      'tl': '',
+    },
+    'l0ntda7h': {
       'en': '',
       'tl': '',
     },
-    'uy447gih': {
-      'en': 'When would you like to be reminded?',
+    '9mo5q8dg': {
+      'en': 'When would be the end of this medication?',
       'tl': 'Kailan mo gustong mapaalalahanan?',
     },
-    'jbk9o4ga': {
-      'en': 'Time',
-      'tl': 'Oras',
-    },
-    'wy92ttj6': {
+    'w63eh5oi': {
       'en': 'Time',
       'tl': 'Oras',
     },
@@ -707,44 +770,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'w9gulzwr': {
       'en': 'Confirm',
       'tl': 'Kumpirmahin',
-    },
-  },
-  // SchedCard
-  {
-    '28j222uw': {
-      'en': 'Remind every (hrs)',
-      'tl': '',
-    },
-    '7g3l4623': {
-      'en': 'Select...',
-      'tl': '',
-    },
-    'sqouhnat': {
-      'en': 'Search...',
-      'tl': '',
-    },
-    'jxauqhm1': {
-      'en': 'Option 1',
-      'tl': '',
-    },
-    'u1zuxh0r': {
-      'en': 'Option 2',
-      'tl': '',
-    },
-    '28xbp3ut': {
-      'en': 'Option 3',
-      'tl': '',
-    },
-  },
-  // MedCard
-  {
-    'mcjw5d8p': {
-      'en': '[User medicine string]',
-      'tl': '[User medicine string]',
-    },
-    '6kvezd7f': {
-      'en': '[Medicine intake time]',
-      'tl': '[Tagal ng pag-inom ng gamot]',
     },
   },
   // Miscellaneous

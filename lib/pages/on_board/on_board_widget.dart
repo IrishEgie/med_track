@@ -1,3 +1,4 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -29,9 +30,15 @@ class _OnBoardWidgetState extends State<OnBoardWidget> {
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      if (!FFAppState().newSetup) {
-        context.pushNamed('Home');
+      FFAppState().newSetup = true;
+      safeSetState(() {});
+      if (FFAppState().newSetup == true) {
+        return;
       }
+
+      context.pushNamed('Home');
+
+      return;
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -66,7 +73,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> {
               children: [
                 Container(
                   width: double.infinity,
-                  height: MediaQuery.sizeOf(context).height * 0.8,
+                  height: MediaQuery.sizeOf(context).height * 0.6,
                   decoration: const BoxDecoration(),
                   child: SizedBox(
                     width: double.infinity,
@@ -83,39 +90,48 @@ class _OnBoardWidgetState extends State<OnBoardWidget> {
                             children: [
                               Column(
                                 mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Align(
-                                    alignment: const AlignmentDirectional(0.0, -1.0),
-                                    child: Text(
-                                      FFLocalizations.of(context).getText(
-                                        'cp5jniws' /* Welcome to MedTrack! */,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                      style: FlutterFlowTheme.of(context)
-                                          .displayLarge
-                                          .override(
-                                            fontFamily: 'Outfit',
-                                            letterSpacing: 0.0,
-                                            fontWeight: FontWeight.bold,
+                                  Column(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Align(
+                                        alignment:
+                                            const AlignmentDirectional(0.0, -1.0),
+                                        child: Text(
+                                          FFLocalizations.of(context).getText(
+                                            'cp5jniws' /* Welcome to MedTrack! */,
                                           ),
-                                    ),
-                                  ),
-                                  Align(
-                                    alignment: const AlignmentDirectional(0.0, -1.0),
-                                    child: Text(
-                                      FFLocalizations.of(context).getText(
-                                        '6jrp0dvk' /* Track your medications, set re... */,
+                                          textAlign: TextAlign.center,
+                                          style: FlutterFlowTheme.of(context)
+                                              .displayLarge
+                                              .override(
+                                                fontFamily: 'Outfit',
+                                                letterSpacing: 0.0,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
                                       ),
-                                      textAlign: TextAlign.center,
-                                      style: FlutterFlowTheme.of(context)
-                                          .headlineSmall
-                                          .override(
-                                            fontFamily: 'Outfit',
-                                            letterSpacing: 0.0,
-                                            fontWeight: FontWeight.normal,
+                                      Align(
+                                        alignment:
+                                            const AlignmentDirectional(0.0, -1.0),
+                                        child: Text(
+                                          FFLocalizations.of(context).getText(
+                                            '6jrp0dvk' /* Track your medications, set re... */,
                                           ),
-                                    ),
+                                          textAlign: TextAlign.center,
+                                          style: FlutterFlowTheme.of(context)
+                                              .headlineSmall
+                                              .override(
+                                                fontFamily: 'Outfit',
+                                                letterSpacing: 0.0,
+                                                fontWeight: FontWeight.normal,
+                                              ),
+                                        ),
+                                      ),
+                                    ].divide(const SizedBox(height: 16.0)),
                                   ),
                                   FFButtonWidget(
                                     onPressed: () async {
@@ -147,40 +163,48 @@ class _OnBoardWidgetState extends State<OnBoardWidget> {
                                       borderRadius: BorderRadius.circular(64.0),
                                     ),
                                   ),
-                                ].divide(const SizedBox(height: 16.0)),
+                                ],
                               ),
                               Column(
                                 mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    FFLocalizations.of(context).getText(
-                                      'mzymf340' /* Request necessary permissions */,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                    style: FlutterFlowTheme.of(context)
-                                        .headlineLarge
-                                        .override(
-                                          fontFamily: 'Outfit',
-                                          letterSpacing: 0.0,
-                                          fontWeight: FontWeight.bold,
+                                  Column(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        FFLocalizations.of(context).getText(
+                                          'mzymf340' /* Request necessary permissions */,
                                         ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsetsDirectional.fromSTEB(
-                                        16.0, 0.0, 16.0, 0.0),
-                                    child: Text(
-                                      FFLocalizations.of(context).getText(
-                                        '88dxx8nl' /* We need access to notification... */,
+                                        textAlign: TextAlign.center,
+                                        style: FlutterFlowTheme.of(context)
+                                            .displayMedium
+                                            .override(
+                                              fontFamily: 'Outfit',
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                       ),
-                                      textAlign: TextAlign.center,
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            fontFamily: 'Manrope',
-                                            letterSpacing: 0.0,
+                                      Padding(
+                                        padding: const EdgeInsetsDirectional.fromSTEB(
+                                            16.0, 0.0, 16.0, 0.0),
+                                        child: Text(
+                                          FFLocalizations.of(context).getText(
+                                            '88dxx8nl' /* We need access to notification... */,
                                           ),
-                                    ),
+                                          textAlign: TextAlign.center,
+                                          style: FlutterFlowTheme.of(context)
+                                              .headlineSmall
+                                              .override(
+                                                fontFamily: 'Outfit',
+                                                letterSpacing: 0.0,
+                                                fontWeight: FontWeight.normal,
+                                              ),
+                                        ),
+                                      ),
+                                    ].divide(const SizedBox(height: 16.0)),
                                   ),
                                   FFButtonWidget(
                                     onPressed: () async {
@@ -216,14 +240,16 @@ class _OnBoardWidgetState extends State<OnBoardWidget> {
                                       borderRadius: BorderRadius.circular(64.0),
                                     ),
                                   ),
-                                ].divide(const SizedBox(height: 16.0)),
+                                ],
                               ),
                               Column(
                                 mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Column(
                                     mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         FFLocalizations.of(context).getText(
@@ -234,6 +260,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> {
                                             .override(
                                               fontFamily: 'Outfit',
                                               letterSpacing: 0.0,
+                                              fontWeight: FontWeight.bold,
                                             ),
                                       ),
                                       Text(
@@ -241,9 +268,9 @@ class _OnBoardWidgetState extends State<OnBoardWidget> {
                                           '9hysw5nb' /* Welcome to MedTrack! */,
                                         ),
                                         style: FlutterFlowTheme.of(context)
-                                            .labelLarge
+                                            .titleLarge
                                             .override(
-                                              fontFamily: 'Manrope',
+                                              fontFamily: 'Outfit',
                                               letterSpacing: 0.0,
                                             ),
                                       ),
@@ -251,10 +278,17 @@ class _OnBoardWidgetState extends State<OnBoardWidget> {
                                   ),
                                   FFButtonWidget(
                                     onPressed: () async {
-                                      context.goNamed('Home');
-
                                       FFAppState().newSetup = false;
                                       safeSetState(() {});
+                                      GoRouter.of(context).prepareAuthEvent();
+                                      final user = await authManager
+                                          .signInAnonymously(context);
+                                      if (user == null) {
+                                        return;
+                                      }
+
+                                      context.goNamedAuth(
+                                          'Home', context.mounted);
                                     },
                                     text: FFLocalizations.of(context).getText(
                                       'nzarxdai' /* Home */,

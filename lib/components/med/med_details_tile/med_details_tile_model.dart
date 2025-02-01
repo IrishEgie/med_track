@@ -1,8 +1,8 @@
 import '/flutter_flow/flutter_flow_util.dart';
-import 'read_articl_widget.dart' show ReadArticlWidget;
+import 'med_details_tile_widget.dart' show MedDetailsTileWidget;
 import 'package:flutter/material.dart';
 
-class ReadArticlModel extends FlutterFlowModel<ReadArticlWidget> {
+class MedDetailsTileModel extends FlutterFlowModel<MedDetailsTileWidget> {
   @override
   void initState(BuildContext context) {}
 
