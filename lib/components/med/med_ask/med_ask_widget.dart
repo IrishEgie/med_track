@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:smooth_page_indicator/smooth_page_indicator.dart'
     as smooth_page_indicator;
@@ -60,7 +61,7 @@ class _MedAskWidgetState extends State<MedAskWidget> {
     context.watch<FFAppState>();
 
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+      padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 48.0),
       child: Material(
         color: Colors.transparent,
         elevation: 2.0,
@@ -1005,11 +1006,11 @@ class _MedAskWidgetState extends State<MedAskWidget> {
                                               ),
                                               FFLocalizations.of(context)
                                                   .getText(
-                                                'cp0d6w9g' /* On demand */,
+                                                '1wfuwc3y' /* Thrice daily */,
                                               ),
                                               FFLocalizations.of(context)
                                                   .getText(
-                                                '1wfuwc3y' /* More options please 🤗 */,
+                                                '4wcohu8u' /* More options please 🤗 */,
                                               )
                                             ].toList(),
                                             onChanged: (val) async {
@@ -1209,6 +1210,9 @@ class _MedAskWidgetState extends State<MedAskWidget> {
                                                                     .override(
                                                                       fontFamily:
                                                                           'Manrope',
+                                                                      color: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .primary,
                                                                       letterSpacing:
                                                                           0.0,
                                                                     ),
@@ -1223,7 +1227,7 @@ class _MedAskWidgetState extends State<MedAskWidget> {
                                                                   .keyboard_arrow_down_rounded,
                                                               color: FlutterFlowTheme
                                                                       .of(context)
-                                                                  .secondaryText,
+                                                                  .primary,
                                                               size: 24.0,
                                                             ),
                                                             fillColor: FlutterFlowTheme
@@ -1256,244 +1260,249 @@ class _MedAskWidgetState extends State<MedAskWidget> {
                                                 ),
                                               ),
                                             ),
-                                        ].divide(const SizedBox(height: 8.0)),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsetsDirectional.fromSTEB(
-                                            24.0, 16.0, 24.0, 16.0),
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.max,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              FFLocalizations.of(context)
-                                                  .getText(
-                                                'l0ntda7h' /*  */,
-                                              ),
-                                              style:
-                                                  FlutterFlowTheme.of(context)
+                                          Padding(
+                                            padding:
+                                                const EdgeInsetsDirectional.fromSTEB(
+                                                    24.0, 16.0, 24.0, 16.0),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.max,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  FFLocalizations.of(context)
+                                                      .getText(
+                                                    'itw8v0fu' /*  */,
+                                                  ),
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
                                                       .labelSmall
                                                       .override(
                                                         fontFamily: 'Manrope',
                                                         letterSpacing: 0.0,
                                                       ),
-                                            ),
-                                            Text(
-                                              FFLocalizations.of(context)
-                                                  .getText(
-                                                '9mo5q8dg' /* When would be the end of this ... */,
-                                              ),
-                                              style:
-                                                  FlutterFlowTheme.of(context)
+                                                ),
+                                                Text(
+                                                  FFLocalizations.of(context)
+                                                      .getText(
+                                                    'l46bl08f' /* When would be the end of this ... */,
+                                                  ),
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
                                                       .bodyLarge
                                                       .override(
                                                         fontFamily: 'Manrope',
                                                         letterSpacing: 0.0,
                                                       ),
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  FFLocalizations.of(context)
-                                                      .getText(
-                                                    'w63eh5oi' /* Time */,
-                                                  ),
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .labelMedium
-                                                      .override(
-                                                        fontFamily: 'Manrope',
-                                                        letterSpacing: 0.0,
-                                                      ),
                                                 ),
-                                                InkWell(
-                                                  splashColor:
-                                                      Colors.transparent,
-                                                  focusColor:
-                                                      Colors.transparent,
-                                                  hoverColor:
-                                                      Colors.transparent,
-                                                  highlightColor:
-                                                      Colors.transparent,
-                                                  onTap: () async {
-                                                    final datePicked2Date =
-                                                        await showDatePicker(
-                                                      context: context,
-                                                      initialDate:
-                                                          getCurrentTimestamp,
-                                                      firstDate:
-                                                          getCurrentTimestamp,
-                                                      lastDate: DateTime(2050),
-                                                      builder:
-                                                          (context, child) {
-                                                        return wrapInMaterialDatePickerTheme(
-                                                          context,
-                                                          child!,
-                                                          headerBackgroundColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .primary,
-                                                          headerForegroundColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .info,
-                                                          headerTextStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .headlineLarge
-                                                                  .override(
-                                                                    fontFamily:
-                                                                        'Outfit',
-                                                                    fontSize:
-                                                                        32.0,
-                                                                    letterSpacing:
-                                                                        0.0,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w600,
-                                                                  ),
-                                                          pickerBackgroundColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .secondaryBackground,
-                                                          pickerForegroundColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .primaryText,
-                                                          selectedDateTimeBackgroundColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .primary,
-                                                          selectedDateTimeForegroundColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .info,
-                                                          actionButtonForegroundColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .primaryText,
-                                                          iconSize: 24.0,
+                                                Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.max,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    Text(
+                                                      FFLocalizations.of(
+                                                              context)
+                                                          .getText(
+                                                        'qw2p83th' /* Time */,
+                                                      ),
+                                                      style: FlutterFlowTheme
+                                                              .of(context)
+                                                          .labelMedium
+                                                          .override(
+                                                            fontFamily:
+                                                                'Manrope',
+                                                            letterSpacing: 0.0,
+                                                          ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        final datePicked2Date =
+                                                            await showDatePicker(
+                                                          context: context,
+                                                          initialDate:
+                                                              getCurrentTimestamp,
+                                                          firstDate:
+                                                              getCurrentTimestamp,
+                                                          lastDate:
+                                                              DateTime(2050),
+                                                          builder:
+                                                              (context, child) {
+                                                            return wrapInMaterialDatePickerTheme(
+                                                              context,
+                                                              child!,
+                                                              headerBackgroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primary,
+                                                              headerForegroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .info,
+                                                              headerTextStyle:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .headlineLarge
+                                                                      .override(
+                                                                        fontFamily:
+                                                                            'Outfit',
+                                                                        fontSize:
+                                                                            32.0,
+                                                                        letterSpacing:
+                                                                            0.0,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                      ),
+                                                              pickerBackgroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryBackground,
+                                                              pickerForegroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primaryText,
+                                                              selectedDateTimeBackgroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primary,
+                                                              selectedDateTimeForegroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .info,
+                                                              actionButtonForegroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primaryText,
+                                                              iconSize: 24.0,
+                                                            );
+                                                          },
                                                         );
-                                                      },
-                                                    );
 
-                                                    TimeOfDay? datePicked2Time;
-                                                    if (datePicked2Date !=
-                                                        null) {
-                                                      datePicked2Time =
-                                                          await showTimePicker(
-                                                        context: context,
-                                                        initialTime: TimeOfDay
-                                                            .fromDateTime(
-                                                                getCurrentTimestamp),
-                                                        builder:
-                                                            (context, child) {
-                                                          return wrapInMaterialTimePickerTheme(
-                                                            context,
-                                                            child!,
-                                                            headerBackgroundColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primary,
-                                                            headerForegroundColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .info,
-                                                            headerTextStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .headlineLarge
-                                                                    .override(
-                                                                      fontFamily:
-                                                                          'Outfit',
-                                                                      fontSize:
-                                                                          32.0,
-                                                                      letterSpacing:
-                                                                          0.0,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w600,
-                                                                    ),
-                                                            pickerBackgroundColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .secondaryBackground,
-                                                            pickerForegroundColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primaryText,
-                                                            selectedDateTimeBackgroundColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primary,
-                                                            selectedDateTimeForegroundColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .info,
-                                                            actionButtonForegroundColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primaryText,
-                                                            iconSize: 24.0,
-                                                          );
-                                                        },
-                                                      );
-                                                    }
-
-                                                    if (datePicked2Date !=
-                                                            null &&
-                                                        datePicked2Time !=
+                                                        TimeOfDay?
+                                                            datePicked2Time;
+                                                        if (datePicked2Date !=
                                                             null) {
-                                                      safeSetState(() {
-                                                        _model.datePicked2 =
-                                                            DateTime(
-                                                          datePicked2Date.year,
-                                                          datePicked2Date
-                                                              .month,
-                                                          datePicked2Date.day,
-                                                          datePicked2Time!
-                                                              .hour,
-                                                          datePicked2Time
-                                                              .minute,
-                                                        );
-                                                      });
-                                                    }
-                                                  },
-                                                  child: Wrap(
-                                                    spacing: 0.0,
-                                                    runSpacing: 0.0,
-                                                    alignment:
-                                                        WrapAlignment.start,
-                                                    crossAxisAlignment:
-                                                        WrapCrossAlignment
-                                                            .start,
-                                                    direction: Axis.horizontal,
-                                                    runAlignment:
-                                                        WrapAlignment.start,
-                                                    verticalDirection:
-                                                        VerticalDirection.down,
-                                                    clipBehavior: Clip.none,
-                                                    children: [
-                                                      Text(
-                                                        _model.datePicked2 ==
-                                                                null
-                                                            ? 'Time'
-                                                            : dateTimeFormat(
-                                                                "jm",
-                                                                _model
-                                                                    .datePicked2,
-                                                                locale: FFLocalizations.of(
-                                                                        context)
-                                                                    .languageCode,
-                                                              ),
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
+                                                          datePicked2Time =
+                                                              await showTimePicker(
+                                                            context: context,
+                                                            initialTime: TimeOfDay
+                                                                .fromDateTime(
+                                                                    getCurrentTimestamp),
+                                                            builder: (context,
+                                                                child) {
+                                                              return wrapInMaterialTimePickerTheme(
+                                                                context,
+                                                                child!,
+                                                                headerBackgroundColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .primary,
+                                                                headerForegroundColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .info,
+                                                                headerTextStyle:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .headlineLarge
+                                                                        .override(
+                                                                          fontFamily:
+                                                                              'Outfit',
+                                                                          fontSize:
+                                                                              32.0,
+                                                                          letterSpacing:
+                                                                              0.0,
+                                                                          fontWeight:
+                                                                              FontWeight.w600,
+                                                                        ),
+                                                                pickerBackgroundColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .secondaryBackground,
+                                                                pickerForegroundColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .primaryText,
+                                                                selectedDateTimeBackgroundColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .primary,
+                                                                selectedDateTimeForegroundColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .info,
+                                                                actionButtonForegroundColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .primaryText,
+                                                                iconSize: 24.0,
+                                                              );
+                                                            },
+                                                          );
+                                                        }
+
+                                                        if (datePicked2Date !=
+                                                                null &&
+                                                            datePicked2Time !=
+                                                                null) {
+                                                          safeSetState(() {
+                                                            _model.datePicked2 =
+                                                                DateTime(
+                                                              datePicked2Date
+                                                                  .year,
+                                                              datePicked2Date
+                                                                  .month,
+                                                              datePicked2Date
+                                                                  .day,
+                                                              datePicked2Time!
+                                                                  .hour,
+                                                              datePicked2Time
+                                                                  .minute,
+                                                            );
+                                                          });
+                                                        }
+                                                      },
+                                                      child: Wrap(
+                                                        spacing: 0.0,
+                                                        runSpacing: 0.0,
+                                                        alignment:
+                                                            WrapAlignment.start,
+                                                        crossAxisAlignment:
+                                                            WrapCrossAlignment
+                                                                .start,
+                                                        direction:
+                                                            Axis.horizontal,
+                                                        runAlignment:
+                                                            WrapAlignment.start,
+                                                        verticalDirection:
+                                                            VerticalDirection
+                                                                .down,
+                                                        clipBehavior: Clip.none,
+                                                        children: [
+                                                          Text(
+                                                            _model.datePicked2 ==
+                                                                    null
+                                                                ? 'Time'
+                                                                : dateTimeFormat(
+                                                                    "d/M h:mm a",
+                                                                    _model
+                                                                        .datePicked2,
+                                                                    locale: FFLocalizations.of(
+                                                                            context)
+                                                                        .languageCode,
+                                                                  ),
+                                                            style: FlutterFlowTheme
+                                                                    .of(context)
                                                                 .bodyMedium
                                                                 .override(
                                                                   fontFamily:
@@ -1504,23 +1513,24 @@ class _MedAskWidgetState extends State<MedAskWidget> {
                                                                   letterSpacing:
                                                                       0.0,
                                                                 ),
-                                                      ),
-                                                      Icon(
-                                                        Icons
-                                                            .arrow_drop_down_rounded,
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
+                                                          ),
+                                                          Icon(
+                                                            Icons
+                                                                .arrow_drop_down_rounded,
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
                                                                 .primary,
-                                                        size: 20.0,
+                                                            size: 20.0,
+                                                          ),
+                                                        ],
                                                       ),
-                                                    ],
-                                                  ),
+                                                    ),
+                                                  ],
                                                 ),
-                                              ],
+                                              ].divide(const SizedBox(height: 8.0)),
                                             ),
-                                          ].divide(const SizedBox(height: 8.0)),
-                                        ),
+                                          ),
+                                        ].divide(const SizedBox(height: 8.0)),
                                       ),
                                       FFButtonWidget(
                                         onPressed: () async {
@@ -1536,27 +1546,6 @@ class _MedAskWidgetState extends State<MedAskWidget> {
                                               SnackBar(
                                                 content: Text(
                                                   'Frequency for medication is unset!',
-                                                  style: TextStyle(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText,
-                                                  ),
-                                                ),
-                                                duration: const Duration(
-                                                    milliseconds: 4000),
-                                                backgroundColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondary,
-                                              ),
-                                            );
-                                            return;
-                                          }
-                                          if (_model.datePicked2 == null) {
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(
-                                              SnackBar(
-                                                content: Text(
-                                                  'Please input end date for this medication',
                                                   style: TextStyle(
                                                     color: FlutterFlowTheme.of(
                                                             context)
@@ -1589,17 +1578,45 @@ class _MedAskWidgetState extends State<MedAskWidget> {
                                                         'More options please 🤗'
                                                     ? 'Interval-based medication frequency'
                                                     : _model.frequencyRBValue,
-                                                intervalHours:
-                                                    valueOrDefault<double>(
-                                                  functions
-                                                      .convertStringToDouble(
-                                                          _model
-                                                              .intervalDDValue!),
-                                                  0.0,
-                                                ),
+                                                intervalHours: () {
+                                                  if (_model.frequencyRBValue ==
+                                                      'More options please 🤗') {
+                                                    return functions
+                                                        .convertStringToDouble(
+                                                            _model
+                                                                .intervalDDValue!);
+                                                  } else if (_model
+                                                          .frequencyRBValue ==
+                                                      'Once daily') {
+                                                    return 24.0;
+                                                  } else if (_model
+                                                          .frequencyRBValue ==
+                                                      'Twice daily') {
+                                                    return 12.0;
+                                                  } else if (_model
+                                                          .frequencyRBValue ==
+                                                      'Thrice daily') {
+                                                    return 6.0;
+                                                  } else {
+                                                    return null;
+                                                  }
+                                                }(),
                                                 endTime: _model.datePicked2,
                                               ));
+                                          _model.schedMed =
+                                              await actions.scheduleReminder(
+                                            _model.datePicked1,
+                                            _model.datePicked2,
+                                            _model.frequencyRBValue,
+                                            functions.convertStringToDouble(
+                                                _model.intervalDDValue!),
+                                            _model.medNameTextController.text,
+                                            _model.dosageTextController.text,
+                                            _model.unitDDValue,
+                                          );
                                           Navigator.pop(context);
+
+                                          safeSetState(() {});
                                         },
                                         text:
                                             FFLocalizations.of(context).getText(

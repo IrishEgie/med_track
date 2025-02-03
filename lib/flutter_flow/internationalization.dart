@@ -700,11 +700,11 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Twice daily',
       'tl': 'Dalawang beses araw-araw',
     },
-    'cp0d6w9g': {
-      'en': 'On demand',
-      'tl': 'On demand',
-    },
     '1wfuwc3y': {
+      'en': 'Thrice daily',
+      'tl': '',
+    },
+    '4wcohu8u': {
       'en': 'More options please 🤗',
       'tl': '',
     },
@@ -740,15 +740,15 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Option 3',
       'tl': '',
     },
-    'l0ntda7h': {
+    'itw8v0fu': {
       'en': '',
       'tl': '',
     },
-    '9mo5q8dg': {
+    'l46bl08f': {
       'en': 'When would be the end of this medication?',
       'tl': 'Kailan mo gustong mapaalalahanan?',
     },
-    'w63eh5oi': {
+    'qw2p83th': {
       'en': 'Time',
       'tl': 'Oras',
     },
@@ -784,6 +784,11 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
           'We need access to your location to recmmend the nearest pharmacies near you.',
       'tl':
           'Kailangan namin ng access sa iyong lokasyon upang irekomenda ang mga pinakamalapit na parmasya na malapit sa iyo.',
+    },
+    '8fwalizv': {
+      'en':
+          'This app uses your device\'s vibration for feedback and notifications to notify you when medication is ready to be taken',
+      'tl': '',
     },
     'wxqjea8f': {
       'en': '',

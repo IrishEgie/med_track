@@ -184,10 +184,16 @@ class _MedCardWidgetState extends State<MedCardWidget> {
                 ),
                 Padding(
                   padding: const EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 0.0),
-                  child: Icon(
-                    Icons.alarm_sharp,
-                    color: FlutterFlowTheme.of(context).secondaryText,
-                    size: 24.0,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.add_alarm_rounded,
+                        color: FlutterFlowTheme.of(context).secondaryText,
+                        size: 24.0,
+                      ),
+                    ].divide(const SizedBox(width: 8.0)),
                   ),
                 ),
               ],

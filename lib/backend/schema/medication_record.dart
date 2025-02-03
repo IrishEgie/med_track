@@ -55,6 +55,11 @@ class MedicationRecord extends FirestoreRecord {
   DateTime? get endTime => _endTime;
   bool hasEndTime() => _endTime != null;
 
+  // "isComplete" field.
+  bool? _isComplete;
+  bool get isComplete => _isComplete ?? false;
+  bool hasIsComplete() => _isComplete != null;
+
   void _initializeFields() {
     _userId = snapshotData['user_id'] as String?;
     _name = snapshotData['name'] as String?;
@@ -64,6 +69,7 @@ class MedicationRecord extends FirestoreRecord {
     _frequency = snapshotData['frequency'] as String?;
     _intervalHours = castToType<double>(snapshotData['interval_hours']);
     _endTime = snapshotData['end_time'] as DateTime?;
+    _isComplete = snapshotData['isComplete'] as bool?;
   }
 
   static CollectionReference get collection =>
@@ -109,6 +115,7 @@ Map<String, dynamic> createMedicationRecordData({
   String? frequency,
   double? intervalHours,
   DateTime? endTime,
+  bool? isComplete,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -120,6 +127,7 @@ Map<String, dynamic> createMedicationRecordData({
       'frequency': frequency,
       'interval_hours': intervalHours,
       'end_time': endTime,
+      'isComplete': isComplete,
     }.withoutNulls,
   );
 
@@ -138,7 +146,8 @@ class MedicationRecordDocumentEquality implements Equality<MedicationRecord> {
         e1?.startTime == e2?.startTime &&
         e1?.frequency == e2?.frequency &&
         e1?.intervalHours == e2?.intervalHours &&
-        e1?.endTime == e2?.endTime;
+        e1?.endTime == e2?.endTime &&
+        e1?.isComplete == e2?.isComplete;
   }
 
   @override
@@ -150,7 +159,8 @@ class MedicationRecordDocumentEquality implements Equality<MedicationRecord> {
         e?.startTime,
         e?.frequency,
         e?.intervalHours,
-        e?.endTime
+        e?.endTime,
+        e?.isComplete
       ]);
 
   @override

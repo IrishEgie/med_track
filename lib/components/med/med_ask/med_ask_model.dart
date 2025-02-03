@@ -60,6 +60,8 @@ class MedAskModel extends FlutterFlowModel<MedAskWidget> {
   String? intervalDDValue;
   FormFieldController<String>? intervalDDValueController;
   DateTime? datePicked2;
+  // Stores action output result for [Custom Action - scheduleReminder] action in Button widget.
+  String? schedMed;
 
   @override
   void initState(BuildContext context) {

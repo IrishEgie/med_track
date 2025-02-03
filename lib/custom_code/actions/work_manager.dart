@@ -11,5 +11,58 @@ import 'package:flutter/material.dart';
 import 'package:workmanager/workmanager.dart';
 
 Future workManager() async {
-  // Add your function code here!
+  // Initialize Workmanager
+  Workmanager().initialize(
+    callbackDispatcher, // The top-level callback function
+    isInDebugMode: true, // Set to false in production
+  );
+
+  print("Workmanager initialized successfully!");
+}
+
+// CallbackDispatcher for Workmanager
+@pragma('vm:entry-point')
+void callbackDispatcher() {
+  Workmanager().executeTask((task, inputData) async {
+    try {
+      // Check if the task is a reminder task
+      if (task == 'reminderTask') {
+        // Extract the reminder details from inputData
+        final name = inputData?['name'] as String?;
+        final dosage = inputData?['dosage'] as String?;
+        final unit = inputData?['unit'] as String?;
+        final interval = inputData?['interval'] as double?;
+        final startTime = inputData?['startTime'] != null
+            ? DateTime.parse(inputData?['startTime'] as String)
+            : null;
+        final endTime = inputData?['endTime'] != null
+            ? DateTime.parse(inputData?['endTime'] as String)
+            : null;
+        final reminderTime = inputData?['reminderTime'] != null
+            ? DateTime.parse(inputData?['reminderTime'] as String)
+            : null;
+
+        // Calculate the next reminder time
+        final nextReminderTime =
+            reminderTime?.add(Duration(hours: interval?.toInt() ?? 0));
+
+        // Trigger the notification with the extracted details
+        await triggerNotif(
+          name ?? 'Unknown Medication',
+          dosage ?? 'Unknown Dosage',
+          unit ?? 'Unknown Unit',
+          interval,
+          startTime,
+          endTime,
+          reminderTime,
+          nextReminderTime,
+        );
+      }
+
+      return Future.value(true); // Task completed successfully
+    } catch (err) {
+      print("Error in task execution: $err");
+      return Future.value(false); // Task failed
+    }
+  });
 }

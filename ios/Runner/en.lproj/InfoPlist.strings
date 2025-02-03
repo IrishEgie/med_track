@@ -1,2 +1,3 @@
 PermissionGroupNotification = "We need access to notifications to send you reminders.";
 NSLocationWhenInUseUsageDescription = "We need access to your location to recmmend the nearest pharmacies near you.";
+hasCustomVibrationsSupport = "This app uses your device's vibration for feedback and notifications to notify you when medication is ready to be taken";

@@ -2,6 +2,7 @@ import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/permissions_util.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart'
     as smooth_page_indicator;
@@ -139,6 +140,13 @@ class _OnBoardWidgetState extends State<OnBoardWidget> {
                                         duration: const Duration(milliseconds: 300),
                                         curve: Curves.ease,
                                       );
+                                      await requestPermission(
+                                          notificationsPermission);
+                                      await requestPermission(
+                                          locationPermission);
+                                      await actions
+                                          .requestPermissionForVibration();
+                                      await actions.checkBatteryOptimization();
                                     },
                                     text: FFLocalizations.of(context).getText(
                                       'hicv9d0h' /* Next */,
@@ -212,10 +220,6 @@ class _OnBoardWidgetState extends State<OnBoardWidget> {
                                         duration: const Duration(milliseconds: 300),
                                         curve: Curves.ease,
                                       );
-                                      await requestPermission(
-                                          notificationsPermission);
-                                      await requestPermission(
-                                          locationPermission);
                                     },
                                     text: FFLocalizations.of(context).getText(
                                       'wc2rjw2z' /* Next */,
