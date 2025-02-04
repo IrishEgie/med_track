@@ -10,16 +10,20 @@ class EduModel extends FlutterFlowModel<EduWidget> {
   late PageCardModel pageCardModel1;
   // Model for PageCard component.
   late PageCardModel pageCardModel2;
+  // Model for PageCard component.
+  late PageCardModel pageCardModel3;
 
   @override
   void initState(BuildContext context) {
     pageCardModel1 = createModel(context, () => PageCardModel());
     pageCardModel2 = createModel(context, () => PageCardModel());
+    pageCardModel3 = createModel(context, () => PageCardModel());
   }
 
   @override
   void dispose() {
     pageCardModel1.dispose();
     pageCardModel2.dispose();
+    pageCardModel3.dispose();
   }
 }

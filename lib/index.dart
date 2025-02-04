@@ -14,3 +14,4 @@ export '/pages/subpages/articles/read_article/read_article_widget.dart'
     show ReadArticleWidget;
 export '/pages/subpages/med_details/med_details/med_details_widget.dart'
     show MedDetailsWidget;
+export '/pages/map/map_widget.dart' show MapWidget;

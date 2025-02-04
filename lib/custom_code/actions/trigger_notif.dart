@@ -1,5 +1,6 @@
 // Automatic FlutterFlow imports
 import '/backend/backend.dart';
+import '/backend/schema/structs/index.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'index.dart'; // Imports other custom actions
@@ -7,6 +8,9 @@ import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart';
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
+
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:vibration/vibration.dart';
 
 Future triggerNotif(
   String name,
@@ -40,8 +44,13 @@ Future triggerNotif(
     // Initialize the plugin
     await flutterLocalNotificationsPlugin.initialize(initializationSettings);
 
+    // Check if this is the last reminder
+    final bool isLastReminder = nextReminderTime == null ||
+        nextReminderTime.isAfter(endTime!) ||
+        nextReminderTime.isAtSameMomentAs(endTime!);
+
     // Format the notification message
-    final notificationMessage = '''
+    String notificationMessage = '''
 ⏰ Medication Reminder ⏰
 
 💊 Time for your medication! 💊
@@ -52,9 +61,22 @@ Future triggerNotif(
 🕒 **Start Time:** ${startTime?.toString()}
 🕒 **Next reminder:** ${nextReminderTime?.toString()}
 🕔 **End Time:** ${endTime?.toString()}
+''';
+
+    // Add a humorous message for the last reminder
+    if (isLastReminder) {
+      notificationMessage += '''
+
+🎉 **This is your last reminder!** 🎉
+You made it! Time to celebrate! 🥳
+Now go conquer the world! 🌍
+''';
+    } else {
+      notificationMessage += '''
 
 Don't forget to take care of yourself! 🌟
 ''';
+    }
 
     // Configure the notification channel for Android
     final AndroidNotificationDetails androidPlatformChannelSpecifics =

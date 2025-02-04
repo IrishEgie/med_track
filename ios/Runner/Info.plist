@@ -58,11 +58,10 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 
-
+	<key>NSLocationWhenInUseUsageDescription</key>
+    <string>In order to search nearby, this app requires access to your current location.</string>
 	<key>PermissionGroupNotification</key>
     <string>We need access to notifications to send you reminders.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-    <string>We need access to your location to recmmend the nearest pharmacies near you.</string>
 	<key>hasCustomVibrationsSupport</key>
     <string>This app uses your device's vibration for feedback and notifications to notify you when medication is ready to be taken</string>
 

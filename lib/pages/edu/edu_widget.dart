@@ -152,7 +152,33 @@ class _EduWidgetState extends State<EduWidget> {
                         ),
                       ].divide(const SizedBox(width: 8.0)),
                     ),
-                  ].divide(const SizedBox(height: 16.0)),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            context.pushNamed('Map');
+                          },
+                          child: wrapWithModel(
+                            model: _model.pageCardModel3,
+                            updateCallback: () => safeSetState(() {}),
+                            child: const PageCardWidget(
+                              cardIcon: Icon(
+                                Icons.map_rounded,
+                                size: 36.0,
+                              ),
+                              cardTitle: 'Map',
+                            ),
+                          ),
+                        ),
+                      ].divide(const SizedBox(width: 8.0)),
+                    ),
+                  ].divide(const SizedBox(height: 8.0)),
                 ),
               ),
             ].divide(const SizedBox(height: 16.0)),

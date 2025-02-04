@@ -6,3 +6,4 @@ export 'schedule_reminder.dart' show scheduleReminder;
 export 'request_permission_for_vibration.dart'
     show requestPermissionForVibration;
 export 'check_battery_optimization.dart' show checkBatteryOptimization;
+export 'nearby_places.dart' show nearbyPlaces;

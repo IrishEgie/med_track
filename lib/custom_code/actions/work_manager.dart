@@ -1,5 +1,6 @@
 // Automatic FlutterFlow imports
 import '/backend/backend.dart';
+import '/backend/schema/structs/index.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'index.dart'; // Imports other custom actions
@@ -14,7 +15,7 @@ Future workManager() async {
   // Initialize Workmanager
   Workmanager().initialize(
     callbackDispatcher, // The top-level callback function
-    isInDebugMode: true, // Set to false in production
+    isInDebugMode: false, // Set to false in production
   );
 
   print("Workmanager initialized successfully!");

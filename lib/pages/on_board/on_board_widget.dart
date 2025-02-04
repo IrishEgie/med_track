@@ -146,7 +146,9 @@ class _OnBoardWidgetState extends State<OnBoardWidget> {
                                           locationPermission);
                                       await actions
                                           .requestPermissionForVibration();
-                                      await actions.checkBatteryOptimization();
+                                      await actions.checkBatteryOptimization(
+                                        context,
+                                      );
                                     },
                                     text: FFLocalizations.of(context).getText(
                                       'hicv9d0h' /* Next */,

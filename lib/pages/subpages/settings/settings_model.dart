@@ -1,4 +1,4 @@
-import '/components/light/light_widget.dart';
+import '/components/settings/light/light_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'settings_widget.dart' show SettingsWidget;

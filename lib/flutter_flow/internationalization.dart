@@ -483,6 +483,25 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'tl': 'Bahay',
     },
   },
+  // Map
+  {
+    'e3bi54fh': {
+      'en': 'Healthcare Map',
+      'tl': '',
+    },
+    'sfgz7tvo': {
+      'en': 'Select Location',
+      'tl': '',
+    },
+    '2vey6010': {
+      'en': 'Search',
+      'tl': '',
+    },
+    'xrgacqdp': {
+      'en': 'Nearby Locations',
+      'tl': '',
+    },
+  },
   // AuthUserInfoForm
   {
     'vbi3yjm2': {
@@ -755,21 +774,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'y4co6ykw': {
       'en': 'Save',
       'tl': 'Susunod',
-    },
-  },
-  // counter
-  {
-    '0nstjqse': {
-      'en': 'Dose',
-      'tl': 'Dosis',
-    },
-    'fm4o02vw': {
-      'en': 'Cancel',
-      'tl': 'Kanselahin',
-    },
-    'w9gulzwr': {
-      'en': 'Confirm',
-      'tl': 'Kumpirmahin',
     },
   },
   // Miscellaneous
