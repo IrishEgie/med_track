@@ -4,12 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:from_css_color/from_css_color.dart';
 
 import '/backend/backend.dart';
+import '/backend/schema/structs/index.dart';
 
 import '../../flutter_flow/lat_lng.dart';
 import '../../flutter_flow/place.dart';
 import '../../flutter_flow/uploaded_file.dart';
-
-import 'package:debug_panel_proto/debug_panel_proto.dart';
 
 /// SERIALIZATION HELPERS
 
@@ -92,6 +91,9 @@ String? serializeParam(
         final reference = (param as FirestoreRecord).reference;
         data = _serializeDocumentReference(reference);
 
+      case ParamType.DataStruct:
+        data = param is BaseStruct ? param.serialize() : null;
+
       default:
         data = null;
     }
@@ -99,108 +101,6 @@ String? serializeParam(
   } catch (e) {
     print('Error serializing parameter: $e');
     return null;
-  }
-}
-
-DebugDataField debugSerializeParam(
-  dynamic param,
-  ParamType paramType, {
-  bool isList = false,
-  String? link,
-  String? searchReference,
-  String? name,
-  bool? nullable,
-}) {
-  try {
-    if (isList) {
-      final values = (param as Iterable?)
-          ?.map((p) => debugSerializeParam(
-                p,
-                paramType,
-                isList: false,
-              ))
-          .toList();
-      return DebugDataField(
-        type: _kParamTypeProtoMap[paramType],
-        listValue: ListDebugDataField(values: values),
-        link: link,
-        searchReference: searchReference,
-        name: name,
-        nullable: nullable,
-      );
-    }
-    String? data;
-    var type = _kParamTypeProtoMap[paramType];
-    if (param != null) {
-      switch (paramType) {
-        case ParamType.int:
-          data = param.toString();
-        case ParamType.double:
-          data = param.toString();
-        case ParamType.String:
-          data = param;
-        case ParamType.bool:
-          data = param ? 'true' : 'false';
-        case ParamType.DateTime:
-          data = (param as DateTime).millisecondsSinceEpoch.toString();
-        case ParamType.DateTimeRange:
-          data = dateTimeRangeToString(param as DateTimeRange);
-        case ParamType.LatLng:
-          data = (param as LatLng).serialize();
-        case ParamType.Color:
-          data = (param as Color).toCssString();
-        case ParamType.FFPlace:
-          data = placeToString(param as FFPlace);
-        case ParamType.FFUploadedFile:
-          data = uploadedFileToString(param as FFUploadedFile);
-        case ParamType.JSON:
-          data = json.encode(param);
-        case ParamType.DocumentReference:
-          data = _serializeDocumentReference(param as DocumentReference);
-        case ParamType.Document:
-          return DebugDataField(
-            type: DebugDataField_ParamType.DOCUMENT,
-            mapValue: MapDebugDataField(
-              values: param.toDebugSerializableMap(),
-            ),
-            link: link,
-            searchReference: searchReference,
-            name: name,
-            nullable: nullable,
-          );
-
-        case ParamType.Action:
-        case ParamType.Widget:
-          data = param.runtimeType.toString();
-        case ParamType.ApiResponse:
-          return DebugDataField(
-            type: DebugDataField_ParamType.DATA_STRUCT,
-            mapValue: MapDebugDataField(
-              values: {
-                'statusCode':
-                    debugSerializeParam(param.statusCode, ParamType.int),
-                'body': debugSerializeParam(param.bodyText, ParamType.String),
-              },
-            ),
-            link: link,
-            name: name,
-            nullable: nullable,
-          );
-        default:
-          data = null;
-      }
-    }
-    return DebugDataField(
-      serializedValue: data,
-      type: type,
-      link: link,
-      searchReference: searchReference,
-      name: name,
-      nullable: nullable,
-    );
-  } catch (e) {
-    print('Error debug serializing parameter: $e');
-    return DebugDataField();
   }
 }
 
@@ -281,36 +181,18 @@ enum ParamType {
   FFPlace,
   FFUploadedFile,
   JSON,
-  Action,
-  Widget,
-  ApiResponse,
+
   Document,
   DocumentReference,
+  DataStruct,
 }
-
-const _kParamTypeProtoMap = {
-  ParamType.int: DebugDataField_ParamType.INT,
-  ParamType.double: DebugDataField_ParamType.DOUBLE,
-  ParamType.String: DebugDataField_ParamType.STRING,
-  ParamType.bool: DebugDataField_ParamType.BOOL,
-  ParamType.DateTime: DebugDataField_ParamType.DATE_TIME,
-  ParamType.DateTimeRange: DebugDataField_ParamType.DATE_TIME_RANGE,
-  ParamType.LatLng: DebugDataField_ParamType.LAT_LNG,
-  ParamType.Color: DebugDataField_ParamType.COLOR,
-  ParamType.FFPlace: DebugDataField_ParamType.FF_PLACE,
-  ParamType.FFUploadedFile: DebugDataField_ParamType.FF_UPLOADED_FILE,
-  ParamType.JSON: DebugDataField_ParamType.JSON,
-  ParamType.Action: DebugDataField_ParamType.ACTION,
-  ParamType.Widget: DebugDataField_ParamType.WIDGET,
-  ParamType.Document: DebugDataField_ParamType.DOCUMENT,
-  ParamType.DocumentReference: DebugDataField_ParamType.DOCUMENT_REFERENCE,
-};
 
 dynamic deserializeParam<T>(
   String? param,
   ParamType paramType,
   bool isList, {
   List<String>? collectionNamePath,
+  StructBuilder<T>? structBuilder,
 }) {
   try {
     if (param == null) {
@@ -324,8 +206,13 @@ dynamic deserializeParam<T>(
       return paramValues
           .where((p) => p is String)
           .map((p) => p as String)
-          .map((p) => deserializeParam<T>(p, paramType, false,
-              collectionNamePath: collectionNamePath))
+          .map((p) => deserializeParam<T>(
+                p,
+                paramType,
+                false,
+                collectionNamePath: collectionNamePath,
+                structBuilder: structBuilder,
+              ))
           .where((p) => p != null)
           .map((p) => p! as T)
           .toList();
@@ -358,6 +245,10 @@ dynamic deserializeParam<T>(
         return json.decode(param);
       case ParamType.DocumentReference:
         return _deserializeDocumentReference(param, collectionNamePath ?? []);
+
+      case ParamType.DataStruct:
+        final data = json.decode(param) as Map<String, dynamic>? ?? {};
+        return structBuilder != null ? structBuilder(data) : null;
 
       default:
         return null;

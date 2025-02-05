@@ -1,7 +1,10 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
+import '/flutter_flow/permissions_util.dart';
 import 'on_board_widget.dart' show OnBoardWidget;
 import 'package:smooth_page_indicator/smooth_page_indicator.dart'
     as smooth_page_indicator;
@@ -23,42 +26,9 @@ class OnBoardModel extends FlutterFlowModel<OnBoardWidget> {
       ? pageViewController!.page!.round()
       : 0;
 
-  final Map<String, DebugDataField> debugGeneratorVariables = {};
-  final Map<String, DebugDataField> debugBackendQueries = {};
-  final Map<String, FlutterFlowModel> widgetBuilderComponents = {};
   @override
-  void initState(BuildContext context) {
-    debugLogWidgetClass(this);
-  }
+  void initState(BuildContext context) {}
 
   @override
   void dispose() {}
-
-  @override
-  WidgetClassDebugData toWidgetClassDebugData() => WidgetClassDebugData(
-        widgetStates: {
-          'pageViewCurrentIndex': debugSerializeParam(
-            pageViewCurrentIndex,
-            ParamType.int,
-            link:
-                'https://app.flutterflow.io/project/med-track-k207uy?tab=uiBuilder&page=OnBoard',
-            name: 'int',
-            nullable: true,
-          )
-        },
-        generatorVariables: debugGeneratorVariables,
-        backendQueries: debugBackendQueries,
-        componentStates: {
-          ...widgetBuilderComponents.map(
-            (key, value) => MapEntry(
-              key,
-              value.toWidgetClassDebugData(),
-            ),
-          ),
-        }.withoutNulls,
-        link:
-            'https://app.flutterflow.io/project/med-track-k207uy/tab=uiBuilder&page=OnBoard',
-        searchReference: 'reference=OgdPbkJvYXJkUAFaB09uQm9hcmQ=',
-        widgetClassName: 'OnBoard',
-      );
 }

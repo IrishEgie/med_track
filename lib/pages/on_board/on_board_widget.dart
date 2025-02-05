@@ -1,7 +1,10 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
+import '/flutter_flow/permissions_util.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart'
     as smooth_page_indicator;
 import 'package:flutter/material.dart';
@@ -19,7 +22,7 @@ class OnBoardWidget extends StatefulWidget {
   State<OnBoardWidget> createState() => _OnBoardWidgetState();
 }
 
-class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
+class _OnBoardWidgetState extends State<OnBoardWidget> {
   late OnBoardModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
@@ -31,10 +34,18 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      if (!FFAppState().newSetup) {
-        context.pushNamed('Home');
+      FFAppState().newSetup = true;
+      safeSetState(() {});
+      if (FFAppState().newSetup == true) {
+        return;
       }
+
+      context.pushNamed('Home');
+
+      return;
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -45,46 +56,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final route = DebugModalRoute.of(context);
-    if (route != null) {
-      routeObserver.subscribe(this, route);
-    }
-    debugLogGlobalProperty(context);
-  }
-
-  @override
-  void didPopNext() {
-    if (mounted && DebugFlutterFlowModelContext.maybeOf(context) == null) {
-      setState(() => _model.isRouteVisible = true);
-      debugLogWidgetClass(_model);
-    }
-  }
-
-  @override
-  void didPush() {
-    if (mounted && DebugFlutterFlowModelContext.maybeOf(context) == null) {
-      setState(() => _model.isRouteVisible = true);
-      debugLogWidgetClass(_model);
-    }
-  }
-
-  @override
-  void didPop() {
-    _model.isRouteVisible = false;
-  }
-
-  @override
-  void didPushNext() {
-    _model.isRouteVisible = false;
-  }
-
-  @override
   Widget build(BuildContext context) {
-    DebugFlutterFlowModelContext.maybeOf(context)
-        ?.parentModelCallback
-        ?.call(_model);
     context.watch<FFAppState>();
 
     return GestureDetector(
@@ -105,7 +77,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
               children: [
                 Container(
                   width: double.infinity,
-                  height: MediaQuery.sizeOf(context).height * 0.8,
+                  height: MediaQuery.sizeOf(context).height * 0.6,
                   decoration: BoxDecoration(),
                   child: Container(
                     width: double.infinity,
@@ -117,53 +89,68 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                               0.0, 0.0, 0.0, 40.0),
                           child: PageView(
                             controller: _model.pageViewController ??=
-                                PageController(initialPage: 0)
-                                  ..addListener(() {
-                                    debugLogWidgetClass(_model);
-                                  }),
+                                PageController(initialPage: 0),
                             scrollDirection: Axis.horizontal,
                             children: [
                               Column(
                                 mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Align(
-                                    alignment: AlignmentDirectional(0.0, -1.0),
-                                    child: Text(
-                                      FFLocalizations.of(context).getText(
-                                        'cp5jniws' /* Welcome to MedTrack! */,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                      style: FlutterFlowTheme.of(context)
-                                          .displayLarge
-                                          .override(
-                                            fontFamily: 'Outfit',
-                                            letterSpacing: 0.0,
-                                            fontWeight: FontWeight.bold,
+                                  Column(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Align(
+                                        alignment:
+                                            AlignmentDirectional(0.0, -1.0),
+                                        child: Text(
+                                          FFLocalizations.of(context).getText(
+                                            'cp5jniws' /* Welcome to MedTrack! */,
                                           ),
-                                    ),
-                                  ),
-                                  Align(
-                                    alignment: AlignmentDirectional(0.0, -1.0),
-                                    child: Text(
-                                      FFLocalizations.of(context).getText(
-                                        '6jrp0dvk' /* Track your medications, set re... */,
+                                          textAlign: TextAlign.center,
+                                          style: FlutterFlowTheme.of(context)
+                                              .displayLarge
+                                              .override(
+                                                fontFamily: 'Outfit',
+                                                letterSpacing: 0.0,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
                                       ),
-                                      textAlign: TextAlign.center,
-                                      style: FlutterFlowTheme.of(context)
-                                          .headlineSmall
-                                          .override(
-                                            fontFamily: 'Outfit',
-                                            letterSpacing: 0.0,
-                                            fontWeight: FontWeight.normal,
+                                      Align(
+                                        alignment:
+                                            AlignmentDirectional(0.0, -1.0),
+                                        child: Text(
+                                          FFLocalizations.of(context).getText(
+                                            '6jrp0dvk' /* Track your medications, set re... */,
                                           ),
-                                    ),
+                                          textAlign: TextAlign.center,
+                                          style: FlutterFlowTheme.of(context)
+                                              .headlineSmall
+                                              .override(
+                                                fontFamily: 'Outfit',
+                                                letterSpacing: 0.0,
+                                                fontWeight: FontWeight.normal,
+                                              ),
+                                        ),
+                                      ),
+                                    ].divide(SizedBox(height: 16.0)),
                                   ),
                                   FFButtonWidget(
                                     onPressed: () async {
                                       await _model.pageViewController?.nextPage(
                                         duration: Duration(milliseconds: 300),
                                         curve: Curves.ease,
+                                      );
+                                      await requestPermission(
+                                          notificationsPermission);
+                                      await requestPermission(
+                                          locationPermission);
+                                      await actions
+                                          .requestPermissionForVibration();
+                                      await actions.checkBatteryOptimization(
+                                        context,
                                       );
                                     },
                                     text: FFLocalizations.of(context).getText(
@@ -189,40 +176,48 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                       borderRadius: BorderRadius.circular(64.0),
                                     ),
                                   ),
-                                ].divide(SizedBox(height: 16.0)),
+                                ],
                               ),
                               Column(
                                 mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    FFLocalizations.of(context).getText(
-                                      'mzymf340' /* Request necessary permissions */,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                    style: FlutterFlowTheme.of(context)
-                                        .headlineLarge
-                                        .override(
-                                          fontFamily: 'Outfit',
-                                          letterSpacing: 0.0,
-                                          fontWeight: FontWeight.bold,
+                                  Column(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        FFLocalizations.of(context).getText(
+                                          'mzymf340' /* Request necessary permissions */,
                                         ),
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        16.0, 0.0, 16.0, 0.0),
-                                    child: Text(
-                                      FFLocalizations.of(context).getText(
-                                        '88dxx8nl' /* We need access to notification... */,
+                                        textAlign: TextAlign.center,
+                                        style: FlutterFlowTheme.of(context)
+                                            .displayMedium
+                                            .override(
+                                              fontFamily: 'Outfit',
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                       ),
-                                      textAlign: TextAlign.center,
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            fontFamily: 'Manrope',
-                                            letterSpacing: 0.0,
+                                      Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            16.0, 0.0, 16.0, 0.0),
+                                        child: Text(
+                                          FFLocalizations.of(context).getText(
+                                            '88dxx8nl' /* We need access to notification... */,
                                           ),
-                                    ),
+                                          textAlign: TextAlign.center,
+                                          style: FlutterFlowTheme.of(context)
+                                              .headlineSmall
+                                              .override(
+                                                fontFamily: 'Outfit',
+                                                letterSpacing: 0.0,
+                                                fontWeight: FontWeight.normal,
+                                              ),
+                                        ),
+                                      ),
+                                    ].divide(SizedBox(height: 16.0)),
                                   ),
                                   FFButtonWidget(
                                     onPressed: () async {
@@ -254,14 +249,16 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                       borderRadius: BorderRadius.circular(64.0),
                                     ),
                                   ),
-                                ].divide(SizedBox(height: 16.0)),
+                                ],
                               ),
                               Column(
                                 mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Column(
                                     mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         FFLocalizations.of(context).getText(
@@ -272,6 +269,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                             .override(
                                               fontFamily: 'Outfit',
                                               letterSpacing: 0.0,
+                                              fontWeight: FontWeight.bold,
                                             ),
                                       ),
                                       Text(
@@ -279,9 +277,9 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                           '9hysw5nb' /* Welcome to MedTrack! */,
                                         ),
                                         style: FlutterFlowTheme.of(context)
-                                            .labelLarge
+                                            .titleLarge
                                             .override(
-                                              fontFamily: 'Manrope',
+                                              fontFamily: 'Outfit',
                                               letterSpacing: 0.0,
                                             ),
                                       ),
@@ -289,10 +287,17 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                   ),
                                   FFButtonWidget(
                                     onPressed: () async {
-                                      context.pushNamed('Home');
-
                                       FFAppState().newSetup = false;
                                       safeSetState(() {});
+                                      GoRouter.of(context).prepareAuthEvent();
+                                      final user = await authManager
+                                          .signInAnonymously(context);
+                                      if (user == null) {
+                                        return;
+                                      }
+
+                                      context.goNamedAuth(
+                                          'Home', context.mounted);
                                     },
                                     text: FFLocalizations.of(context).getText(
                                       'nzarxdai' /* Home */,
@@ -329,10 +334,7 @@ class _OnBoardWidgetState extends State<OnBoardWidget> with RouteAware {
                                 0.0, 0.0, 0.0, 16.0),
                             child: smooth_page_indicator.SmoothPageIndicator(
                               controller: _model.pageViewController ??=
-                                  PageController(initialPage: 0)
-                                    ..addListener(() {
-                                      debugLogWidgetClass(_model);
-                                    }),
+                                  PageController(initialPage: 0),
                               count: 3,
                               axisDirection: Axis.horizontal,
                               onDotClicked: (i) async {

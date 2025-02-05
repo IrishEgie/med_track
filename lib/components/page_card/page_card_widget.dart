@@ -12,13 +12,10 @@ export 'page_card_model.dart';
 class PageCardWidget extends StatefulWidget {
   const PageCardWidget({
     super.key,
-    Color? fillColor,
     required this.cardIcon,
     String? cardTitle,
-  })  : this.fillColor = fillColor ?? const Color(0xFFBEBBBB),
-        this.cardTitle = cardTitle ?? 'Card Title';
+  }) : this.cardTitle = cardTitle ?? 'Card Title';
 
-  final Color fillColor;
   final Widget? cardIcon;
   final String cardTitle;
 
@@ -26,7 +23,7 @@ class PageCardWidget extends StatefulWidget {
   State<PageCardWidget> createState() => _PageCardWidgetState();
 }
 
-class _PageCardWidgetState extends State<PageCardWidget> with RouteAware {
+class _PageCardWidgetState extends State<PageCardWidget> {
   late PageCardModel _model;
 
   @override
@@ -39,6 +36,8 @@ class _PageCardWidgetState extends State<PageCardWidget> with RouteAware {
   void initState() {
     super.initState();
     _model = createModel(context, () => PageCardModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -49,75 +48,39 @@ class _PageCardWidgetState extends State<PageCardWidget> with RouteAware {
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final route = DebugModalRoute.of(context);
-    if (route != null) {
-      routeObserver.subscribe(this, route);
-    }
-    debugLogGlobalProperty(context);
-  }
-
-  @override
-  void didPopNext() {
-    if (mounted && DebugFlutterFlowModelContext.maybeOf(context) == null) {
-      setState(() => _model.isRouteVisible = true);
-      debugLogWidgetClass(_model);
-    }
-  }
-
-  @override
-  void didPush() {
-    if (mounted && DebugFlutterFlowModelContext.maybeOf(context) == null) {
-      setState(() => _model.isRouteVisible = true);
-      debugLogWidgetClass(_model);
-    }
-  }
-
-  @override
-  void didPop() {
-    _model.isRouteVisible = false;
-  }
-
-  @override
-  void didPushNext() {
-    _model.isRouteVisible = false;
-  }
-
-  @override
   Widget build(BuildContext context) {
-    DebugFlutterFlowModelContext.maybeOf(context)
-        ?.parentModelCallback
-        ?.call(_model);
-
-    return Container(
-      width: 150.0,
-      height: 150.0,
-      decoration: BoxDecoration(
-        color: valueOrDefault<Color>(
-          widget!.fillColor,
-          FlutterFlowTheme.of(context).alternate,
-        ),
+    return Material(
+      color: Colors.transparent,
+      elevation: 2.0,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16.0),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.max,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          widget!.cardIcon!,
-          Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
-            child: Text(
-              widget!.cardTitle,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              style: FlutterFlowTheme.of(context).bodyMedium.override(
-                    fontFamily: 'Manrope',
-                    letterSpacing: 0.0,
-                  ),
+      child: Container(
+        width: 150.0,
+        height: 150.0,
+        decoration: BoxDecoration(
+          color: FlutterFlowTheme.of(context).secondaryBackground,
+          borderRadius: BorderRadius.circular(16.0),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            widget!.cardIcon!,
+            Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+              child: Text(
+                widget!.cardTitle,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: FlutterFlowTheme.of(context).bodyMedium.override(
+                      fontFamily: 'Manrope',
+                      letterSpacing: 0.0,
+                    ),
+              ),
             ),
-          ),
-        ].divide(SizedBox(height: 16.0)),
+          ].divide(SizedBox(height: 16.0)),
+        ),
       ),
     );
   }

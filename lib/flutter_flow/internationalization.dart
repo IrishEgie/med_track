@@ -148,77 +148,341 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   {
     'c3m9rhi3': {
       'en': 'How are you feeling today?',
-      'tl': '',
+      'tl': 'Ano ang pakiramdam mo ngayon?',
+    },
+    'm0ah3p8k': {
+      'en': 'Emergency contacts',
+      'tl': 'Ano ang pakiramdam mo ngayon?',
+    },
+    'jntalnzt': {
+      'en': 'Home',
+      'tl': 'Bahay',
     },
   },
   // Med
   {
     'qs8cw9tw': {
       'en': 'How are you feeling today?',
-      'tl': '',
+      'tl': 'Ano ang pakiramdam mo ngayon?',
     },
     'b6l44900': {
       'en': 'Get Started',
-      'tl': '',
+      'tl': 'Magsimula',
     },
     '4lftmy6s': {
       'en': 'Add reminders for your medication, & track your inventory',
-      'tl': '',
+      'tl':
+          'Magdagdag ng mga paalala para sa iyong gamot, at subaybayan ang iyong imbentaryo',
     },
     'dprpkmxf': {
       'en': 'Add first reminder',
-      'tl': '',
+      'tl': 'Magdagdag ng unang paalala',
+    },
+    '5mhlskno': {
+      'en': 'Med',
+      'tl': 'Med',
     },
   },
   // Edu
   {
     'zozwjp4r': {
       'en': 'Education & Awareness',
-      'tl': '',
+      'tl': 'Edukasyon at Kamalayan',
+    },
+    'zdkqvu72': {
+      'en': 'Education',
+      'tl': 'Bahay',
     },
   },
   // OnBoard
   {
     'cp5jniws': {
       'en': 'Welcome to MedTrack!',
-      'tl': '',
+      'tl': 'Maligayang pagdating sa MedTrack!',
     },
     '6jrp0dvk': {
       'en':
           'Track your medications, set reminders, and stay on top of your health.',
-      'tl': '',
+      'tl':
+          'Subaybayan ang iyong mga gamot, magtakda ng mga paalala, at manatili sa itaas ng iyong kalusugan.',
     },
     'hicv9d0h': {
       'en': 'Next',
-      'tl': '',
+      'tl': 'Susunod',
     },
     'mzymf340': {
       'en': 'Request necessary permissions',
-      'tl': '',
+      'tl': 'Humiling ng mga kinakailangang pahintulot',
     },
     '88dxx8nl': {
       'en':
           'We need access to notifications to send you reminders, & recommend the nearest pharmacies near you',
-      'tl': '',
+      'tl':
+          'Kailangan namin ng access sa mga notification para magpadala sa iyo ng mga paalala, at magrekomenda ng mga pinakamalapit na parmasya na malapit sa iyo',
     },
     'wc2rjw2z': {
       'en': 'Next',
-      'tl': '',
+      'tl': 'Susunod',
     },
     'esmao05z': {
       'en': 'All done!',
-      'tl': '',
+      'tl': 'Tapos na lahat!',
     },
     '9hysw5nb': {
       'en': 'Welcome to MedTrack!',
-      'tl': '',
+      'tl': 'Maligayang pagdating sa MedTrack!',
     },
     'nzarxdai': {
       'en': 'Home',
-      'tl': '',
+      'tl': 'Bahay',
     },
     'qsx48mpf': {
       'en': 'Home',
+      'tl': 'Bahay',
+    },
+  },
+  // Welcome
+  {
+    '8l0jhn3x': {
+      'en': 'Welcome',
+      'tl': 'Maligayang pagdating',
+    },
+    'av8guic1': {
+      'en': 'Home',
+      'tl': 'Bahay',
+    },
+  },
+  // Articles
+  {
+    'v6942wom': {
+      'en': ' Glow Up: Taking Care of Your Skin',
+      'tl': 'Glow Up: Pangangalaga sa Iyong Balat',
+    },
+    'a8ppbcup': {
+      'en':
+          '### **1. Glow Up: Taking Care of Your Skin**  Your skin is your body’s largest organ and deserves some TLC! Start by staying hydrated—drink at least 8 glasses of water daily. Incorporate a balanced diet rich in antioxidants, such as berries, spinach, and nuts, to combat free radicals and promote healthy skin. Don’t forget sunscreen (SPF 30 or higher) to protect against harmful UV rays, even on cloudy days. For a natural remedy, try applying aloe vera gel to soothe irritation or honey as a gentle moisturizer. Regular exfoliation (1-2 times a week) can also help remove dead skin cells and reveal a brighter complexion. Remember, consistency is key to achieving that healthy, radiant glow!  ',
+      'tl': '',
+    },
+    'cy0ftjrn': {
+      'en': 'Glow Up: Taking Care of Your Skin',
+      'tl': '',
+    },
+    'l6y4xcap': {
+      'en': 'Heart Matters: Boosting Your Cardiovascular Health',
+      'tl': 'Mahalaga sa Puso: Pagpapalakas ng Iyong Cardiovascular Health',
+    },
+    'ug6u0xy1': {
+      'en':
+          '### **2. Heart Matters: Boosting Your Cardiovascular Health**  \nYour heart works hard, so show it some love! \n\nRegular cardio exercises like brisk walking, jogging, or cycling can improve circulation and strengthen your heart. \n\nPair this with a diet low in saturated fats and high in omega-3s, found in foods like salmon, walnuts, and flaxseeds. Incorporate garlic into your meals, as it’s known to support heart health by reducing blood pressure and cholesterol. \n\nAdditionally, deep breathing exercises or yoga can help reduce stress, which is crucial for maintaining a healthy heart. \n\nDon’t forget to monitor your blood pressure regularly and consult your doctor for personalized advice.  \n',
+      'tl': '',
+    },
+    'n90koa8k': {
+      'en': 'Heart Matters: Boosting Your Cardiovascular Health',
+      'tl': '',
+    },
+    'q9a159ct': {
+      'en': 'Joint Joy: Keeping Your Joints Healthy',
+      'tl':
+          'Pinagsanib na Kagalakan: Pagpapanatiling Malusog ang Iyong Mga Kasukasuan',
+    },
+    '6zh70dvg': {
+      'en':
+          '### **3. Joint Joy: Keeping Your Joints Healthy**  \nJoints are the unsung heroes of movement, so keep them in top shape! \n\nLow-impact exercises like swimming, yoga, or tai chi can improve flexibility and reduce stiffness. \n\nIncorporate anti-inflammatory foods like turmeric, ginger, and leafy greens into your diet to support joint health. For natural relief, try warm compresses or Epsom salt baths to ease discomfort and improve mobility. Stretching daily can also help maintain joint flexibility and prevent injuries. \n\nIf you experience persistent pain, consult a healthcare professional for tailored recommendations.  \n',
+      'tl': '',
+    },
+    '61r35ved': {
+      'en': 'Joint Joy: Keeping Your Joints Healthy',
+      'tl': '',
+    },
+    'a1286pbc': {
+      'en': 'Muscle Mastery: Building and Maintaining Strength',
+      'tl': 'Muscle Mastery: Pagbuo at Pagpapanatili ng Lakas',
+    },
+    '3vkatgb8': {
+      'en':
+          '### **4. Muscle Mastery: Building and Maintaining Strength**  \nStrong muscles are essential for overall health and mobility. \n\nIncorporate strength training exercises like weightlifting, resistance bands, or bodyweight exercises (e.g., push-ups, squats) into your routine at least 2-3 times a week. \n\nProtein-rich foods like eggs, lean meat, beans, and lentils are crucial for muscle repair and growth. For recovery, ensure you’re getting enough sleep and staying hydrated. \n\nStretching after workouts can help prevent soreness and improve flexibility. \n\nIf you experience muscle pain, a warm bath or gentle massage can provide relief. Remember, rest and proper nutrition are just as important as the workout itself!  \n',
+      'tl': '',
+    },
+    '9ssvwrk7': {
+      'en': 'Muscle Mastery: Building and Maintaining Strength',
+      'tl': '',
+    },
+    'wfh0y58j': {
+      'en': 'Articles',
+      'tl': 'Mga artikulo',
+    },
+    'owgv1yra': {
+      'en': 'Home',
+      'tl': 'Bahay',
+    },
+  },
+  // Settings
+  {
+    'jbr7iv2d': {
+      'en': 'Settings',
+      'tl': 'Mga setting',
+    },
+    '02e1k9gd': {
+      'en': 'Notifications',
+      'tl': 'Mga abiso',
+    },
+    '65qr99hz': {
+      'en': 'Push Notifications',
+      'tl': 'Mga Push Notification',
+    },
+    '4nz21lkg': {
+      'en': 'Preferences',
+      'tl': 'Mga Kagustuhan',
+    },
+    'rhfmjzkr': {
+      'en': 'App Theme',
+      'tl': 'Tema ng App',
+    },
+    'eu9mvad5': {
+      'en': 'Language',
+      'tl': 'Wika',
+    },
+    'wa8tj3i5': {
+      'en': 'Select...',
+      'tl': 'Pumili...',
+    },
+    'q31gixrh': {
+      'en': 'Search...',
+      'tl': 'Hanapin...',
+    },
+    'c8rck2d6': {
+      'en': 'English',
+      'tl': 'English',
+    },
+    'sh1ni7ya': {
+      'en': 'Tagalog',
+      'tl': 'Tagalog',
+    },
+    '6ho90gvw': {
+      'en': 'Support',
+      'tl': 'Suporta',
+    },
+    '32s0ry0n': {
+      'en': 'Help Center',
+      'tl': 'Help Center',
+    },
+    'k0vh7ovn': {
+      'en': 'Contact Support',
+      'tl': 'Makipag-ugnayan sa Suporta',
+    },
+    '813x3kbi': {
+      'en': 'Terms of Service',
+      'tl': 'Mga Tuntunin ng Serbisyo',
+    },
+    'gguf3vvt': {
+      'en': 'Privacy Policy',
+      'tl': 'Patakaran sa Privacy',
+    },
+  },
+  // Intro
+  {
+    '45gdv7br': {
+      'en': 'Intro',
+      'tl': 'Intro',
+    },
+    'uxy3llrf': {
+      'en': 'Home',
+      'tl': 'Bahay',
+    },
+  },
+  // Emergency
+  {
+    '739fv6wu': {
+      'en': 'Emergency Contacts',
+      'tl': '',
+    },
+    'sw8thdsy': {
+      'en': 'Emergency Services',
+      'tl': '',
+    },
+    '6dl770u4': {
+      'en': 'Emergency - 911',
+      'tl': '',
+    },
+    'rxtr379a': {
+      'en': 'Police, Fire, Ambulance',
+      'tl': '',
+    },
+    'iwerx4ac': {
+      'en': 'Support Services',
+      'tl': '',
+    },
+    'dr6ke2ui': {
+      'en': 'Crisis Helpline',
+      'tl': '',
+    },
+    'piwjizuj': {
+      'en': '24/7 Support Available',
+      'tl': '',
+    },
+    'l18q7c13': {
+      'en': 'Would you like to add a new Contact?',
+      'tl': '',
+    },
+    'aaqggsjj': {
+      'en': 'Seems like you do not have any emergency contact yet',
+      'tl': '',
+    },
+    'yx7qgqpz': {
+      'en': 'Personal Contacts',
+      'tl': '',
+    },
+    'iia18r42': {
+      'en': 'Add New Contact',
+      'tl': '',
+    },
+  },
+  // ReadArticle
+  {
+    'hwrjebw5': {
+      'en': 'Home',
+      'tl': 'Bahay',
+    },
+  },
+  // MedDetails
+  {
+    'cj4ze9pe': {
+      'en': 'Medication Schedule',
+      'tl': '',
+    },
+    'ydqfld8p': {
+      'en': 'Pause reminders',
+      'tl': '',
+    },
+    'gk73omvi': {
+      'en': 'Delete medication',
+      'tl': '',
+    },
+    'ytcp6vaq': {
+      'en': 'Medication Details',
+      'tl': 'Bahay',
+    },
+    '2ivn6q3u': {
+      'en': 'Home',
+      'tl': 'Bahay',
+    },
+  },
+  // Map
+  {
+    'e3bi54fh': {
+      'en': 'Healthcare Map',
+      'tl': '',
+    },
+    'sfgz7tvo': {
+      'en': 'Select Location',
+      'tl': '',
+    },
+    '2vey6010': {
+      'en': 'Search',
+      'tl': '',
+    },
+    'xrgacqdp': {
+      'en': 'Nearby Locations',
       'tl': '',
     },
   },
@@ -226,111 +490,307 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   {
     'vbi3yjm2': {
       'en': 'Personal Details',
-      'tl': '',
+      'tl': 'Mga Personal na Detalye',
     },
     '9z9li9yf': {
       'en': 'Setup Your personal details & app account',
-      'tl': '',
+      'tl': 'I-setup ang Iyong mga personal na detalye at app account',
     },
     'k4bm4lby': {
       'en': 'Full Name',
-      'tl': '',
+      'tl': 'Buong Pangalan',
     },
     '4b3snz4a': {
       'en': 'Age',
-      'tl': '',
+      'tl': 'Edad',
     },
     'blyyl80c': {
       'en': 'Sex',
-      'tl': '',
+      'tl': 'kasarian',
     },
     'e8nm7mvs': {
       'en': 'Male',
-      'tl': '',
+      'tl': 'Lalaki',
     },
     'e8gc9amy': {
       'en': 'Female',
-      'tl': '',
+      'tl': 'Babae',
     },
     'gt4guw83': {
       'en': 'Weight (kg)',
-      'tl': '',
+      'tl': 'Timbang (kg)',
     },
     'ztzitao9': {
       'en': 'Height (cm)',
-      'tl': '',
+      'tl': 'Taas (cm)',
     },
     'hx5b09d4': {
       'en': 'Submit',
-      'tl': '',
+      'tl': 'Isumite',
     },
   },
   // MedAsk
   {
-    'jxtzcn9s': {
+    'vein7n87': {
+      'en': 'Back',
+      'tl': 'Bumalik',
+    },
+    'ujq5skfs': {
       'en': 'Set Medication Reminder',
-      'tl': '',
+      'tl': 'Itakda ang Paalala sa Gamot',
     },
-    'j8k1v5pp': {
+    'wnjqwbdk': {
+      'en': 'Which Medication would you like to set a reminder for?',
+      'tl': 'Aling Gamot ang gusto mong lagyan ng paalala?',
+    },
+    'y849gz7i': {
       'en': 'Medication Name',
-      'tl': '',
+      'tl': 'Pangalan ng gamot',
     },
-    'dhbv2bv2': {
+    'q2jr0axz': {
       'en': 'Dosage',
+      'tl': 'Dosis',
+    },
+    '282vv7tl': {
+      'en': 'pill(s)',
       'tl': '',
     },
-    '8wy04g2n': {
+    'x0ot7tz7': {
       'en': 'Unit',
+      'tl': 'Yunit',
+    },
+    'w9mrmled': {
+      'en': 'Search unit ...',
+      'tl': 'Hanapin...',
+    },
+    'vwms9pz8': {
+      'en': 'IU',
+      'tl': 'Opsyon 1',
+    },
+    '8smznu1q': {
+      'en': 'ampoule(s)',
+      'tl': 'Opsyon 2',
+    },
+    'o02j1wkl': {
+      'en': 'capsule(s)',
+      'tl': 'Opsyon 3',
+    },
+    'f60vpg5d': {
+      'en': 'drop(s)',
       'tl': '',
     },
-    '7hd5moxi': {
+    'li92vn42': {
+      'en': 'gram(s)',
+      'tl': '',
+    },
+    'tigatge9': {
+      'en': 'injection(s)',
+      'tl': '',
+    },
+    'k9jg7ooe': {
+      'en': 'miligram(s)',
+      'tl': '',
+    },
+    '6jnz9ii3': {
+      'en': 'milliliter(s)',
+      'tl': '',
+    },
+    'l7p2sj5f': {
+      'en': 'mm',
+      'tl': '',
+    },
+    'c3hie01x': {
+      'en': 'packet(s)',
+      'tl': '',
+    },
+    '9riag6w4': {
+      'en': 'patch(es)',
+      'tl': '',
+    },
+    'hyehbkow': {
+      'en': 'piece(s)',
+      'tl': '',
+    },
+    'asd1wlxt': {
+      'en': 'pill(s)',
+      'tl': '',
+    },
+    '404ref3l': {
+      'en': 'portion(s)',
+      'tl': '',
+    },
+    's32vgtpg': {
+      'en': 'puff(s)',
+      'tl': '',
+    },
+    'jkun9znc': {
+      'en': 'spray(s)',
+      'tl': '',
+    },
+    '2xymbr12': {
+      'en': 'suppository(ies)',
+      'tl': '',
+    },
+    'cdak5ev9': {
+      'en': 'tablespoon(s)',
+      'tl': '',
+    },
+    'iht2stf5': {
+      'en': 'teaspoon(s)',
+      'tl': '',
+    },
+    'e63ax9d3': {
+      'en': 'unit(s)',
+      'tl': '',
+    },
+    'ltkmvnc5': {
+      'en': 'vaginal capsule(s)',
+      'tl': '',
+    },
+    'afu6t81n': {
+      'en': 'vaginal suppository(ies)',
+      'tl': '',
+    },
+    'cxuqkazn': {
+      'en': 'vaginal tablet(s)',
+      'tl': '',
+    },
+    'qhxat5j7': {
+      'en': 'μg',
+      'tl': '',
+    },
+    'flctln7s': {
+      'en': '',
+      'tl': '',
+    },
+    '3gyyqtng': {
+      'en': 'When would you like to be reminded?',
+      'tl': 'Kailan mo gustong mapaalalahanan?',
+    },
+    'oq83v20u': {
+      'en': 'Time',
+      'tl': 'Oras',
+    },
+    'ch3opv9u': {
+      'en': 'Next',
+      'tl': 'Susunod',
+    },
+    '9pwunylj': {
+      'en': 'Medication name is required',
+      'tl': '',
+    },
+    'as66i214': {
+      'en': 'Please choose an option from the dropdown',
+      'tl': '',
+    },
+    'r2p7qper': {
+      'en': 'Please input the prescribed amount of dosage for this medicaton ',
+      'tl': '',
+    },
+    'jo659ss7': {
+      'en': 'Please choose an option from the dropdown',
+      'tl': '',
+    },
+    'zith5rza': {
+      'en': 'How often do you take this medication',
+      'tl': 'Gaano kadalas mo iniinom ang gamot na ito',
+    },
+    '7kfgq0ij': {
+      'en': 'Once daily',
+      'tl': 'Isang beses araw-araw',
+    },
+    'ree58my8': {
+      'en': 'Twice daily',
+      'tl': 'Dalawang beses araw-araw',
+    },
+    '1wfuwc3y': {
+      'en': 'Thrice daily',
+      'tl': '',
+    },
+    '4wcohu8u': {
+      'en': 'More options please 🤗',
+      'tl': '',
+    },
+    '73sh2uw4': {
+      'en': 'Interval',
+      'tl': '',
+    },
+    '48huzgnb': {
+      'en': 'E.g. once every 4 hours, every 6 hours  ',
+      'tl': '',
+    },
+    'sj6j4te3': {
+      'en': 'Remind every (hrs)',
+      'tl': '',
+    },
+    '1dmorj3y': {
+      'en': 'Select...',
+      'tl': '',
+    },
+    'l3bfcwwv': {
       'en': 'Search...',
       'tl': '',
     },
-    'ab5j1qo9': {
+    'cirsbm61': {
       'en': 'Option 1',
       'tl': '',
     },
-    'jltwbiy6': {
+    '8w1tt00x': {
       'en': 'Option 2',
       'tl': '',
     },
-    'kg8udxjy': {
+    'kd0crouj': {
       'en': 'Option 3',
       'tl': '',
     },
-    'wggwwu3y': {
-      'en': 'Reminder Time',
+    'itw8v0fu': {
+      'en': '',
       'tl': '',
     },
-    '0gshpq7w': {
-      'en': 'Select Time',
+    'l46bl08f': {
+      'en': 'When would be the end of this medication?',
+      'tl': 'Kailan mo gustong mapaalalahanan?',
+    },
+    'qw2p83th': {
+      'en': 'Time',
+      'tl': 'Oras',
+    },
+    'y4co6ykw': {
+      'en': 'Save',
+      'tl': 'Susunod',
+    },
+  },
+  // createEmergencyContact
+  {
+    '7flule54': {
+      'en': 'Add Emergency Contact',
       'tl': '',
     },
-    '6mg8wkfj': {
-      'en': 'Set Reminder',
+    'g1m4j0dy': {
+      'en': 'Full Name',
+      'tl': '',
+    },
+    '12ner0z4': {
+      'en': 'Phone Number',
+      'tl': '',
+    },
+    'ng83qfe4': {
+      'en': 'Update Contact',
+      'tl': '',
+    },
+    'wiuqpa75': {
+      'en': 'Save Contact',
       'tl': '',
     },
   },
-  // HeaderBar
+  // popUpMenu
   {
-    'u2w8xnas': {
-      'en': 'Hello, John!',
+    '1199cg4c': {
+      'en': 'Edit',
       'tl': '',
     },
-  },
-  // counter
-  {
-    '0nstjqse': {
-      'en': 'Dose',
-      'tl': '',
-    },
-    'fm4o02vw': {
-      'en': 'Cancel',
-      'tl': '',
-    },
-    'w9gulzwr': {
-      'en': 'Confirm',
+    'bl1o8h04': {
+      'en': 'Delete',
       'tl': '',
     },
   },
@@ -338,11 +798,18 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   {
     'g68bx16n': {
       'en': 'We need access to notifications to send you reminders.',
-      'tl': '',
+      'tl':
+          'Kailangan namin ng access sa mga notification para magpadala sa iyo ng mga paalala.',
     },
     'igrdp7xp': {
       'en':
           'We need access to your location to recmmend the nearest pharmacies near you.',
+      'tl':
+          'Kailangan namin ng access sa iyong lokasyon upang irekomenda ang mga pinakamalapit na parmasya na malapit sa iyo.',
+    },
+    '8fwalizv': {
+      'en':
+          'This app uses your device\'s vibration for feedback and notifications to notify you when medication is ready to be taken',
       'tl': '',
     },
     'wxqjea8f': {

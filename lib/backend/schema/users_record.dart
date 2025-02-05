@@ -86,66 +86,6 @@ class UsersRecord extends FirestoreRecord {
   bool operator ==(other) =>
       other is UsersRecord &&
       reference.path.hashCode == other.reference.path.hashCode;
-
-  @override
-  Map<String, DebugDataField> toDebugSerializableMap() => {
-        'reference': debugSerializeParam(
-          reference,
-          ParamType.DocumentReference,
-          link:
-              'https://app.flutterflow.io/project/med-track-k207uy?tab=database',
-          name: '',
-          nullable: false,
-        ),
-        'email': debugSerializeParam(
-          email,
-          ParamType.String,
-          link:
-              'https://app.flutterflow.io/project/med-track-k207uy?tab=database',
-          name: 'String',
-          nullable: false,
-        ),
-        'display_name': debugSerializeParam(
-          displayName,
-          ParamType.String,
-          link:
-              'https://app.flutterflow.io/project/med-track-k207uy?tab=database',
-          name: 'String',
-          nullable: false,
-        ),
-        'photo_url': debugSerializeParam(
-          photoUrl,
-          ParamType.String,
-          link:
-              'https://app.flutterflow.io/project/med-track-k207uy?tab=database',
-          name: 'String',
-          nullable: false,
-        ),
-        'uid': debugSerializeParam(
-          uid,
-          ParamType.String,
-          link:
-              'https://app.flutterflow.io/project/med-track-k207uy?tab=database',
-          name: 'String',
-          nullable: false,
-        ),
-        'created_time': debugSerializeParam(
-          createdTime,
-          ParamType.DateTime,
-          link:
-              'https://app.flutterflow.io/project/med-track-k207uy?tab=database',
-          name: 'DateTime',
-          nullable: true,
-        ),
-        'phone_number': debugSerializeParam(
-          phoneNumber,
-          ParamType.String,
-          link:
-              'https://app.flutterflow.io/project/med-track-k207uy?tab=database',
-          name: 'String',
-          nullable: false,
-        )
-      };
 }
 
 Map<String, dynamic> createUsersRecordData({

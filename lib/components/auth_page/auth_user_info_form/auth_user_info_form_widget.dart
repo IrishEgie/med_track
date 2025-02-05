@@ -26,8 +26,7 @@ class AuthUserInfoFormWidget extends StatefulWidget {
   State<AuthUserInfoFormWidget> createState() => _AuthUserInfoFormWidgetState();
 }
 
-class _AuthUserInfoFormWidgetState extends State<AuthUserInfoFormWidget>
-    with RouteAware {
+class _AuthUserInfoFormWidgetState extends State<AuthUserInfoFormWidget> {
   late AuthUserInfoFormModel _model;
 
   @override
@@ -41,29 +40,19 @@ class _AuthUserInfoFormWidgetState extends State<AuthUserInfoFormWidget>
     super.initState();
     _model = createModel(context, () => AuthUserInfoFormModel());
 
-    _model.fullNameTextController ??= TextEditingController()
-      ..addListener(() {
-        debugLogWidgetClass(_model);
-      });
+    _model.fullNameTextController ??= TextEditingController();
     _model.fullNameFocusNode ??= FocusNode();
 
-    _model.ageTextController ??= TextEditingController()
-      ..addListener(() {
-        debugLogWidgetClass(_model);
-      });
+    _model.ageTextController ??= TextEditingController();
     _model.ageFocusNode ??= FocusNode();
 
-    _model.weightTextController ??= TextEditingController()
-      ..addListener(() {
-        debugLogWidgetClass(_model);
-      });
+    _model.weightTextController ??= TextEditingController();
     _model.weightFocusNode ??= FocusNode();
 
-    _model.heightTextController ??= TextEditingController()
-      ..addListener(() {
-        debugLogWidgetClass(_model);
-      });
+    _model.heightTextController ??= TextEditingController();
     _model.heightFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -74,47 +63,7 @@ class _AuthUserInfoFormWidgetState extends State<AuthUserInfoFormWidget>
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final route = DebugModalRoute.of(context);
-    if (route != null) {
-      routeObserver.subscribe(this, route);
-    }
-    debugLogGlobalProperty(context);
-  }
-
-  @override
-  void didPopNext() {
-    if (mounted && DebugFlutterFlowModelContext.maybeOf(context) == null) {
-      setState(() => _model.isRouteVisible = true);
-      debugLogWidgetClass(_model);
-    }
-  }
-
-  @override
-  void didPush() {
-    if (mounted && DebugFlutterFlowModelContext.maybeOf(context) == null) {
-      setState(() => _model.isRouteVisible = true);
-      debugLogWidgetClass(_model);
-    }
-  }
-
-  @override
-  void didPop() {
-    _model.isRouteVisible = false;
-  }
-
-  @override
-  void didPushNext() {
-    _model.isRouteVisible = false;
-  }
-
-  @override
   Widget build(BuildContext context) {
-    DebugFlutterFlowModelContext.maybeOf(context)
-        ?.parentModelCallback
-        ?.call(_model);
-
     return Material(
       color: Colors.transparent,
       elevation: 2.0,
