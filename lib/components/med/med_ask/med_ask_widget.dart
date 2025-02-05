@@ -1565,8 +1565,7 @@ class _MedAskWidgetState extends State<MedAskWidget> {
                                           await MedicationRecord.collection
                                               .doc()
                                               .set(createMedicationRecordData(
-                                                userId:
-                                                    currentUserReference?.id,
+                                                userId: currentUserReference,
                                                 name: _model
                                                     .medNameTextController.text,
                                                 dosage: int.tryParse(_model

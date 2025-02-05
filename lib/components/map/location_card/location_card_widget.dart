@@ -9,14 +9,22 @@ class LocationCardWidget extends StatefulWidget {
     super.key,
     required this.title,
     required this.distance,
-    this.isOpen,
     required this.address,
+    this.amenity,
+    required this.iconHospital,
+    required this.iconClinic,
+    required this.iconPharmacy,
+    required this.iconDefault,
   });
 
   final String? title;
   final String? distance;
-  final bool? isOpen;
   final String? address;
+  final String? amenity;
+  final Widget? iconHospital;
+  final Widget? iconClinic;
+  final Widget? iconPharmacy;
+  final Widget? iconDefault;
 
   @override
   State<LocationCardWidget> createState() => _LocationCardWidgetState();
@@ -54,76 +62,104 @@ class _LocationCardWidgetState extends State<LocationCardWidget> {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12.0),
       ),
-      child: Container(
-        width: MediaQuery.sizeOf(context).width * 1.0,
-        decoration: BoxDecoration(
-          color: FlutterFlowTheme.of(context).secondaryBackground,
-          borderRadius: BorderRadius.circular(12.0),
-        ),
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(12.0, 12.0, 12.0, 12.0),
-          child: Row(
-            mainAxisSize: MainAxisSize.max,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  Container(
-                    width: 50.0,
-                    height: 50.0,
-                    decoration: BoxDecoration(
-                      color: FlutterFlowTheme.of(context).accent2,
-                      borderRadius: BorderRadius.circular(25.0),
-                    ),
-                    child: Icon(
-                      Icons.local_pharmacy,
-                      color: FlutterFlowTheme.of(context).primary,
-                      size: 24.0,
-                    ),
-                  ),
-                  Column(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12.0),
+        child: Container(
+          width: MediaQuery.sizeOf(context).width * 1.0,
+          decoration: BoxDecoration(
+            color: FlutterFlowTheme.of(context).secondaryBackground,
+            borderRadius: BorderRadius.circular(12.0),
+          ),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(12.0, 12.0, 12.0, 12.0),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Flexible(
+                  child: Row(
                     mainAxisSize: MainAxisSize.max,
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        valueOrDefault<String>(
-                          widget.title,
-                          'HealthCare Pharmacy',
+                      Container(
+                        width: 50.0,
+                        height: 50.0,
+                        decoration: BoxDecoration(
+                          color: FlutterFlowTheme.of(context).accent2,
+                          borderRadius: BorderRadius.circular(25.0),
                         ),
-                        style: FlutterFlowTheme.of(context).bodyLarge.override(
-                              fontFamily: 'Manrope',
-                              letterSpacing: 0.0,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        child: () {
+                          if (widget.amenity == 'hospital') {
+                            return widget.iconHospital!;
+                          } else if (widget.amenity == 'clinic') {
+                            return widget.iconClinic!;
+                          } else if (widget.amenity == 'pharmacy') {
+                            return widget.iconPharmacy!;
+                          } else {
+                            return widget.iconDefault!;
+                          }
+                        }(),
                       ),
-                      Text(
-                        valueOrDefault<String>(
-                          widget.address,
-                          'address',
+                      Flexible(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                valueOrDefault<String>(
+                                  widget.title,
+                                  'HealthCare Pharmacy',
+                                ),
+                                style: FlutterFlowTheme.of(context)
+                                    .bodyLarge
+                                    .override(
+                                      fontFamily: 'Manrope',
+                                      letterSpacing: 0.0,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                              ),
+                            ),
+                            Flexible(
+                              child: Text(
+                                valueOrDefault<String>(
+                                  widget.address,
+                                  'address',
+                                ),
+                                style: FlutterFlowTheme.of(context)
+                                    .bodySmall
+                                    .override(
+                                      fontFamily: 'Manrope',
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondaryText,
+                                      letterSpacing: 0.0,
+                                    ),
+                              ),
+                            ),
+                            Flexible(
+                              child: Text(
+                                valueOrDefault<String>(
+                                  widget.distance,
+                                  '0.3 miles away',
+                                ),
+                                style: FlutterFlowTheme.of(context)
+                                    .bodySmall
+                                    .override(
+                                      fontFamily: 'Manrope',
+                                      color:
+                                          FlutterFlowTheme.of(context).success,
+                                      letterSpacing: 0.0,
+                                    ),
+                              ),
+                            ),
+                          ],
                         ),
-                        style: FlutterFlowTheme.of(context).bodySmall.override(
-                              fontFamily: 'Manrope',
-                              color: FlutterFlowTheme.of(context).secondaryText,
-                              letterSpacing: 0.0,
-                            ),
                       ),
-                      Text(
-                        valueOrDefault<String>(
-                          widget.distance,
-                          '0.3 miles away',
-                        ),
-                        style: FlutterFlowTheme.of(context).bodySmall.override(
-                              fontFamily: 'Manrope',
-                              color: FlutterFlowTheme.of(context).success,
-                              letterSpacing: 0.0,
-                            ),
-                      ),
-                    ],
+                    ].divide(const SizedBox(width: 12.0)),
                   ),
-                ].divide(const SizedBox(width: 12.0)),
-              ),
-            ].divide(const SizedBox(width: 16.0)),
+                ),
+              ].divide(const SizedBox(width: 16.0)),
+            ),
           ),
         ),
       ),

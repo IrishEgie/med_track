@@ -7,6 +7,7 @@ import 'schema/util/firestore_util.dart';
 
 import 'schema/medication_record.dart';
 import 'schema/users_record.dart';
+import 'schema/emergency_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order;
@@ -17,6 +18,7 @@ export 'schema/util/schema_util.dart';
 
 export 'schema/medication_record.dart';
 export 'schema/users_record.dart';
+export 'schema/emergency_record.dart';
 
 /// Functions to query MedicationRecords (as a Stream and as a Future).
 Future<int> queryMedicationRecordCount({
@@ -87,6 +89,43 @@ Future<List<UsersRecord>> queryUsersRecordOnce({
     queryCollectionOnce(
       UsersRecord.collection,
       UsersRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query EmergencyRecords (as a Stream and as a Future).
+Future<int> queryEmergencyRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      EmergencyRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<EmergencyRecord>> queryEmergencyRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      EmergencyRecord.collection,
+      EmergencyRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<EmergencyRecord>> queryEmergencyRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      EmergencyRecord.collection,
+      EmergencyRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

@@ -88,6 +88,15 @@ class NearbySearchCall {
         r'''$.features[:].properties''',
         true,
       ) as List?;
+  static List<String>? amenity(dynamic response) => (getJsonField(
+        response,
+        r'''$.features[:].properties.datasource.raw.amenity''',
+        true,
+      ) as List?)
+          ?.withoutNulls
+          .map((x) => castToType<String>(x))
+          .withoutNulls
+          .toList();
 }
 
 class ApiPagingParams {

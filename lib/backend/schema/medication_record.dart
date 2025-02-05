@@ -15,11 +15,6 @@ class MedicationRecord extends FirestoreRecord {
     _initializeFields();
   }
 
-  // "user_id" field.
-  String? _userId;
-  String get userId => _userId ?? '';
-  bool hasUserId() => _userId != null;
-
   // "name" field.
   String? _name;
   String get name => _name ?? '';
@@ -60,8 +55,12 @@ class MedicationRecord extends FirestoreRecord {
   bool get isComplete => _isComplete ?? false;
   bool hasIsComplete() => _isComplete != null;
 
+  // "user_id" field.
+  DocumentReference? _userId;
+  DocumentReference? get userId => _userId;
+  bool hasUserId() => _userId != null;
+
   void _initializeFields() {
-    _userId = snapshotData['user_id'] as String?;
     _name = snapshotData['name'] as String?;
     _dosage = castToType<int>(snapshotData['dosage']);
     _unit = snapshotData['unit'] as String?;
@@ -70,6 +69,7 @@ class MedicationRecord extends FirestoreRecord {
     _intervalHours = castToType<double>(snapshotData['interval_hours']);
     _endTime = snapshotData['end_time'] as DateTime?;
     _isComplete = snapshotData['isComplete'] as bool?;
+    _userId = snapshotData['user_id'] as DocumentReference?;
   }
 
   static CollectionReference get collection =>
@@ -107,7 +107,6 @@ class MedicationRecord extends FirestoreRecord {
 }
 
 Map<String, dynamic> createMedicationRecordData({
-  String? userId,
   String? name,
   int? dosage,
   String? unit,
@@ -116,10 +115,10 @@ Map<String, dynamic> createMedicationRecordData({
   double? intervalHours,
   DateTime? endTime,
   bool? isComplete,
+  DocumentReference? userId,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
-      'user_id': userId,
       'name': name,
       'dosage': dosage,
       'unit': unit,
@@ -128,6 +127,7 @@ Map<String, dynamic> createMedicationRecordData({
       'interval_hours': intervalHours,
       'end_time': endTime,
       'isComplete': isComplete,
+      'user_id': userId,
     }.withoutNulls,
   );
 
@@ -139,20 +139,19 @@ class MedicationRecordDocumentEquality implements Equality<MedicationRecord> {
 
   @override
   bool equals(MedicationRecord? e1, MedicationRecord? e2) {
-    return e1?.userId == e2?.userId &&
-        e1?.name == e2?.name &&
+    return e1?.name == e2?.name &&
         e1?.dosage == e2?.dosage &&
         e1?.unit == e2?.unit &&
         e1?.startTime == e2?.startTime &&
         e1?.frequency == e2?.frequency &&
         e1?.intervalHours == e2?.intervalHours &&
         e1?.endTime == e2?.endTime &&
-        e1?.isComplete == e2?.isComplete;
+        e1?.isComplete == e2?.isComplete &&
+        e1?.userId == e2?.userId;
   }
 
   @override
   int hash(MedicationRecord? e) => const ListEquality().hash([
-        e?.userId,
         e?.name,
         e?.dosage,
         e?.unit,
@@ -160,7 +159,8 @@ class MedicationRecordDocumentEquality implements Equality<MedicationRecord> {
         e?.frequency,
         e?.intervalHours,
         e?.endTime,
-        e?.isComplete
+        e?.isComplete,
+        e?.userId
       ]);
 
   @override

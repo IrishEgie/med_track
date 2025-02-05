@@ -124,7 +124,7 @@ class _MedWidgetState extends State<MedWidget> {
                           queryBuilder: (medicationRecord) =>
                               medicationRecord.where(
                             'user_id',
-                            isEqualTo: currentUserUid,
+                            isEqualTo: currentUserReference,
                           ),
                         ),
                         builder: (context, snapshot) {
@@ -247,12 +247,14 @@ class _MedWidgetState extends State<MedWidget> {
                                     final medList =
                                         containerMedicationRecordList.toList();
 
-                                    return ListView.builder(
+                                    return ListView.separated(
                                       padding: EdgeInsets.zero,
                                       primary: false,
                                       shrinkWrap: true,
                                       scrollDirection: Axis.vertical,
                                       itemCount: medList.length,
+                                      separatorBuilder: (_, __) =>
+                                          const SizedBox(height: 8.0),
                                       itemBuilder: (context, medListIndex) {
                                         final medListItem =
                                             medList[medListIndex];

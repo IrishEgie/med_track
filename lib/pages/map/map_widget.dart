@@ -11,6 +11,7 @@ import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'map_model.dart';
 export 'map_model.dart';
 
@@ -308,7 +309,7 @@ class _MapWidgetState extends State<MapWidget> {
               Container(
                 width: MediaQuery.sizeOf(context).width * 1.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: FlutterFlowTheme.of(context).alternate,
                   borderRadius: const BorderRadius.only(
                     bottomLeft: Radius.circular(0.0),
                     bottomRight: Radius.circular(0.0),
@@ -388,10 +389,26 @@ class _MapWidgetState extends State<MapWidget> {
                                           ?.distance,
                                       formatType: FormatType.compact,
                                     )} M(s) away',
-                                    isOpen: false,
-                                    address: PropertiesStruct.maybeFromMap(
-                                            nearbyHealthItem.toMap())!
-                                        .addressLine2,
+                                    address: valueOrDefault<String>(
+                                      PropertiesStruct.maybeFromMap(
+                                              nearbyHealthItem.toMap())
+                                          ?.addressLine2,
+                                      'Unknown Address',
+                                    ),
+                                    amenity:
+                                        nearbyHealthItem.datasource.raw.amenity,
+                                    iconHospital: const FaIcon(
+                                      FontAwesomeIcons.clinicMedical,
+                                    ),
+                                    iconClinic: const Icon(
+                                      Icons.local_hospital,
+                                    ),
+                                    iconPharmacy: const Icon(
+                                      Icons.local_pharmacy_rounded,
+                                    ),
+                                    iconDefault: const Icon(
+                                      Icons.medical_information_rounded,
+                                    ),
                                   ),
                                 );
                               },

@@ -429,23 +429,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'tl': '',
     },
     'yx7qgqpz': {
-      'en': 'Primary Contacts',
-      'tl': '',
-    },
-    'oqarzvsv': {
-      'en': 'Dr. Sarah Johnson',
-      'tl': '',
-    },
-    'snl06c3v': {
-      'en': 'Primary Care Physician',
-      'tl': '',
-    },
-    '2kbljks8': {
-      'en': 'Michael Smith',
-      'tl': '',
-    },
-    'g8vkyd4b': {
-      'en': 'Emergency Contact',
+      'en': 'Personal Contacts',
       'tl': '',
     },
     'iia18r42': {
@@ -774,6 +758,25 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'y4co6ykw': {
       'en': 'Save',
       'tl': 'Susunod',
+    },
+  },
+  // createEmergencyContact
+  {
+    '7flule54': {
+      'en': 'Add Emergency Contact',
+      'tl': '',
+    },
+    'g1m4j0dy': {
+      'en': 'Full Name',
+      'tl': '',
+    },
+    '12ner0z4': {
+      'en': 'Phone Number',
+      'tl': '',
+    },
+    'ng83qfe4': {
+      'en': 'Save Contact',
+      'tl': '',
     },
   },
   // Miscellaneous
