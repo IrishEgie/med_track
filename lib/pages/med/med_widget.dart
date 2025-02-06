@@ -8,7 +8,10 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -34,6 +37,16 @@ class _MedWidgetState extends State<MedWidget> {
     super.initState();
     _model = createModel(context, () => MedModel());
 
+    // On page load action.
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      _model.checkMedList = await queryMedicationRecordOnce(
+        queryBuilder: (medicationRecord) => medicationRecord.where(
+          'user_id',
+          isEqualTo: currentUserReference,
+        ),
+      );
+    });
+
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
@@ -54,16 +67,23 @@ class _MedWidgetState extends State<MedWidget> {
       child: Scaffold(
         key: scaffoldKey,
         backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
-        floatingActionButton: FloatingActionButton(
-          onPressed: () async {
-            await actions.localNotif();
-          },
-          backgroundColor: FlutterFlowTheme.of(context).primary,
-          elevation: 8.0,
-          child: Icon(
-            Icons.add_circle_outline,
-            color: FlutterFlowTheme.of(context).info,
-            size: 24.0,
+        floatingActionButton: Visibility(
+          visible:
+              _model.checkMedList != null && (_model.checkMedList)!.isNotEmpty,
+          child: Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 36.0),
+            child: FloatingActionButton(
+              onPressed: () async {
+                await actions.localNotif();
+              },
+              backgroundColor: FlutterFlowTheme.of(context).primary,
+              elevation: 8.0,
+              child: Icon(
+                Icons.add_circle_outline,
+                color: FlutterFlowTheme.of(context).info,
+                size: 24.0,
+              ),
+            ),
           ),
         ),
         appBar: AppBar(

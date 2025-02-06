@@ -415,13 +415,14 @@ class FFRoute {
                 )
               : builder(context, ffParams);
           final child = appStateNotifier.loading
-              ? Center(
-                  child: SizedBox(
-                    width: 50.0,
-                    height: 50.0,
-                    child: SpinKitDoubleBounce(
-                      color: FlutterFlowTheme.of(context).primary,
-                      size: 50.0,
+              ? Container(
+                  color: FlutterFlowTheme.of(context).info,
+                  child: Center(
+                    child: Image.asset(
+                      'assets/images/medtrack_-logo.png',
+                      width: 128.0,
+                      height: 128.0,
+                      fit: BoxFit.contain,
                     ),
                   ),
                 )

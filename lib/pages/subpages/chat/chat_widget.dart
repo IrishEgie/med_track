@@ -36,7 +36,6 @@ class _ChatWidgetState extends State<ChatWidget> with TickerProviderStateMixin {
 
     animationsMap.addAll({
       'containerOnPageLoadAnimation': AnimationInfo(
-        loop: true,
         trigger: AnimationTrigger.onPageLoad,
         effectsBuilder: () => [
           ShimmerEffect(
@@ -89,7 +88,7 @@ class _ChatWidgetState extends State<ChatWidget> with TickerProviderStateMixin {
           ),
           title: Text(
             FFLocalizations.of(context).getText(
-              '9dx2anub' /* MedTrack Chat */,
+              'flbmnld9' /* Chat */,
             ),
             style: FlutterFlowTheme.of(context).headlineSmall.override(
                   fontFamily: 'Outfit',
@@ -105,25 +104,24 @@ class _ChatWidgetState extends State<ChatWidget> with TickerProviderStateMixin {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
+              Flexible(
                 child: Stack(
                   children: [
                     Container(
                       width: double.infinity,
                       height: MediaQuery.sizeOf(context).height * 1.0,
                       decoration: BoxDecoration(
-                        color: FlutterFlowTheme.of(context).primaryBackground,
+                        color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
                     ).animateOnPageLoad(
                         animationsMap['containerOnPageLoadAnimation']!),
                     FlutterFlowWebView(
-                      content:
-                          '<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"ie=edge\">\n</head>\n<body>\n  <!-- Chatbot Script -->\n  <script>\n    window.chtlConfig = {\n      chatbotId: \"2596269644\",\n      display: \"fullscreen\"\n    };\n  </script>\n  <script\n    async\n    data-id=\"2596269644\"\n    id=\"chatling-embed-script\"\n    data-display=\"fullscreen\"\n    type=\"text/javascript\"\n    src=\"https://chatling.ai/js/embed.js\"\n  ></script>\n</body>\n</html>',
+                      content: 'https://medtrack.flutterflow.app/chat',
+                      bypass: true,
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: MediaQuery.sizeOf(context).height * 1.0,
                       verticalScroll: false,
                       horizontalScroll: false,
-                      html: true,
                     ),
                   ],
                 ),

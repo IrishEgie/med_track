@@ -488,8 +488,8 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   },
   // Chat
   {
-    '9dx2anub': {
-      'en': 'MedTrack Chat',
+    'flbmnld9': {
+      'en': 'Chat',
       'tl': 'Bahay',
     },
     'qmk1vspg': {
@@ -807,6 +807,19 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   },
   // Miscellaneous
   {
+    '5yy3rua7': {
+      'en':
+          'We need access to location to suggest nearby Health facilities for your care',
+      'tl': '',
+    },
+    'hwmbjdof': {
+      'en': '',
+      'tl': '',
+    },
+    'b6cpwus1': {
+      'en': '',
+      'tl': '',
+    },
     'g68bx16n': {
       'en': 'We need access to notifications to send you reminders.',
       'tl':
