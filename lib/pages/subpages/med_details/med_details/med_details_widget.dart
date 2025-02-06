@@ -10,6 +10,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:webviewx_plus/webviewx_plus.dart';
 import 'med_details_model.dart';
 export 'med_details_model.dart';
 
@@ -177,22 +178,24 @@ class _MedDetailsWidgetState extends State<MedDetailsWidget> {
                   var confirmDialogResponse = await showDialog<bool>(
                         context: context,
                         builder: (alertDialogContext) {
-                          return AlertDialog(
-                            title: Text('Delete Reminder?'),
-                            content: Text(
-                                'Are you sure you want to delete this reminder?🥺 It’s like saying goodbye to a tiny helper! 💊✨ Double-check before it’s gone forever!'),
-                            actions: [
-                              TextButton(
-                                onPressed: () =>
-                                    Navigator.pop(alertDialogContext, false),
-                                child: Text('Cancel'),
-                              ),
-                              TextButton(
-                                onPressed: () =>
-                                    Navigator.pop(alertDialogContext, true),
-                                child: Text('Confirm'),
-                              ),
-                            ],
+                          return WebViewAware(
+                            child: AlertDialog(
+                              title: Text('Delete Reminder?'),
+                              content: Text(
+                                  'Are you sure you want to delete this reminder?🥺 It’s like saying goodbye to a tiny helper! 💊✨ Double-check before it’s gone forever!'),
+                              actions: [
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.pop(alertDialogContext, false),
+                                  child: Text('Cancel'),
+                                ),
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.pop(alertDialogContext, true),
+                                  child: Text('Confirm'),
+                                ),
+                              ],
+                            ),
                           );
                         },
                       ) ??

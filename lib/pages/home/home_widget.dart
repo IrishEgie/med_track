@@ -10,6 +10,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:webviewx_plus/webviewx_plus.dart';
 import 'home_model.dart';
 export 'home_model.dart';
 
@@ -146,20 +147,24 @@ class _HomeWidgetState extends State<HomeWidget> {
                               await showDialog(
                                 context: context,
                                 builder: (alertDialogContext) {
-                                  return AlertDialog(
-                                    title: Text('Oops!'),
-                                    content: Text(
-                                        'Nothing here yet. Stay tuned for future updates to see what this feature is all about'),
-                                    actions: [
-                                      TextButton(
-                                        onPressed: () =>
-                                            Navigator.pop(alertDialogContext),
-                                        child: Text('Ok'),
-                                      ),
-                                    ],
+                                  return WebViewAware(
+                                    child: AlertDialog(
+                                      title: Text('Disclaimer'),
+                                      content: Text(
+                                          'Please note that I am here to provide general health information and assist with health-related tasks. The information I provide is not intended to replace professional medical advice, diagnosis, or treatment. For any serious health concerns, it is important to consult with a licensed healthcare provider. Always follow the guidance of your physician or healthcare professional for specific health matters.'),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () =>
+                                              Navigator.pop(alertDialogContext),
+                                          child: Text('Ok'),
+                                        ),
+                                      ],
+                                    ),
                                   );
                                 },
                               );
+
+                              context.pushNamed('Chat');
                             },
                             child: wrapWithModel(
                               model: _model.pageCardModel2,

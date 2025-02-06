@@ -1602,7 +1602,7 @@ class _MedAskWidgetState extends State<MedAskWidget> {
                                                       'Thrice daily') {
                                                     return 6.0;
                                                   } else {
-                                                    return null;
+                                                    return 24.0;
                                                   }
                                                 }(),
                                                 endTime: _model.datePicked2,
@@ -1611,9 +1611,33 @@ class _MedAskWidgetState extends State<MedAskWidget> {
                                               await actions.scheduleReminder(
                                             _model.datePicked1,
                                             _model.datePicked2,
-                                            _model.frequencyRBValue,
-                                            functions.convertStringToDouble(
-                                                _model.intervalDDValue!),
+                                            _model.frequencyRBValue ==
+                                                    'More options please 🤗'
+                                                ? 'Interval-based medication frequency'
+                                                : _model.frequencyRBValue,
+                                            () {
+                                              if (_model.frequencyRBValue ==
+                                                  'More options please 🤗') {
+                                                return functions
+                                                    .convertStringToDouble(
+                                                        _model
+                                                            .intervalDDValue!);
+                                              } else if (_model
+                                                      .frequencyRBValue ==
+                                                  'Once daily') {
+                                                return 24.0;
+                                              } else if (_model
+                                                      .frequencyRBValue ==
+                                                  'Twice daily') {
+                                                return 12.0;
+                                              } else if (_model
+                                                      .frequencyRBValue ==
+                                                  'Thrice daily') {
+                                                return 6.0;
+                                              } else {
+                                                return 24.0;
+                                              }
+                                            }(),
                                             _model.medNameTextController.text,
                                             _model.dosageTextController.text,
                                             _model.unitDDValue,

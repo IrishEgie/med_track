@@ -297,7 +297,7 @@
     },
     {
       "name": "flutter",
-      "rootUri": "file:///C:/Users/ejarao/AppData/Roaming/FlutterFlow/flutterflow/flutter/packages/flutter",
+      "rootUri": "file:///D:/4%20Dev%20Library/1%20Src/flutter/packages/flutter",
       "packageUri": "lib/",
       "languageVersion": "3.3"
     },
@@ -345,7 +345,7 @@
     },
     {
       "name": "flutter_localizations",
-      "rootUri": "file:///C:/Users/ejarao/AppData/Roaming/FlutterFlow/flutterflow/flutter/packages/flutter_localizations",
+      "rootUri": "file:///D:/4%20Dev%20Library/1%20Src/flutter/packages/flutter_localizations",
       "packageUri": "lib/",
       "languageVersion": "3.2"
     },
@@ -411,13 +411,13 @@
     },
     {
       "name": "flutter_test",
-      "rootUri": "file:///C:/Users/ejarao/AppData/Roaming/FlutterFlow/flutterflow/flutter/packages/flutter_test",
+      "rootUri": "file:///D:/4%20Dev%20Library/1%20Src/flutter/packages/flutter_test",
       "packageUri": "lib/",
       "languageVersion": "3.3"
     },
     {
       "name": "flutter_web_plugins",
-      "rootUri": "file:///C:/Users/ejarao/AppData/Roaming/FlutterFlow/flutterflow/flutter/packages/flutter_web_plugins",
+      "rootUri": "file:///D:/4%20Dev%20Library/1%20Src/flutter/packages/flutter_web_plugins",
       "packageUri": "lib/",
       "languageVersion": "3.2"
     },
@@ -945,7 +945,7 @@
     },
     {
       "name": "sky_engine",
-      "rootUri": "file:///C:/Users/ejarao/AppData/Roaming/FlutterFlow/flutterflow/flutter/bin/cache/pkg/sky_engine",
+      "rootUri": "file:///D:/4%20Dev%20Library/1%20Src/flutter/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
       "languageVersion": "3.2"
     },
@@ -1190,10 +1190,10 @@
       "languageVersion": "3.0"
     }
   ],
-  "generated": "2025-02-05T06:11:56.813784Z",
+  "generated": "2025-02-05T06:28:06.649974Z",
   "generator": "pub",
   "generatorVersion": "3.5.2",
-  "flutterRoot": "file:///C:/Users/ejarao/AppData/Roaming/FlutterFlow/flutterflow/flutter",
+  "flutterRoot": "file:///D:/4%20Dev%20Library/1%20Src/flutter",
   "flutterVersion": "3.24.2",
   "pubCache": "file:///C:/Users/ejarao/AppData/Local/Pub/Cache"
 }

@@ -224,6 +224,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: 'Map',
           path: '/map',
           builder: (context, params) => MapWidget(),
+        ),
+        FFRoute(
+          name: 'Chat',
+          path: '/chat',
+          builder: (context, params) => ChatWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

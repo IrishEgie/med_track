@@ -15,3 +15,4 @@ export '/pages/subpages/articles/read_article/read_article_widget.dart'
 export '/pages/subpages/med_details/med_details/med_details_widget.dart'
     show MedDetailsWidget;
 export '/pages/map/map_widget.dart' show MapWidget;
+export '/pages/subpages/chat/chat_widget.dart' show ChatWidget;

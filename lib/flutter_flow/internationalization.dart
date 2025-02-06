@@ -486,6 +486,17 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'tl': '',
     },
   },
+  // Chat
+  {
+    '9dx2anub': {
+      'en': 'MedTrack Chat',
+      'tl': 'Bahay',
+    },
+    'qmk1vspg': {
+      'en': 'Home',
+      'tl': 'Bahay',
+    },
+  },
   // AuthUserInfoForm
   {
     'vbi3yjm2': {

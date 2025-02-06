@@ -9,6 +9,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:webviewx_plus/webviewx_plus.dart';
 import 'pop_up_menu_model.dart';
 export 'pop_up_menu_model.dart';
 
@@ -101,10 +102,12 @@ class _PopUpMenuWidgetState extends State<PopUpMenuWidget> {
                             backgroundColor: Colors.transparent,
                             alignment: AlignmentDirectional(0.0, 0.0)
                                 .resolve(Directionality.of(context)),
-                            child: CreateEmergencyContactWidget(
-                              name: widget!.emergencyContact?.name,
-                              phone: widget!.emergencyContact?.number,
-                              image: widget!.emergencyContact?.contactImage,
+                            child: WebViewAware(
+                              child: CreateEmergencyContactWidget(
+                                name: widget!.emergencyContact?.name,
+                                phone: widget!.emergencyContact?.number,
+                                image: widget!.emergencyContact?.contactImage,
+                              ),
                             ),
                           );
                         },
@@ -119,9 +122,11 @@ class _PopUpMenuWidgetState extends State<PopUpMenuWidget> {
                             backgroundColor: Colors.transparent,
                             alignment: AlignmentDirectional(0.0, 0.0)
                                 .resolve(Directionality.of(context)),
-                            child: CreateEmergencyContactWidget(
-                              name: widget!.emergencyContact?.name,
-                              phone: widget!.emergencyContact?.number,
+                            child: WebViewAware(
+                              child: CreateEmergencyContactWidget(
+                                name: widget!.emergencyContact?.name,
+                                phone: widget!.emergencyContact?.number,
+                              ),
                             ),
                           );
                         },
@@ -163,22 +168,24 @@ class _PopUpMenuWidgetState extends State<PopUpMenuWidget> {
                   var confirmDialogResponse = await showDialog<bool>(
                         context: context,
                         builder: (alertDialogContext) {
-                          return AlertDialog(
-                            title: Text('Delete Contact'),
-                            content: Text(
-                                'Are you sure you want to delete this emergency contact? This action is irreversible.'),
-                            actions: [
-                              TextButton(
-                                onPressed: () =>
-                                    Navigator.pop(alertDialogContext, false),
-                                child: Text('Cancel'),
-                              ),
-                              TextButton(
-                                onPressed: () =>
-                                    Navigator.pop(alertDialogContext, true),
-                                child: Text('Confirm'),
-                              ),
-                            ],
+                          return WebViewAware(
+                            child: AlertDialog(
+                              title: Text('Delete Contact'),
+                              content: Text(
+                                  'Are you sure you want to delete this emergency contact? This action is irreversible.'),
+                              actions: [
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.pop(alertDialogContext, false),
+                                  child: Text('Cancel'),
+                                ),
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.pop(alertDialogContext, true),
+                                  child: Text('Confirm'),
+                                ),
+                              ],
+                            ),
                           );
                         },
                       ) ??
