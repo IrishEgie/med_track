@@ -323,10 +323,18 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'tl': 'Mga setting',
     },
     '02e1k9gd': {
-      'en': 'Notifications',
+      'en': 'App',
       'tl': 'Mga abiso',
     },
     '65qr99hz': {
+      'en': 'Ignore Battery Optimization',
+      'tl': 'Mga Push Notification',
+    },
+    'rd03nk8z': {
+      'en': 'Location',
+      'tl': 'Mga Push Notification',
+    },
+    'ihqqt6bb': {
       'en': 'Push Notifications',
       'tl': 'Mga Push Notification',
     },
@@ -343,7 +351,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'tl': 'Wika',
     },
     'wa8tj3i5': {
-      'en': 'Select...',
+      'en': 'Select',
       'tl': 'Pumili...',
     },
     'q31gixrh': {
@@ -361,10 +369,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     '6ho90gvw': {
       'en': 'Support',
       'tl': 'Suporta',
-    },
-    '32s0ry0n': {
-      'en': 'Help Center',
-      'tl': 'Help Center',
     },
     'k0vh7ovn': {
       'en': 'Contact Support',
@@ -450,10 +454,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Medication Schedule',
       'tl': '',
     },
-    'ydqfld8p': {
-      'en': 'Pause reminders',
-      'tl': '',
-    },
     'gk73omvi': {
       'en': 'Delete medication',
       'tl': '',
@@ -495,6 +495,36 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'qmk1vspg': {
       'en': 'Home',
       'tl': 'Bahay',
+    },
+  },
+  // Tos
+  {
+    'j1z4z7uk': {
+      'en': 'Terms of Service',
+      'tl': '',
+    },
+    'pa5ck7dl': {
+      'en': 'MedTrack Terms of Service',
+      'tl': '',
+    },
+    'k6pp6tl3': {
+      'en': 'Last Updated: February 7, 2025',
+      'tl': '',
+    },
+  },
+  // Privacy
+  {
+    'h9q0p37c': {
+      'en': 'Terms of Service',
+      'tl': '',
+    },
+    'bgtjmt65': {
+      'en': 'MedTrack Privacy Policy',
+      'tl': '',
+    },
+    'paae9uom': {
+      'en': 'Last Updated: February 7, 2025',
+      'tl': '',
     },
   },
   // AuthUserInfoForm

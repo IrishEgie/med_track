@@ -16,3 +16,5 @@ export '/pages/subpages/med_details/med_details/med_details_widget.dart'
     show MedDetailsWidget;
 export '/pages/map/map_widget.dart' show MapWidget;
 export '/pages/subpages/chat/chat_widget.dart' show ChatWidget;
+export '/pages/subpages/tos/tos_widget.dart' show TosWidget;
+export '/pages/subpages/privacy/privacy_widget.dart' show PrivacyWidget;

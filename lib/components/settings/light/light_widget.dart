@@ -133,7 +133,7 @@ class _LightWidgetState extends State<LightWidget>
                     width: 36.0,
                     height: 36.0,
                     decoration: BoxDecoration(
-                      color: FlutterFlowTheme.of(context).secondaryBackground,
+                      color: FlutterFlowTheme.of(context).primary,
                       boxShadow: [
                         BoxShadow(
                           blurRadius: 4.0,

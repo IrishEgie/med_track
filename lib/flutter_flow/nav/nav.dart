@@ -229,6 +229,16 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: 'Chat',
           path: '/chat',
           builder: (context, params) => ChatWidget(),
+        ),
+        FFRoute(
+          name: 'Tos',
+          path: '/tos',
+          builder: (context, params) => TosWidget(),
+        ),
+        FFRoute(
+          name: 'Privacy',
+          path: '/privacy',
+          builder: (context, params) => PrivacyWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -419,9 +429,9 @@ class FFRoute {
                   color: FlutterFlowTheme.of(context).info,
                   child: Center(
                     child: Image.asset(
-                      'assets/images/medtrack_-logo.png',
-                      width: 128.0,
-                      height: 128.0,
+                      'assets/images/medtrack-logo.png',
+                      width: 256.0,
+                      height: 256.0,
                       fit: BoxFit.contain,
                     ),
                   ),

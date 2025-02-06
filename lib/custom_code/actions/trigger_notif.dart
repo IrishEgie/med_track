@@ -55,19 +55,19 @@ Future triggerNotif(
 
 💊 Time for your medication! 💊
 
-🏷️ ** Name: ** $name
-⚖️ ** Dosage: ** $dosage $unit
-⏰ ** Interval: ** ${interval?.toStringAsFixed(1)} hours
-🕒 ** Start Time: ** ${startTime?.toString()}
-🕒 ** Next reminder: ** ${nextReminderTime?.toString()}
-🕔 ** End Time: ** ${endTime?.toString()}
+🏷️ Name: $name
+⚖️ Dosage: $dosage $unit
+⏰ Interval:  ${interval?.toStringAsFixed(1)} hours
+🕒 Start Time: ${startTime?.toString()}
+🕒  Next reminder:  ${nextReminderTime?.toString()}
+🕔  End Time:  ${endTime?.toString()}
 ''';
 
     // Add a humorous message for the last reminder
     if (isLastReminder) {
       notificationMessage += '''
 
-🎉 ** This is your last reminder! ** 🎉
+🎉 This is your last reminder!  🎉
 You made it! Time to celebrate! 🥳
 Now go conquer the world! 🌍
 ''';

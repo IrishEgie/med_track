@@ -45,6 +45,8 @@ class _MedWidgetState extends State<MedWidget> {
           isEqualTo: currentUserReference,
         ),
       );
+
+      safeSetState(() {});
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
