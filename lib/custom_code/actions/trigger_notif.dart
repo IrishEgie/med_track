@@ -1,11 +1,6 @@
 // Automatic FlutterFlow imports
-import '/backend/backend.dart';
-import '/backend/schema/structs/index.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom actions
-import '/flutter_flow/custom_functions.dart'; // Imports custom functions
-import 'package:flutter/material.dart';
+// Imports other custom actions
+// Imports custom functions
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
@@ -47,7 +42,7 @@ Future triggerNotif(
     // Check if this is the last reminder
     final bool isLastReminder = nextReminderTime == null ||
         nextReminderTime.isAfter(endTime!) ||
-        nextReminderTime.isAtSameMomentAs(endTime!);
+        nextReminderTime.isAtSameMomentAs(endTime);
 
     // Format the notification message
     String notificationMessage = '''
@@ -93,7 +88,7 @@ Don't forget to take care of yourself! 🌟
     );
 
     // Configure the notification details for iOS
-    final DarwinNotificationDetails iOSPlatformChannelSpecifics =
+    const DarwinNotificationDetails iOSPlatformChannelSpecifics =
         DarwinNotificationDetails();
 
     // Configure the notification details for both Android and iOS

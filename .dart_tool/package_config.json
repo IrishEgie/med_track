@@ -788,6 +788,12 @@
       "languageVersion": "3.0"
     },
     {
+      "name": "open_settings",
+      "rootUri": "file:///C:/Users/ejarao/AppData/Local/Pub/Cache/hosted/pub.dev/open_settings-2.0.2",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "package_info_plus",
       "rootUri": "file:///C:/Users/ejarao/AppData/Local/Pub/Cache/hosted/pub.dev/package_info_plus-8.0.2",
       "packageUri": "lib/",
@@ -1298,7 +1304,7 @@
       "languageVersion": "3.0"
     }
   ],
-  "generated": "2025-02-06T03:24:46.618218Z",
+  "generated": "2025-02-07T06:00:08.854986Z",
   "generator": "pub",
   "generatorVersion": "3.5.2",
   "flutterRoot": "file:///D:/4%20Dev%20Library/1%20Src/flutter",

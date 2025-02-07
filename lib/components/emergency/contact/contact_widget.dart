@@ -3,13 +3,9 @@ import '/components/emergency/pop_up_menu/pop_up_menu_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'dart:ui';
 import 'package:aligned_dialog/aligned_dialog.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'contact_model.dart';
 export 'contact_model.dart';
@@ -65,7 +61,7 @@ class _ContactWidgetState extends State<ContactWidget> {
         borderRadius: BorderRadius.circular(12.0),
       ),
       child: Padding(
-        padding: EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 16.0),
+        padding: const EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 16.0),
         child: Row(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -82,23 +78,23 @@ class _ContactWidgetState extends State<ContactWidget> {
                   ),
                   child: Stack(
                     children: [
-                      if (widget!.contactImage != null &&
-                          widget!.contactImage != '')
+                      if (widget.contactImage != null &&
+                          widget.contactImage != '')
                         ClipRRect(
                           borderRadius: BorderRadius.circular(25.0),
                           child: CachedNetworkImage(
-                            fadeInDuration: Duration(milliseconds: 0),
-                            fadeOutDuration: Duration(milliseconds: 0),
-                            imageUrl: widget!.contactImage!,
+                            fadeInDuration: const Duration(milliseconds: 0),
+                            fadeOutDuration: const Duration(milliseconds: 0),
+                            imageUrl: widget.contactImage!,
                             width: 50.0,
                             height: 50.0,
                             fit: BoxFit.cover,
                           ),
                         ),
-                      if (widget!.contactImage == null ||
-                          widget!.contactImage == '')
+                      if (widget.contactImage == null ||
+                          widget.contactImage == '')
                         Align(
-                          alignment: AlignmentDirectional(0.0, 0.0),
+                          alignment: const AlignmentDirectional(0.0, 0.0),
                           child: Icon(
                             Icons.person,
                             color: FlutterFlowTheme.of(context).primary,
@@ -114,7 +110,7 @@ class _ContactWidgetState extends State<ContactWidget> {
                   children: [
                     Text(
                       valueOrDefault<String>(
-                        widget!.title,
+                        widget.title,
                         'Dr. Sarah Johnson',
                       ),
                       maxLines: 1,
@@ -126,7 +122,7 @@ class _ContactWidgetState extends State<ContactWidget> {
                     ),
                     Text(
                       valueOrDefault<String>(
-                        widget!.number,
+                        widget.number,
                         '+0912345678',
                       ),
                       style: FlutterFlowTheme.of(context).bodySmall.override(
@@ -137,7 +133,7 @@ class _ContactWidgetState extends State<ContactWidget> {
                     ),
                   ],
                 ),
-              ].divide(SizedBox(width: 16.0)),
+              ].divide(const SizedBox(width: 16.0)),
             ),
             Builder(
               builder: (context) => FlutterFlowIconButton(
@@ -153,16 +149,16 @@ class _ContactWidgetState extends State<ContactWidget> {
                     context: context,
                     isGlobal: false,
                     avoidOverflow: true,
-                    targetAnchor: AlignmentDirectional(-1.0, 1.0)
+                    targetAnchor: const AlignmentDirectional(-1.0, 1.0)
                         .resolve(Directionality.of(context)),
-                    followerAnchor: AlignmentDirectional(1.0, -1.0)
+                    followerAnchor: const AlignmentDirectional(1.0, -1.0)
                         .resolve(Directionality.of(context)),
                     builder: (dialogContext) {
                       return Material(
                         color: Colors.transparent,
                         child: WebViewAware(
                           child: PopUpMenuWidget(
-                            emergencyContact: widget!.ref!,
+                            emergencyContact: widget.ref!,
                           ),
                         ),
                       );

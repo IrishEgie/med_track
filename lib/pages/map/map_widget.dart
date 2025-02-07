@@ -1,6 +1,5 @@
 import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
-import '/backend/schema/structs/index.dart';
 import '/components/map/location_card/location_card_widget.dart';
 import '/flutter_flow/flutter_flow_google_map.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -8,16 +7,11 @@ import '/flutter_flow/flutter_flow_place_picker.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/place.dart';
-import 'dart:io';
-import 'dart:ui';
 import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'map_model.dart';
 export 'map_model.dart';
 
@@ -42,7 +36,7 @@ class _MapWidgetState extends State<MapWidget> {
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       currentUserLocationValue =
-          await getCurrentUserLocation(defaultLocation: LatLng(0.0, 0.0));
+          await getCurrentUserLocation(defaultLocation: const LatLng(0.0, 0.0));
       _model.near = await NearbySearchCall.call(
         lonLat: functions.locToString(currentUserLocationValue!),
         apiKey: FFDevEnvironmentValues().geoApifyPlaces,
@@ -72,7 +66,7 @@ class _MapWidgetState extends State<MapWidget> {
       safeSetState(() {});
     });
 
-    getCurrentUserLocation(defaultLocation: LatLng(0.0, 0.0), cached: true)
+    getCurrentUserLocation(defaultLocation: const LatLng(0.0, 0.0), cached: true)
         .then((loc) => safeSetState(() => currentUserLocationValue = loc));
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
@@ -137,7 +131,7 @@ class _MapWidgetState extends State<MapWidget> {
                   letterSpacing: 0.0,
                 ),
           ),
-          actions: [],
+          actions: const [],
           centerTitle: true,
           elevation: 2.0,
         ),
@@ -181,7 +175,7 @@ class _MapWidgetState extends State<MapWidget> {
                     Container(
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: MediaQuery.sizeOf(context).height * 1.0,
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         gradient: LinearGradient(
                           colors: [Colors.transparent, Colors.black],
                           stops: [0.7, 1.0],
@@ -191,7 +185,7 @@ class _MapWidgetState extends State<MapWidget> {
                       ),
                     ),
                     Align(
-                      alignment: AlignmentDirectional(0.0, 0.0),
+                      alignment: const AlignmentDirectional(0.0, 0.0),
                       child: Icon(
                         Icons.person_rounded,
                         color: FlutterFlowTheme.of(context).primary,
@@ -199,10 +193,10 @@ class _MapWidgetState extends State<MapWidget> {
                       ),
                     ),
                     Align(
-                      alignment: AlignmentDirectional(0.0, 1.0),
+                      alignment: const AlignmentDirectional(0.0, 1.0),
                       child: Padding(
                         padding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 8.0),
+                            const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 8.0),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -219,7 +213,7 @@ class _MapWidgetState extends State<MapWidget> {
                               onPressed: () async {
                                 currentUserLocationValue =
                                     await getCurrentUserLocation(
-                                        defaultLocation: LatLng(0.0, 0.0));
+                                        defaultLocation: const LatLng(0.0, 0.0));
                                 await _model.googleMapsController.future.then(
                                   (c) => c.animateCamera(
                                     CameraUpdate.newLatLng(
@@ -260,7 +254,7 @@ class _MapWidgetState extends State<MapWidget> {
                                       letterSpacing: 0.0,
                                     ),
                                 elevation: 0.0,
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Colors.transparent,
                                   width: 1.0,
                                 ),
@@ -268,9 +262,7 @@ class _MapWidgetState extends State<MapWidget> {
                               ),
                             ),
                             FFButtonWidget(
-                              onPressed: (_model.placePickerValue.address ==
-                                          null ||
-                                      _model.placePickerValue.address == '')
+                              onPressed: (_model.placePickerValue.address == '')
                                   ? null
                                   : () async {
                                       await _model.googleMapsController.future
@@ -287,9 +279,9 @@ class _MapWidgetState extends State<MapWidget> {
                               ),
                               options: FFButtonOptions(
                                 height: 40.0,
-                                padding: EdgeInsetsDirectional.fromSTEB(
+                                padding: const EdgeInsetsDirectional.fromSTEB(
                                     16.0, 0.0, 16.0, 0.0),
-                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                     0.0, 0.0, 0.0, 0.0),
                                 color: FlutterFlowTheme.of(context).primary,
                                 textStyle: FlutterFlowTheme.of(context)
@@ -307,7 +299,7 @@ class _MapWidgetState extends State<MapWidget> {
                                     FlutterFlowTheme.of(context).secondaryText,
                               ),
                             ),
-                          ].divide(SizedBox(width: 8.0)),
+                          ].divide(const SizedBox(width: 8.0)),
                         ),
                       ),
                     ),
@@ -318,7 +310,7 @@ class _MapWidgetState extends State<MapWidget> {
                 width: MediaQuery.sizeOf(context).width * 1.0,
                 decoration: BoxDecoration(
                   color: FlutterFlowTheme.of(context).alternate,
-                  borderRadius: BorderRadius.only(
+                  borderRadius: const BorderRadius.only(
                     bottomLeft: Radius.circular(0.0),
                     bottomRight: Radius.circular(0.0),
                     topLeft: Radius.circular(24.0),
@@ -327,7 +319,7 @@ class _MapWidgetState extends State<MapWidget> {
                 ),
                 child: Padding(
                   padding:
-                      EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
+                      const EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     children: [
@@ -358,7 +350,7 @@ class _MapWidgetState extends State<MapWidget> {
                               scrollDirection: Axis.vertical,
                               itemCount: nearbyHealth.length,
                               separatorBuilder: (_, __) =>
-                                  SizedBox(height: 16.0),
+                                  const SizedBox(height: 16.0),
                               itemBuilder: (context, nearbyHealthIndex) {
                                 final nearbyHealthItem =
                                     nearbyHealth[nearbyHealthIndex];
@@ -405,16 +397,16 @@ class _MapWidgetState extends State<MapWidget> {
                                     ),
                                     amenity:
                                         nearbyHealthItem.datasource.raw.amenity,
-                                    iconHospital: FaIcon(
+                                    iconHospital: const FaIcon(
                                       FontAwesomeIcons.clinicMedical,
                                     ),
-                                    iconClinic: Icon(
+                                    iconClinic: const Icon(
                                       Icons.local_hospital,
                                     ),
-                                    iconPharmacy: Icon(
+                                    iconPharmacy: const Icon(
                                       Icons.local_pharmacy_rounded,
                                     ),
-                                    iconDefault: Icon(
+                                    iconDefault: const Icon(
                                       Icons.medical_information_rounded,
                                     ),
                                   ),
@@ -424,7 +416,7 @@ class _MapWidgetState extends State<MapWidget> {
                           },
                         ),
                       ),
-                    ].divide(SizedBox(height: 16.0)),
+                    ].divide(const SizedBox(height: 16.0)),
                   ),
                 ),
               ),

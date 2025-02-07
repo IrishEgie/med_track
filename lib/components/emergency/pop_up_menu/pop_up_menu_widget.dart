@@ -3,11 +3,8 @@ import '/components/emergency/create_emergency_contact/create_emergency_contact_
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'pop_up_menu_model.dart';
@@ -66,7 +63,7 @@ class _PopUpMenuWidgetState extends State<PopUpMenuWidget> {
         borderRadius: BorderRadius.circular(12.0),
       ),
       child: Container(
-        constraints: BoxConstraints(
+        constraints: const BoxConstraints(
           maxWidth: 200.0,
         ),
         decoration: BoxDecoration(
@@ -91,8 +88,8 @@ class _PopUpMenuWidgetState extends State<PopUpMenuWidget> {
                   onPressed: () async {
                     FFAppState().editContact = true;
                     safeSetState(() {});
-                    if (widget!.emergencyContact?.contactImage != null &&
-                        widget!.emergencyContact?.contactImage != '') {
+                    if (widget.emergencyContact?.contactImage != null &&
+                        widget.emergencyContact?.contactImage != '') {
                       await showDialog(
                         context: context,
                         builder: (dialogContext) {
@@ -100,13 +97,13 @@ class _PopUpMenuWidgetState extends State<PopUpMenuWidget> {
                             elevation: 0,
                             insetPadding: EdgeInsets.zero,
                             backgroundColor: Colors.transparent,
-                            alignment: AlignmentDirectional(0.0, 0.0)
+                            alignment: const AlignmentDirectional(0.0, 0.0)
                                 .resolve(Directionality.of(context)),
                             child: WebViewAware(
                               child: CreateEmergencyContactWidget(
-                                name: widget!.emergencyContact?.name,
-                                phone: widget!.emergencyContact?.number,
-                                image: widget!.emergencyContact?.contactImage,
+                                name: widget.emergencyContact?.name,
+                                phone: widget.emergencyContact?.number,
+                                image: widget.emergencyContact?.contactImage,
                               ),
                             ),
                           );
@@ -120,12 +117,12 @@ class _PopUpMenuWidgetState extends State<PopUpMenuWidget> {
                             elevation: 0,
                             insetPadding: EdgeInsets.zero,
                             backgroundColor: Colors.transparent,
-                            alignment: AlignmentDirectional(0.0, 0.0)
+                            alignment: const AlignmentDirectional(0.0, 0.0)
                                 .resolve(Directionality.of(context)),
                             child: WebViewAware(
                               child: CreateEmergencyContactWidget(
-                                name: widget!.emergencyContact?.name,
-                                phone: widget!.emergencyContact?.number,
+                                name: widget.emergencyContact?.name,
+                                phone: widget.emergencyContact?.number,
                               ),
                             ),
                           );
@@ -145,9 +142,9 @@ class _PopUpMenuWidgetState extends State<PopUpMenuWidget> {
                     width: double.infinity,
                     height: 40.0,
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
                     iconPadding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                     color: FlutterFlowTheme.of(context).secondaryBackground,
                     textStyle: FlutterFlowTheme.of(context).titleSmall.override(
                           fontFamily: 'Manrope',
@@ -170,19 +167,19 @@ class _PopUpMenuWidgetState extends State<PopUpMenuWidget> {
                         builder: (alertDialogContext) {
                           return WebViewAware(
                             child: AlertDialog(
-                              title: Text('Delete Contact'),
-                              content: Text(
+                              title: const Text('Delete Contact'),
+                              content: const Text(
                                   'Are you sure you want to delete this emergency contact? This action is irreversible.'),
                               actions: [
                                 TextButton(
                                   onPressed: () =>
                                       Navigator.pop(alertDialogContext, false),
-                                  child: Text('Cancel'),
+                                  child: const Text('Cancel'),
                                 ),
                                 TextButton(
                                   onPressed: () =>
                                       Navigator.pop(alertDialogContext, true),
-                                  child: Text('Confirm'),
+                                  child: const Text('Confirm'),
                                 ),
                               ],
                             ),
@@ -191,7 +188,7 @@ class _PopUpMenuWidgetState extends State<PopUpMenuWidget> {
                       ) ??
                       false;
                   if (confirmDialogResponse) {
-                    await widget!.emergencyContact!.reference.delete();
+                    await widget.emergencyContact!.reference.delete();
                   } else {
                     Navigator.pop(context);
                   }
@@ -207,9 +204,9 @@ class _PopUpMenuWidgetState extends State<PopUpMenuWidget> {
                 options: FFButtonOptions(
                   width: double.infinity,
                   height: 40.0,
-                  padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
                   iconPadding:
-                      EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                      const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                   color: FlutterFlowTheme.of(context).secondaryBackground,
                   textStyle: FlutterFlowTheme.of(context).titleSmall.override(
                         fontFamily: 'Manrope',

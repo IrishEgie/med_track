@@ -9,6 +9,8 @@
 .history
 .svn/
 
+environment.json
+
 # IntelliJ related
 *.iml
 *.ipr

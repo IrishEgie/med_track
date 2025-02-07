@@ -6,14 +6,9 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:ui';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'emergency_model.dart';
@@ -96,7 +91,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                   letterSpacing: 0.0,
                 ),
           ),
-          actions: [],
+          actions: const [],
           centerTitle: true,
           elevation: 2.0,
         ),
@@ -107,7 +102,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
               mainAxisSize: MainAxisSize.max,
               children: [
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,7 +132,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                               borderRadius: BorderRadius.circular(16.0),
                             ),
                             child: Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   20.0, 20.0, 20.0, 20.0),
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
@@ -187,7 +182,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                                         ),
                                         child: Padding(
                                           padding:
-                                              EdgeInsetsDirectional.fromSTEB(
+                                              const EdgeInsetsDirectional.fromSTEB(
                                                   16.0, 16.0, 16.0, 16.0),
                                           child: Row(
                                             mainAxisSize: MainAxisSize.max,
@@ -267,12 +262,12 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                                                       ),
                                                     ],
                                                   ),
-                                                ].divide(SizedBox(width: 16.0)),
+                                                ].divide(const SizedBox(width: 16.0)),
                                               ),
                                               FlutterFlowIconButton(
                                                 borderRadius: 20.0,
                                                 buttonSize: 40.0,
-                                                fillColor: Color(0xFFFFF3E0),
+                                                fillColor: const Color(0xFFFFF3E0),
                                                 icon: Icon(
                                                   Icons.phone,
                                                   color: FlutterFlowTheme.of(
@@ -289,9 +284,9 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                                           ),
                                         ),
                                       ),
-                                    ].divide(SizedBox(height: 16.0)),
+                                    ].divide(const SizedBox(height: 16.0)),
                                   ),
-                                ].divide(SizedBox(height: 16.0)),
+                                ].divide(const SizedBox(height: 16.0)),
                               ),
                             ),
                           ),
@@ -322,7 +317,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                               borderRadius: BorderRadius.circular(16.0),
                             ),
                             child: Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   20.0, 20.0, 20.0, 20.0),
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
@@ -372,7 +367,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                                         ),
                                         child: Padding(
                                           padding:
-                                              EdgeInsetsDirectional.fromSTEB(
+                                              const EdgeInsetsDirectional.fromSTEB(
                                                   16.0, 16.0, 16.0, 16.0),
                                           child: Row(
                                             mainAxisSize: MainAxisSize.max,
@@ -452,12 +447,12 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                                                       ),
                                                     ],
                                                   ),
-                                                ].divide(SizedBox(width: 16.0)),
+                                                ].divide(const SizedBox(width: 16.0)),
                                               ),
                                               FlutterFlowIconButton(
                                                 borderRadius: 20.0,
                                                 buttonSize: 40.0,
-                                                fillColor: Color(0xFFFFF3E0),
+                                                fillColor: const Color(0xFFFFF3E0),
                                                 icon: Icon(
                                                   Icons.phone,
                                                   color: FlutterFlowTheme.of(
@@ -474,9 +469,9 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                                           ),
                                         ),
                                       ),
-                                    ].divide(SizedBox(height: 16.0)),
+                                    ].divide(const SizedBox(height: 16.0)),
                                   ),
-                                ].divide(SizedBox(height: 16.0)),
+                                ].divide(const SizedBox(height: 16.0)),
                               ),
                             ),
                           ),
@@ -487,7 +482,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                           mainAxisSize: MainAxisSize.max,
                           children: [
                             Align(
-                              alignment: AlignmentDirectional(-1.0, 0.0),
+                              alignment: const AlignmentDirectional(-1.0, 0.0),
                               child: Text(
                                 FFLocalizations.of(context).getText(
                                   'l18q7c13' /* Would you like to add a new Co... */,
@@ -503,7 +498,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                               ),
                             ),
                             Align(
-                              alignment: AlignmentDirectional(-1.0, 0.0),
+                              alignment: const AlignmentDirectional(-1.0, 0.0),
                               child: Text(
                                 FFLocalizations.of(context).getText(
                                   'aaqggsjj' /* Seems like you do not have any... */,
@@ -534,7 +529,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                               borderRadius: BorderRadius.circular(16.0),
                             ),
                             child: Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   20.0, 20.0, 20.0, 20.0),
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
@@ -602,7 +597,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                                         itemCount:
                                             listViewEmergencyRecordList.length,
                                         separatorBuilder: (_, __) =>
-                                            SizedBox(height: 16.0),
+                                            const SizedBox(height: 16.0),
                                         itemBuilder: (context, listViewIndex) {
                                           final listViewEmergencyRecord =
                                               listViewEmergencyRecordList[
@@ -636,7 +631,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                                       );
                                     },
                                   ),
-                                ].divide(SizedBox(height: 16.0)),
+                                ].divide(const SizedBox(height: 16.0)),
                               ),
                             ),
                           ),
@@ -651,7 +646,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                                   elevation: 0,
                                   insetPadding: EdgeInsets.zero,
                                   backgroundColor: Colors.transparent,
-                                  alignment: AlignmentDirectional(0.0, 0.0)
+                                  alignment: const AlignmentDirectional(0.0, 0.0)
                                       .resolve(Directionality.of(context)),
                                   child: WebViewAware(
                                     child: GestureDetector(
@@ -660,7 +655,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                                         FocusManager.instance.primaryFocus
                                             ?.unfocus();
                                       },
-                                      child: CreateEmergencyContactWidget(),
+                                      child: const CreateEmergencyContactWidget(),
                                     ),
                                   ),
                                 );
@@ -673,8 +668,8 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                           options: FFButtonOptions(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 40.0,
-                            padding: EdgeInsets.all(8.0),
-                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsets.all(8.0),
+                            iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
                             color: FlutterFlowTheme.of(context).primary,
                             textStyle: FlutterFlowTheme.of(context)
@@ -689,7 +684,7 @@ class _EmergencyWidgetState extends State<EmergencyWidget> {
                           ),
                         ),
                       ),
-                    ].divide(SizedBox(height: 24.0)),
+                    ].divide(const SizedBox(height: 24.0)),
                   ),
                 ),
               ],

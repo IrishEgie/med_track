@@ -1,12 +1,8 @@
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'med_card_model.dart';
 export 'med_card_model.dart';
 
@@ -72,40 +68,40 @@ class _MedCardWidgetState extends State<MedCardWidget> {
           'MedDetails',
           queryParameters: {
             'medName': serializeParam(
-              widget!.medName,
+              widget.medName,
               ParamType.String,
             ),
             'dosage': serializeParam(
-              widget!.dosage,
+              widget.dosage,
               ParamType.int,
             ),
             'unit': serializeParam(
-              widget!.unit,
+              widget.unit,
               ParamType.String,
             ),
             'frequency': serializeParam(
-              widget!.frequency,
+              widget.frequency,
               ParamType.String,
             ),
             'interval': serializeParam(
-              widget!.interval,
+              widget.interval,
               ParamType.double,
             ),
             'startTime': serializeParam(
-              widget!.starTime,
+              widget.starTime,
               ParamType.DateTime,
             ),
             'endTime': serializeParam(
-              widget!.endTime,
+              widget.endTime,
               ParamType.DateTime,
             ),
             'medDetailDoc': serializeParam(
-              widget!.medDetailDoc,
+              widget.medDetailDoc,
               ParamType.Document,
             ),
           }.withoutNulls,
           extra: <String, dynamic>{
-            'medDetailDoc': widget!.medDetailDoc,
+            'medDetailDoc': widget.medDetailDoc,
           },
         );
       },
@@ -123,7 +119,7 @@ class _MedCardWidgetState extends State<MedCardWidget> {
             borderRadius: BorderRadius.circular(16.0),
           ),
           child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(16.0, 8.0, 16.0, 8.0),
+            padding: const EdgeInsetsDirectional.fromSTEB(16.0, 8.0, 16.0, 8.0),
             child: Column(
               mainAxisSize: MainAxisSize.max,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -139,7 +135,7 @@ class _MedCardWidgetState extends State<MedCardWidget> {
                     ),
                     Text(
                       valueOrDefault<String>(
-                        widget!.medName,
+                        widget.medName,
                         '[User medicine string]',
                       ),
                       style: FlutterFlowTheme.of(context).bodyLarge.override(
@@ -147,14 +143,14 @@ class _MedCardWidgetState extends State<MedCardWidget> {
                             letterSpacing: 0.0,
                           ),
                     ),
-                  ].divide(SizedBox(width: 8.0)),
+                  ].divide(const SizedBox(width: 8.0)),
                 ),
                 Row(
                   mainAxisSize: MainAxisSize.max,
                   children: [
                     Text(
                       valueOrDefault<String>(
-                        widget!.dosage?.toString(),
+                        widget.dosage?.toString(),
                         'Dosage',
                       ),
                       style: FlutterFlowTheme.of(context).labelSmall.override(
@@ -164,7 +160,7 @@ class _MedCardWidgetState extends State<MedCardWidget> {
                     ),
                     Text(
                       valueOrDefault<String>(
-                        widget!.unit,
+                        widget.unit,
                         'Unit',
                       ),
                       style: FlutterFlowTheme.of(context).labelSmall.override(
@@ -173,12 +169,12 @@ class _MedCardWidgetState extends State<MedCardWidget> {
                             letterSpacing: 0.0,
                           ),
                     ),
-                  ].divide(SizedBox(width: 8.0)),
+                  ].divide(const SizedBox(width: 8.0)),
                 ),
                 Text(
                   dateTimeFormat(
                     "d/M H:mm",
-                    widget!.starTime,
+                    widget.starTime,
                     locale: FFLocalizations.of(context).languageCode,
                   ),
                   style: FlutterFlowTheme.of(context).labelSmall.override(
@@ -187,7 +183,7 @@ class _MedCardWidgetState extends State<MedCardWidget> {
                       ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 0.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 0.0),
                   child: Row(
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -197,7 +193,7 @@ class _MedCardWidgetState extends State<MedCardWidget> {
                         color: FlutterFlowTheme.of(context).secondaryText,
                         size: 24.0,
                       ),
-                    ].divide(SizedBox(width: 8.0)),
+                    ].divide(const SizedBox(width: 8.0)),
                   ),
                 ),
               ],

@@ -1,22 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:go_router/go_router.dart';
-import 'package:page_transition/page_transition.dart';
 import 'package:provider/provider.dart';
 import '/backend/backend.dart';
-import '/backend/schema/structs/index.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
 import '/index.dart';
 import '/main.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/lat_lng.dart';
-import '/flutter_flow/place.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'serialization_util.dart';
 
 export 'package:go_router/go_router.dart';
 export 'serialization_util.dart';
@@ -84,20 +77,20 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
       errorBuilder: (context, state) =>
-          appStateNotifier.loggedIn ? NavBarPage() : OnBoardWidget(),
+          appStateNotifier.loggedIn ? const NavBarPage() : const OnBoardWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
           builder: (context, _) =>
-              appStateNotifier.loggedIn ? NavBarPage() : OnBoardWidget(),
+              appStateNotifier.loggedIn ? const NavBarPage() : const OnBoardWidget(),
         ),
         FFRoute(
           name: 'Home',
           path: '/home',
           builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Home')
-              : NavBarPage(
+              ? const NavBarPage(initialPage: 'Home')
+              : const NavBarPage(
                   initialPage: 'Home',
                   page: HomeWidget(),
                 ),
@@ -106,8 +99,8 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: 'Med',
           path: '/med',
           builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Med')
-              : NavBarPage(
+              ? const NavBarPage(initialPage: 'Med')
+              : const NavBarPage(
                   initialPage: 'Med',
                   page: MedWidget(),
                 ),
@@ -116,17 +109,17 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: 'Edu',
           path: '/edu',
           builder: (context, params) =>
-              params.isEmpty ? NavBarPage(initialPage: 'Edu') : EduWidget(),
+              params.isEmpty ? const NavBarPage(initialPage: 'Edu') : const EduWidget(),
         ),
         FFRoute(
           name: 'OnBoard',
           path: '/onBoard',
-          builder: (context, params) => OnBoardWidget(),
+          builder: (context, params) => const OnBoardWidget(),
         ),
         FFRoute(
           name: 'Welcome',
           path: '/welcome',
-          builder: (context, params) => NavBarPage(
+          builder: (context, params) => const NavBarPage(
             initialPage: '',
             page: WelcomeWidget(),
           ),
@@ -134,7 +127,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: 'Articles',
           path: '/articles',
-          builder: (context, params) => NavBarPage(
+          builder: (context, params) => const NavBarPage(
             initialPage: '',
             page: ArticlesWidget(),
           ),
@@ -142,12 +135,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: 'Settings',
           path: '/settings',
-          builder: (context, params) => SettingsWidget(),
+          builder: (context, params) => const SettingsWidget(),
         ),
         FFRoute(
           name: 'Intro',
           path: '/Info',
-          builder: (context, params) => NavBarPage(
+          builder: (context, params) => const NavBarPage(
             initialPage: '',
             page: IntroWidget(),
           ),
@@ -155,7 +148,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: 'Emergency',
           path: '/emergency',
-          builder: (context, params) => EmergencyWidget(),
+          builder: (context, params) => const EmergencyWidget(),
         ),
         FFRoute(
           name: 'ReadArticle',
@@ -223,22 +216,22 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: 'Map',
           path: '/map',
-          builder: (context, params) => MapWidget(),
+          builder: (context, params) => const MapWidget(),
         ),
         FFRoute(
           name: 'Chat',
           path: '/chat',
-          builder: (context, params) => ChatWidget(),
+          builder: (context, params) => const ChatWidget(),
         ),
         FFRoute(
           name: 'Tos',
           path: '/tos',
-          builder: (context, params) => TosWidget(),
+          builder: (context, params) => const TosWidget(),
         ),
         FFRoute(
           name: 'Privacy',
           path: '/privacy',
-          builder: (context, params) => PrivacyWidget(),
+          builder: (context, params) => const PrivacyWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -478,7 +471,7 @@ class TransitionInfo {
   final Duration duration;
   final Alignment? alignment;
 
-  static TransitionInfo appDefault() => TransitionInfo(hasTransition: false);
+  static TransitionInfo appDefault() => const TransitionInfo(hasTransition: false);
 }
 
 class RootPageContext {

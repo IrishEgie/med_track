@@ -6,16 +6,10 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'med_model.dart';
 export 'med_model.dart';
@@ -73,7 +67,7 @@ class _MedWidgetState extends State<MedWidget> {
           visible:
               _model.checkMedList != null && (_model.checkMedList)!.isNotEmpty,
           child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 36.0),
+            padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 36.0),
             child: FloatingActionButton(
               onPressed: () async {
                 await actions.localNotif();
@@ -118,7 +112,7 @@ class _MedWidgetState extends State<MedWidget> {
               ),
             ],
           ),
-          actions: [],
+          actions: const [],
           centerTitle: false,
           elevation: 2.0,
         ),
@@ -130,7 +124,7 @@ class _MedWidgetState extends State<MedWidget> {
               children: [
                 Padding(
                   padding:
-                      EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
+                      const EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -218,7 +212,7 @@ class _MedWidgetState extends State<MedWidget> {
                                                   backgroundColor:
                                                       Colors.transparent,
                                                   alignment:
-                                                      AlignmentDirectional(
+                                                      const AlignmentDirectional(
                                                               0.0, 0.0)
                                                           .resolve(
                                                               Directionality.of(
@@ -233,7 +227,7 @@ class _MedWidgetState extends State<MedWidget> {
                                                             .primaryFocus
                                                             ?.unfocus();
                                                       },
-                                                      child: MedAskWidget(),
+                                                      child: const MedAskWidget(),
                                                     ),
                                                   ),
                                                 );
@@ -248,10 +242,10 @@ class _MedWidgetState extends State<MedWidget> {
                                             width: double.infinity,
                                             height: 40.0,
                                             padding:
-                                                EdgeInsetsDirectional.fromSTEB(
+                                                const EdgeInsetsDirectional.fromSTEB(
                                                     16.0, 0.0, 16.0, 0.0),
                                             iconPadding:
-                                                EdgeInsetsDirectional.fromSTEB(
+                                                const EdgeInsetsDirectional.fromSTEB(
                                                     0.0, 0.0, 0.0, 0.0),
                                             color: FlutterFlowTheme.of(context)
                                                 .primary,
@@ -269,7 +263,7 @@ class _MedWidgetState extends State<MedWidget> {
                                           ),
                                         ),
                                       ),
-                                    ].divide(SizedBox(height: 8.0)),
+                                    ].divide(const SizedBox(height: 8.0)),
                                   ),
                                 Builder(
                                   builder: (context) {
@@ -283,7 +277,7 @@ class _MedWidgetState extends State<MedWidget> {
                                       scrollDirection: Axis.vertical,
                                       itemCount: medList.length,
                                       separatorBuilder: (_, __) =>
-                                          SizedBox(height: 8.0),
+                                          const SizedBox(height: 8.0),
                                       itemBuilder: (context, medListIndex) {
                                         final medListItem =
                                             medList[medListIndex];
@@ -303,12 +297,12 @@ class _MedWidgetState extends State<MedWidget> {
                                     );
                                   },
                                 ),
-                              ].divide(SizedBox(height: 16.0)),
+                              ].divide(const SizedBox(height: 16.0)),
                             ),
                           );
                         },
                       ),
-                    ].divide(SizedBox(height: 16.0)),
+                    ].divide(const SizedBox(height: 16.0)),
                   ),
                 ),
               ],

@@ -1,10 +1,6 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'location_card_model.dart';
 export 'location_card_model.dart';
 
@@ -75,7 +71,7 @@ class _LocationCardWidgetState extends State<LocationCardWidget> {
             borderRadius: BorderRadius.circular(12.0),
           ),
           child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(12.0, 12.0, 12.0, 12.0),
+            padding: const EdgeInsetsDirectional.fromSTEB(12.0, 12.0, 12.0, 12.0),
             child: Row(
               mainAxisSize: MainAxisSize.max,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -92,14 +88,14 @@ class _LocationCardWidgetState extends State<LocationCardWidget> {
                           borderRadius: BorderRadius.circular(25.0),
                         ),
                         child: () {
-                          if (widget!.amenity == 'hospital') {
-                            return widget!.iconHospital!;
-                          } else if (widget!.amenity == 'clinic') {
-                            return widget!.iconClinic!;
-                          } else if (widget!.amenity == 'pharmacy') {
-                            return widget!.iconPharmacy!;
+                          if (widget.amenity == 'hospital') {
+                            return widget.iconHospital!;
+                          } else if (widget.amenity == 'clinic') {
+                            return widget.iconClinic!;
+                          } else if (widget.amenity == 'pharmacy') {
+                            return widget.iconPharmacy!;
                           } else {
-                            return widget!.iconDefault!;
+                            return widget.iconDefault!;
                           }
                         }(),
                       ),
@@ -112,7 +108,7 @@ class _LocationCardWidgetState extends State<LocationCardWidget> {
                             Flexible(
                               child: Text(
                                 valueOrDefault<String>(
-                                  widget!.title,
+                                  widget.title,
                                   'HealthCare Pharmacy',
                                 ),
                                 style: FlutterFlowTheme.of(context)
@@ -127,7 +123,7 @@ class _LocationCardWidgetState extends State<LocationCardWidget> {
                             Flexible(
                               child: Text(
                                 valueOrDefault<String>(
-                                  widget!.address,
+                                  widget.address,
                                   'address',
                                 ),
                                 style: FlutterFlowTheme.of(context)
@@ -143,7 +139,7 @@ class _LocationCardWidgetState extends State<LocationCardWidget> {
                             Flexible(
                               child: Text(
                                 valueOrDefault<String>(
-                                  widget!.distance,
+                                  widget.distance,
                                   '0.3 miles away',
                                 ),
                                 style: FlutterFlowTheme.of(context)
@@ -159,10 +155,10 @@ class _LocationCardWidgetState extends State<LocationCardWidget> {
                           ],
                         ),
                       ),
-                    ].divide(SizedBox(width: 12.0)),
+                    ].divide(const SizedBox(width: 12.0)),
                   ),
                 ),
-              ].divide(SizedBox(width: 16.0)),
+              ].divide(const SizedBox(width: 16.0)),
             ),
           ),
         ),

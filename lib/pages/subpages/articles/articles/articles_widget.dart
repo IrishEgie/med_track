@@ -2,14 +2,9 @@ import '/components/page_card/page_card_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'articles_model.dart';
 export 'articles_model.dart';
 
@@ -76,7 +71,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                   letterSpacing: 0.0,
                 ),
           ),
-          actions: [],
+          actions: const [],
           centerTitle: true,
           elevation: 2.0,
         ),
@@ -94,12 +89,12 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                       width: double.infinity,
                       height: 300.0,
                       fit: BoxFit.cover,
-                      alignment: Alignment(1.0, -1.0),
+                      alignment: const Alignment(1.0, -1.0),
                     ),
                     Align(
-                      alignment: AlignmentDirectional(1.0, -1.0),
+                      alignment: const AlignmentDirectional(1.0, -1.0),
                       child: Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
                             0.0, 16.0, 16.0, 0.0),
                         child: FlutterFlowIconButton(
                           borderRadius: 24.0,
@@ -119,7 +114,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                   ],
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     children: [
@@ -131,7 +126,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                       ),
                       Padding(
                         padding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 0.0),
+                            const EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 0.0),
                         child: Row(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -168,7 +163,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                                 model: _model.pageCardModel1,
                                 updateCallback: () => safeSetState(() {}),
                                 child: PageCardWidget(
-                                  cardIcon: Icon(
+                                  cardIcon: const Icon(
                                     Icons.brightness_low,
                                     size: 36.0,
                                   ),
@@ -211,7 +206,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                                 model: _model.pageCardModel2,
                                 updateCallback: () => safeSetState(() {}),
                                 child: PageCardWidget(
-                                  cardIcon: FaIcon(
+                                  cardIcon: const FaIcon(
                                     FontAwesomeIcons.heartbeat,
                                     size: 36.0,
                                   ),
@@ -222,7 +217,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                                 ),
                               ),
                             ),
-                          ].divide(SizedBox(width: 8.0)),
+                          ].divide(const SizedBox(width: 8.0)),
                         ),
                       ),
                       Row(
@@ -261,7 +256,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                               model: _model.pageCardModel3,
                               updateCallback: () => safeSetState(() {}),
                               child: PageCardWidget(
-                                cardIcon: FaIcon(
+                                cardIcon: const FaIcon(
                                   FontAwesomeIcons.bone,
                                   size: 36.0,
                                 ),
@@ -303,7 +298,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                               model: _model.pageCardModel4,
                               updateCallback: () => safeSetState(() {}),
                               child: PageCardWidget(
-                                cardIcon: Icon(
+                                cardIcon: const Icon(
                                   Icons.surfing,
                                   size: 36.0,
                                 ),
@@ -313,17 +308,17 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                               ),
                             ),
                           ),
-                        ].divide(SizedBox(width: 8.0)),
+                        ].divide(const SizedBox(width: 8.0)),
                       ),
                       Container(
                         width: double.infinity,
                         height: 100.0,
-                        decoration: BoxDecoration(),
+                        decoration: const BoxDecoration(),
                       ),
-                    ].divide(SizedBox(height: 8.0)),
+                    ].divide(const SizedBox(height: 8.0)),
                   ),
                 ),
-              ].divide(SizedBox(height: 16.0)),
+              ].divide(const SizedBox(height: 16.0)),
             ),
           ),
         ),

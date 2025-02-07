@@ -1,14 +1,9 @@
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'read_article_model.dart';
 export 'read_article_model.dart';
 
@@ -77,7 +72,7 @@ class _ReadArticleWidgetState extends State<ReadArticleWidget> {
           ),
           title: Text(
             valueOrDefault<String>(
-              widget!.articleTitle,
+              widget.articleTitle,
               'Article',
             ),
             style: FlutterFlowTheme.of(context).headlineSmall.override(
@@ -85,7 +80,7 @@ class _ReadArticleWidgetState extends State<ReadArticleWidget> {
                   letterSpacing: 0.0,
                 ),
           ),
-          actions: [],
+          actions: const [],
           centerTitle: true,
           elevation: 2.0,
         ),
@@ -99,21 +94,21 @@ class _ReadArticleWidgetState extends State<ReadArticleWidget> {
                 Stack(
                   children: [
                     CachedNetworkImage(
-                      fadeInDuration: Duration(milliseconds: 500),
-                      fadeOutDuration: Duration(milliseconds: 500),
+                      fadeInDuration: const Duration(milliseconds: 500),
+                      fadeOutDuration: const Duration(milliseconds: 500),
                       imageUrl: valueOrDefault<String>(
-                        widget!.articleImage,
+                        widget.articleImage,
                         'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/uhko0iduyqxp/photo-1501747315-124a0eaca060.jpg',
                       ),
                       width: double.infinity,
                       height: 300.0,
                       fit: BoxFit.cover,
-                      alignment: Alignment(1.0, -1.0),
+                      alignment: const Alignment(1.0, -1.0),
                     ),
                     Align(
-                      alignment: AlignmentDirectional(1.0, -1.0),
+                      alignment: const AlignmentDirectional(1.0, -1.0),
                       child: Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
                             0.0, 16.0, 16.0, 0.0),
                         child: FlutterFlowIconButton(
                           borderRadius: 24.0,
@@ -133,24 +128,24 @@ class _ReadArticleWidgetState extends State<ReadArticleWidget> {
                   ],
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     children: [
                       MarkdownBody(
-                        data: widget!.articleBodyMD!,
+                        data: widget.articleBodyMD!,
                         selectable: true,
                         onTapLink: (_, url, __) => launchURL(url!),
                       ),
                       Container(
                         width: double.infinity,
                         height: 100.0,
-                        decoration: BoxDecoration(),
+                        decoration: const BoxDecoration(),
                       ),
-                    ].divide(SizedBox(height: 8.0)),
+                    ].divide(const SizedBox(height: 8.0)),
                   ),
                 ),
-              ].divide(SizedBox(height: 16.0)),
+              ].divide(const SizedBox(height: 16.0)),
             ),
           ),
         ),

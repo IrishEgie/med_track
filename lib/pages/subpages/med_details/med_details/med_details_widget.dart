@@ -4,12 +4,8 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'med_details_model.dart';
 export 'med_details_model.dart';
@@ -96,7 +92,7 @@ class _MedDetailsWidgetState extends State<MedDetailsWidget> {
                   letterSpacing: 0.0,
                 ),
           ),
-          actions: [],
+          actions: const [],
           centerTitle: true,
           elevation: 2.0,
         ),
@@ -106,7 +102,7 @@ class _MedDetailsWidgetState extends State<MedDetailsWidget> {
             mainAxisSize: MainAxisSize.max,
             children: [
               Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
+                padding: const EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
                 child: ListView(
                   padding: EdgeInsets.zero,
                   shrinkWrap: true,
@@ -116,9 +112,9 @@ class _MedDetailsWidgetState extends State<MedDetailsWidget> {
                       model: _model.medDetailsTileModel1,
                       updateCallback: () => safeSetState(() {}),
                       child: MedDetailsTileWidget(
-                        tileTitle: widget!.medName!,
+                        tileTitle: widget.medName!,
                         tileSubtitle:
-                            '${widget!.dosage?.toString()} ${widget!.unit}',
+                            '${widget.dosage?.toString()} ${widget.unit}',
                         tileIcon: FaIcon(
                           FontAwesomeIcons.pills,
                           color: FlutterFlowTheme.of(context).primary,
@@ -133,13 +129,13 @@ class _MedDetailsWidgetState extends State<MedDetailsWidget> {
                           'cj4ze9pe' /* Medication Schedule */,
                         ),
                         tileSubtitle:
-                            '${widget!.frequency} - Every ${widget!.interval?.toString()} hours -${dateTimeFormat(
+                            '${widget.frequency} - Every ${widget.interval?.toString()} hours -${dateTimeFormat(
                           "d/M h:mm a",
-                          widget!.startTime,
+                          widget.startTime,
                           locale: FFLocalizations.of(context).languageCode,
                         )} End date/time - ${dateTimeFormat(
                           "d/M h:mm a",
-                          widget!.endTime,
+                          widget.endTime,
                           locale: FFLocalizations.of(context).languageCode,
                         )}',
                         tileIcon: Icon(
@@ -148,7 +144,7 @@ class _MedDetailsWidgetState extends State<MedDetailsWidget> {
                         ),
                       ),
                     ),
-                  ].divide(SizedBox(height: 16.0)),
+                  ].divide(const SizedBox(height: 16.0)),
                 ),
               ),
               FFButtonWidget(
@@ -158,19 +154,19 @@ class _MedDetailsWidgetState extends State<MedDetailsWidget> {
                         builder: (alertDialogContext) {
                           return WebViewAware(
                             child: AlertDialog(
-                              title: Text('Delete Reminder?'),
-                              content: Text(
+                              title: const Text('Delete Reminder?'),
+                              content: const Text(
                                   'Are you sure you want to delete this reminder?🥺 It’s like saying goodbye to a tiny helper! 💊✨ Double-check before it’s gone forever!'),
                               actions: [
                                 TextButton(
                                   onPressed: () =>
                                       Navigator.pop(alertDialogContext, false),
-                                  child: Text('Cancel'),
+                                  child: const Text('Cancel'),
                                 ),
                                 TextButton(
                                   onPressed: () =>
                                       Navigator.pop(alertDialogContext, true),
-                                  child: Text('Confirm'),
+                                  child: const Text('Confirm'),
                                 ),
                               ],
                             ),
@@ -179,7 +175,7 @@ class _MedDetailsWidgetState extends State<MedDetailsWidget> {
                       ) ??
                       false;
                   if (confirmDialogResponse) {
-                    await widget!.medDetailDoc!.reference.delete();
+                    await widget.medDetailDoc!.reference.delete();
 
                     context.goNamed('Med');
 
@@ -194,9 +190,9 @@ class _MedDetailsWidgetState extends State<MedDetailsWidget> {
                 ),
                 options: FFButtonOptions(
                   height: 40.0,
-                  padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
                   iconPadding:
-                      EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                      const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                   color: FlutterFlowTheme.of(context).error,
                   textStyle: FlutterFlowTheme.of(context).titleSmall.override(
                         fontFamily: 'Manrope',
@@ -207,7 +203,7 @@ class _MedDetailsWidgetState extends State<MedDetailsWidget> {
                   borderRadius: BorderRadius.circular(8.0),
                 ),
               ),
-            ].divide(SizedBox(height: 16.0)),
+            ].divide(const SizedBox(height: 16.0)),
           ),
         ),
       ),

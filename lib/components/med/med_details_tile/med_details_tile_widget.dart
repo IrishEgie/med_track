@@ -1,10 +1,6 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'med_details_tile_model.dart';
 export 'med_details_tile_model.dart';
 
@@ -65,19 +61,19 @@ class _MedDetailsTileWidgetState extends State<MedDetailsTileWidget> {
             borderRadius: BorderRadius.circular(16.0),
           ),
           child: Padding(
-            padding: EdgeInsets.all(16.0),
+            padding: const EdgeInsets.all(16.0),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                widget!.tileIcon!,
+                widget.tileIcon!,
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       valueOrDefault<String>(
-                        widget!.tileTitle,
+                        widget.tileTitle,
                         'Med Title',
                       ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
@@ -88,10 +84,10 @@ class _MedDetailsTileWidgetState extends State<MedDetailsTileWidget> {
                     Flexible(
                       child: Container(
                         width: MediaQuery.sizeOf(context).width * 0.7,
-                        decoration: BoxDecoration(),
+                        decoration: const BoxDecoration(),
                         child: Text(
                           valueOrDefault<String>(
-                            widget!.tileSubtitle,
+                            widget.tileSubtitle,
                             'Med Subtitle + unit',
                           ),
                           maxLines: 4,
@@ -105,7 +101,7 @@ class _MedDetailsTileWidgetState extends State<MedDetailsTileWidget> {
                     ),
                   ],
                 ),
-              ].divide(SizedBox(width: 8.0)),
+              ].divide(const SizedBox(width: 8.0)),
             ),
           ),
         ),

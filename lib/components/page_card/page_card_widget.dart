@@ -1,11 +1,6 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'page_card_model.dart';
 export 'page_card_model.dart';
 
@@ -14,7 +9,7 @@ class PageCardWidget extends StatefulWidget {
     super.key,
     required this.cardIcon,
     String? cardTitle,
-  }) : this.cardTitle = cardTitle ?? 'Card Title';
+  }) : cardTitle = cardTitle ?? 'Card Title';
 
   final Widget? cardIcon;
   final String cardTitle;
@@ -66,11 +61,11 @@ class _PageCardWidgetState extends State<PageCardWidget> {
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            widget!.cardIcon!,
+            widget.cardIcon!,
             Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+              padding: const EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
               child: Text(
-                widget!.cardTitle,
+                widget.cardTitle,
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
@@ -79,7 +74,7 @@ class _PageCardWidgetState extends State<PageCardWidget> {
                     ),
               ),
             ),
-          ].divide(SizedBox(height: 16.0)),
+          ].divide(const SizedBox(height: 16.0)),
         ),
       ),
     );

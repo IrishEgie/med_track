@@ -1,6 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
-import '../schema/structs/index.dart';
 
 import 'package:flutter/foundation.dart';
 
@@ -22,7 +20,7 @@ class NearbySearchCall {
     return ApiManager.instance.makeApiCall(
       callName: 'Nearby search',
       apiUrl:
-          'https://api.geoapify.com/v2/places?categories=building.healthcare,healthcare.clinic_or_praxis,healthcare.pharmacy&filter=geometry:739ef359e3d9d75c626a4e7c5622efe9&bias=proximity:${lonLat}&limit=20&apiKey=${apiKey}',
+          'https://api.geoapify.com/v2/places?categories=building.healthcare,healthcare.clinic_or_praxis,healthcare.pharmacy&filter=geometry:739ef359e3d9d75c626a4e7c5622efe9&bias=proximity:$lonLat&limit=20&apiKey=$apiKey',
       callType: ApiCallType.GET,
       headers: {},
       params: {},
