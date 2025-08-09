@@ -12,7 +12,20 @@
           "package_name": "com.medtrack.app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1087954210569-rd2gnlnb0br9fpfd8qc89amj6aie0m20.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.medtrack.app",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "1087954210569-1mro7joiplfaiq9mkomm4he0uf6plpgv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBEnU0iZ1-TAawvsxwtVmQue4o1rOoBY2Q"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1087954210569-1mro7joiplfaiq9mkomm4he0uf6plpgv.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1087954210569-jhn99nma2sfi47gleqlqo4f5o8qh7apt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.medtrack.app"
+              }
+            }
+          ]
         }
       }
     }

@@ -1,9 +1,11 @@
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'read_article_model.dart';
 export 'read_article_model.dart';
 
@@ -18,6 +20,9 @@ class ReadArticleWidget extends StatefulWidget {
   final String? articleImage;
   final String? articleBodyMD;
   final String? articleTitle;
+
+  static String routeName = 'ReadArticle';
+  static String routePath = '/readArticle';
 
   @override
   State<ReadArticleWidget> createState() => _ReadArticleWidgetState();
@@ -76,11 +81,20 @@ class _ReadArticleWidgetState extends State<ReadArticleWidget> {
               'Article',
             ),
             style: FlutterFlowTheme.of(context).headlineSmall.override(
-                  fontFamily: 'Outfit',
+                  font: GoogleFonts.outfit(
+                    fontWeight:
+                        FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                    fontStyle:
+                        FlutterFlowTheme.of(context).headlineSmall.fontStyle,
+                  ),
                   letterSpacing: 0.0,
+                  fontWeight:
+                      FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                  fontStyle:
+                      FlutterFlowTheme.of(context).headlineSmall.fontStyle,
                 ),
           ),
-          actions: const [],
+          actions: [],
           centerTitle: true,
           elevation: 2.0,
         ),
@@ -94,8 +108,8 @@ class _ReadArticleWidgetState extends State<ReadArticleWidget> {
                 Stack(
                   children: [
                     CachedNetworkImage(
-                      fadeInDuration: const Duration(milliseconds: 500),
-                      fadeOutDuration: const Duration(milliseconds: 500),
+                      fadeInDuration: Duration(milliseconds: 500),
+                      fadeOutDuration: Duration(milliseconds: 500),
                       imageUrl: valueOrDefault<String>(
                         widget.articleImage,
                         'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/uhko0iduyqxp/photo-1501747315-124a0eaca060.jpg',
@@ -103,12 +117,12 @@ class _ReadArticleWidgetState extends State<ReadArticleWidget> {
                       width: double.infinity,
                       height: 300.0,
                       fit: BoxFit.cover,
-                      alignment: const Alignment(1.0, -1.0),
+                      alignment: Alignment(1.0, -1.0),
                     ),
                     Align(
-                      alignment: const AlignmentDirectional(1.0, -1.0),
+                      alignment: AlignmentDirectional(1.0, -1.0),
                       child: Padding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
+                        padding: EdgeInsetsDirectional.fromSTEB(
                             0.0, 16.0, 16.0, 0.0),
                         child: FlutterFlowIconButton(
                           borderRadius: 24.0,
@@ -120,7 +134,7 @@ class _ReadArticleWidgetState extends State<ReadArticleWidget> {
                             size: 24.0,
                           ),
                           onPressed: () async {
-                            context.pushNamed('Home');
+                            context.pushNamed(HomeWidget.routeName);
                           },
                         ),
                       ),
@@ -128,7 +142,7 @@ class _ReadArticleWidgetState extends State<ReadArticleWidget> {
                   ],
                 ),
                 Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+                  padding: EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     children: [
@@ -140,12 +154,12 @@ class _ReadArticleWidgetState extends State<ReadArticleWidget> {
                       Container(
                         width: double.infinity,
                         height: 100.0,
-                        decoration: const BoxDecoration(),
+                        decoration: BoxDecoration(),
                       ),
-                    ].divide(const SizedBox(height: 8.0)),
+                    ].divide(SizedBox(height: 8.0)),
                   ),
                 ),
-              ].divide(const SizedBox(height: 16.0)),
+              ].divide(SizedBox(height: 16.0)),
             ),
           ),
         ),

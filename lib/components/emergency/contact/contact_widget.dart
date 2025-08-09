@@ -1,7 +1,13 @@
+import '/backend/backend.dart';
+import '/components/emergency/pop_up_menu/pop_up_menu_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import 'package:aligned_dialog/aligned_dialog.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:webviewx_plus/webviewx_plus.dart';
 import 'contact_model.dart';
 export 'contact_model.dart';
 
@@ -11,11 +17,13 @@ class ContactWidget extends StatefulWidget {
     required this.title,
     required this.number,
     this.contactImage,
+    this.ref,
   });
 
   final String? title;
   final String? number;
   final String? contactImage;
+  final EmergencyRecord? ref;
 
   @override
   State<ContactWidget> createState() => _ContactWidgetState();
@@ -54,7 +62,7 @@ class _ContactWidgetState extends State<ContactWidget> {
         borderRadius: BorderRadius.circular(12.0),
       ),
       child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 16.0),
+        padding: EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 16.0),
         child: Row(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -75,8 +83,10 @@ class _ContactWidgetState extends State<ContactWidget> {
                           widget.contactImage != '')
                         ClipRRect(
                           borderRadius: BorderRadius.circular(25.0),
-                          child: Image.network(
-                            'https://images.unsplash.com/photo-1579380287268-aa88d096651c?w=500&h=500',
+                          child: CachedNetworkImage(
+                            fadeInDuration: Duration(milliseconds: 0),
+                            fadeOutDuration: Duration(milliseconds: 0),
+                            imageUrl: widget.contactImage!,
                             width: 50.0,
                             height: 50.0,
                             fit: BoxFit.cover,
@@ -85,7 +95,7 @@ class _ContactWidgetState extends State<ContactWidget> {
                       if (widget.contactImage == null ||
                           widget.contactImage == '')
                         Align(
-                          alignment: const AlignmentDirectional(0.0, 0.0),
+                          alignment: AlignmentDirectional(0.0, 0.0),
                           child: Icon(
                             Icons.person,
                             color: FlutterFlowTheme.of(context).primary,
@@ -106,9 +116,17 @@ class _ContactWidgetState extends State<ContactWidget> {
                       ),
                       maxLines: 1,
                       style: FlutterFlowTheme.of(context).bodyLarge.override(
-                            fontFamily: 'Manrope',
+                            font: GoogleFonts.manrope(
+                              fontWeight: FontWeight.w600,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyLarge
+                                  .fontStyle,
+                            ),
                             letterSpacing: 0.0,
                             fontWeight: FontWeight.w600,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .bodyLarge
+                                .fontStyle,
                           ),
                     ),
                     Text(
@@ -117,27 +135,59 @@ class _ContactWidgetState extends State<ContactWidget> {
                         '+0912345678',
                       ),
                       style: FlutterFlowTheme.of(context).bodySmall.override(
-                            fontFamily: 'Manrope',
+                            font: GoogleFonts.manrope(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontStyle,
+                            ),
                             color: FlutterFlowTheme.of(context).secondaryText,
                             letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .bodySmall
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .bodySmall
+                                .fontStyle,
                           ),
                     ),
                   ],
                 ),
-              ].divide(const SizedBox(width: 16.0)),
+              ].divide(SizedBox(width: 16.0)),
             ),
-            FlutterFlowIconButton(
-              borderRadius: 20.0,
-              buttonSize: 40.0,
-              fillColor: const Color(0xFFE3F2FD),
-              icon: Icon(
-                Icons.phone,
-                color: FlutterFlowTheme.of(context).primary,
-                size: 24.0,
+            Builder(
+              builder: (context) => FlutterFlowIconButton(
+                borderRadius: 20.0,
+                buttonSize: 40.0,
+                icon: Icon(
+                  Icons.more_vert,
+                  color: FlutterFlowTheme.of(context).secondaryText,
+                  size: 24.0,
+                ),
+                onPressed: () async {
+                  await showAlignedDialog(
+                    context: context,
+                    isGlobal: false,
+                    avoidOverflow: true,
+                    targetAnchor: AlignmentDirectional(-1.0, 1.0)
+                        .resolve(Directionality.of(context)),
+                    followerAnchor: AlignmentDirectional(1.0, -1.0)
+                        .resolve(Directionality.of(context)),
+                    builder: (dialogContext) {
+                      return Material(
+                        color: Colors.transparent,
+                        child: WebViewAware(
+                          child: PopUpMenuWidget(
+                            emergencyContact: widget.ref!,
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                },
               ),
-              onPressed: () {
-                print('IconButton pressed ...');
-              },
             ),
           ],
         ),

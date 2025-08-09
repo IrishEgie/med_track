@@ -1,6 +1,7 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'page_card_model.dart';
 export 'page_card_model.dart';
 
@@ -9,7 +10,7 @@ class PageCardWidget extends StatefulWidget {
     super.key,
     required this.cardIcon,
     String? cardTitle,
-  }) : cardTitle = cardTitle ?? 'Card Title';
+  }) : this.cardTitle = cardTitle ?? 'Card Title';
 
   final Widget? cardIcon;
   final String cardTitle;
@@ -63,18 +64,27 @@ class _PageCardWidgetState extends State<PageCardWidget> {
           children: [
             widget.cardIcon!,
             Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+              padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
               child: Text(
                 widget.cardTitle,
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                      fontFamily: 'Manrope',
+                      font: GoogleFonts.manrope(
+                        fontWeight:
+                            FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                      ),
                       letterSpacing: 0.0,
+                      fontWeight:
+                          FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                      fontStyle:
+                          FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                     ),
               ),
             ),
-          ].divide(const SizedBox(height: 16.0)),
+          ].divide(SizedBox(height: 16.0)),
         ),
       ),
     );

@@ -11,8 +11,10 @@ const kPermissionStateToBool = {
   PermissionStatus.permanentlyDenied: false,
 };
 
-const notificationsPermission = Permission.notification;
-const locationPermission = Permission.location;
+final locationPermission = Permission.location;
+final cameraPermission = Permission.camera;
+final photoLibraryPermission = Permission.photos;
+final notificationsPermission = Permission.notification;
 
 Future<bool> getPermissionStatus(Permission setting) async {
   final status = await setting.status;

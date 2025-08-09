@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 Future initFirebase() async {
   if (kIsWeb) {
     await Firebase.initializeApp(
-        options: const FirebaseOptions(
+        options: FirebaseOptions(
             apiKey: "AIzaSyA0jCt00MFTBRx1HzR4IITpFdVj4BskJDs",
             authDomain: "medtrack-9e98f.firebaseapp.com",
             projectId: "medtrack-9e98f",

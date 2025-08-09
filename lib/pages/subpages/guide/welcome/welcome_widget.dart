@@ -1,13 +1,18 @@
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'welcome_model.dart';
 export 'welcome_model.dart';
 
 class WelcomeWidget extends StatefulWidget {
   const WelcomeWidget({super.key});
+
+  static String routeName = 'Welcome';
+  static String routePath = '/welcome';
 
   @override
   State<WelcomeWidget> createState() => _WelcomeWidgetState();
@@ -65,11 +70,20 @@ class _WelcomeWidgetState extends State<WelcomeWidget> {
               '8l0jhn3x' /* Welcome */,
             ),
             style: FlutterFlowTheme.of(context).headlineSmall.override(
-                  fontFamily: 'Outfit',
+                  font: GoogleFonts.outfit(
+                    fontWeight:
+                        FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                    fontStyle:
+                        FlutterFlowTheme.of(context).headlineSmall.fontStyle,
+                  ),
                   letterSpacing: 0.0,
+                  fontWeight:
+                      FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                  fontStyle:
+                      FlutterFlowTheme.of(context).headlineSmall.fontStyle,
                 ),
           ),
-          actions: const [],
+          actions: [],
           centerTitle: true,
           elevation: 2.0,
         ),
@@ -89,9 +103,9 @@ class _WelcomeWidgetState extends State<WelcomeWidget> {
                       fit: BoxFit.cover,
                     ),
                     Align(
-                      alignment: const AlignmentDirectional(1.0, -1.0),
+                      alignment: AlignmentDirectional(1.0, -1.0),
                       child: Padding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
+                        padding: EdgeInsetsDirectional.fromSTEB(
                             0.0, 16.0, 16.0, 0.0),
                         child: FlutterFlowIconButton(
                           borderRadius: 24.0,
@@ -103,7 +117,7 @@ class _WelcomeWidgetState extends State<WelcomeWidget> {
                             size: 24.0,
                           ),
                           onPressed: () async {
-                            context.pushNamed('Home');
+                            context.pushNamed(HomeWidget.routeName);
                           },
                         ),
                       ),
@@ -111,7 +125,7 @@ class _WelcomeWidgetState extends State<WelcomeWidget> {
                   ],
                 ),
                 Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+                  padding: EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     children: [
@@ -124,7 +138,7 @@ class _WelcomeWidgetState extends State<WelcomeWidget> {
                     ],
                   ),
                 ),
-              ].divide(const SizedBox(height: 16.0)),
+              ].divide(SizedBox(height: 16.0)),
             ),
           ),
         ),

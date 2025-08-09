@@ -7,3 +7,6 @@ export 'request_permission_for_vibration.dart'
     show requestPermissionForVibration;
 export 'check_battery_optimization.dart' show checkBatteryOptimization;
 export 'nearby_places.dart' show nearbyPlaces;
+export 'set_notification.dart' show setNotification;
+export 'set_ignore_battery_optimization.dart' show setIgnoreBatteryOptimization;
+export 'set_location.dart' show setLocation;

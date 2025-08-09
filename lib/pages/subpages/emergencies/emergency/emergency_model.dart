@@ -6,19 +6,19 @@ import 'package:flutter/material.dart';
 class EmergencyModel extends FlutterFlowModel<EmergencyWidget> {
   ///  Local state fields for this page.
 
-  List<EmergencyRecord> contacts = [];
-  void addToContacts(EmergencyRecord item) => contacts.add(item);
-  void removeFromContacts(EmergencyRecord item) => contacts.remove(item);
-  void removeAtIndexFromContacts(int index) => contacts.removeAt(index);
-  void insertAtIndexInContacts(int index, EmergencyRecord item) =>
-      contacts.insert(index, item);
-  void updateContactsAtIndex(int index, Function(EmergencyRecord) updateFn) =>
-      contacts[index] = updateFn(contacts[index]);
+  List<EmergencyRecord> emergency = [];
+  void addToEmergency(EmergencyRecord item) => emergency.add(item);
+  void removeFromEmergency(EmergencyRecord item) => emergency.remove(item);
+  void removeAtIndexFromEmergency(int index) => emergency.removeAt(index);
+  void insertAtIndexInEmergency(int index, EmergencyRecord item) =>
+      emergency.insert(index, item);
+  void updateEmergencyAtIndex(int index, Function(EmergencyRecord) updateFn) =>
+      emergency[index] = updateFn(emergency[index]);
 
   ///  State fields for stateful widgets in this page.
 
   // Stores action output result for [Firestore Query - Query a collection] action in Emergency widget.
-  List<EmergencyRecord>? queryContacts;
+  List<EmergencyRecord>? checkEmergencyList;
 
   @override
   void initState(BuildContext context) {}

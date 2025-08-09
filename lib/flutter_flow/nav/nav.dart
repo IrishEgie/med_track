@@ -1,16 +1,16 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 import '/backend/backend.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
-import '/index.dart';
 import '/main.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+
+import '/index.dart';
 
 export 'package:go_router/go_router.dart';
 export 'serialization_util.dart';
@@ -78,103 +78,97 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
       errorBuilder: (context, state) =>
-          appStateNotifier.loggedIn ? const NavBarPage() : const OnBoardWidget(),
+          appStateNotifier.loggedIn ? NavBarPage() : OnBoardWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
           builder: (context, _) =>
-              appStateNotifier.loggedIn ? const NavBarPage() : const OnBoardWidget(),
+              appStateNotifier.loggedIn ? NavBarPage() : OnBoardWidget(),
         ),
         FFRoute(
-          name: 'Home',
-          path: '/home',
-          builder: (context, params) => params.isEmpty
-              ? const NavBarPage(initialPage: 'Home')
-              : const NavBarPage(
-                  initialPage: 'Home',
-                  page: HomeWidget(),
-                ),
-        ),
+            name: HomeWidget.routeName,
+            path: HomeWidget.routePath,
+            builder: (context, params) => params.isEmpty
+                ? NavBarPage(initialPage: 'Home')
+                : NavBarPage(
+                    initialPage: 'Home',
+                    page: HomeWidget(),
+                  )),
         FFRoute(
-          name: 'Med',
-          path: '/med',
-          builder: (context, params) => params.isEmpty
-              ? const NavBarPage(initialPage: 'Med')
-              : const NavBarPage(
-                  initialPage: 'Med',
-                  page: MedWidget(),
-                ),
-        ),
+            name: MedWidget.routeName,
+            path: MedWidget.routePath,
+            builder: (context, params) => params.isEmpty
+                ? NavBarPage(initialPage: 'Med')
+                : NavBarPage(
+                    initialPage: 'Med',
+                    page: MedWidget(),
+                  )),
         FFRoute(
-          name: 'Edu',
-          path: '/edu',
+          name: EduWidget.routeName,
+          path: EduWidget.routePath,
           builder: (context, params) =>
-              params.isEmpty ? const NavBarPage(initialPage: 'Edu') : const EduWidget(),
+              params.isEmpty ? NavBarPage(initialPage: 'Edu') : EduWidget(),
         ),
         FFRoute(
-          name: 'OnBoard',
-          path: '/onBoard',
-          builder: (context, params) => const OnBoardWidget(),
+          name: OnBoardWidget.routeName,
+          path: OnBoardWidget.routePath,
+          builder: (context, params) => OnBoardWidget(),
         ),
         FFRoute(
-          name: 'Welcome',
-          path: '/welcome',
-          builder: (context, params) => const NavBarPage(
-            initialPage: '',
-            page: WelcomeWidget(),
-          ),
+            name: WelcomeWidget.routeName,
+            path: WelcomeWidget.routePath,
+            builder: (context, params) => NavBarPage(
+                  initialPage: '',
+                  page: WelcomeWidget(),
+                )),
+        FFRoute(
+            name: ArticlesWidget.routeName,
+            path: ArticlesWidget.routePath,
+            builder: (context, params) => NavBarPage(
+                  initialPage: '',
+                  page: ArticlesWidget(),
+                )),
+        FFRoute(
+          name: SettingsWidget.routeName,
+          path: SettingsWidget.routePath,
+          builder: (context, params) => SettingsWidget(),
         ),
         FFRoute(
-          name: 'Articles',
-          path: '/articles',
-          builder: (context, params) => const NavBarPage(
-            initialPage: '',
-            page: ArticlesWidget(),
-          ),
+            name: IntroWidget.routeName,
+            path: IntroWidget.routePath,
+            builder: (context, params) => NavBarPage(
+                  initialPage: '',
+                  page: IntroWidget(),
+                )),
+        FFRoute(
+          name: EmergencyWidget.routeName,
+          path: EmergencyWidget.routePath,
+          builder: (context, params) => EmergencyWidget(),
         ),
         FFRoute(
-          name: 'Settings',
-          path: '/settings',
-          builder: (context, params) => const SettingsWidget(),
-        ),
+            name: ReadArticleWidget.routeName,
+            path: ReadArticleWidget.routePath,
+            builder: (context, params) => NavBarPage(
+                  initialPage: '',
+                  page: ReadArticleWidget(
+                    articleImage: params.getParam(
+                      'articleImage',
+                      ParamType.String,
+                    ),
+                    articleBodyMD: params.getParam(
+                      'articleBodyMD',
+                      ParamType.String,
+                    ),
+                    articleTitle: params.getParam(
+                      'articleTitle',
+                      ParamType.String,
+                    ),
+                  ),
+                )),
         FFRoute(
-          name: 'Intro',
-          path: '/Info',
-          builder: (context, params) => const NavBarPage(
-            initialPage: '',
-            page: IntroWidget(),
-          ),
-        ),
-        FFRoute(
-          name: 'Emergency',
-          path: '/emergency',
-          builder: (context, params) => const EmergencyWidget(),
-        ),
-        FFRoute(
-          name: 'ReadArticle',
-          path: '/readArticle',
-          builder: (context, params) => NavBarPage(
-            initialPage: '',
-            page: ReadArticleWidget(
-              articleImage: params.getParam(
-                'articleImage',
-                ParamType.String,
-              ),
-              articleBodyMD: params.getParam(
-                'articleBodyMD',
-                ParamType.String,
-              ),
-              articleTitle: params.getParam(
-                'articleTitle',
-                ParamType.String,
-              ),
-            ),
-          ),
-        ),
-        FFRoute(
-          name: 'MedDetails',
-          path: '/medDetails',
+          name: MedDetailsWidget.routeName,
+          path: MedDetailsWidget.routePath,
           asyncParams: {
             'medDetailDoc':
                 getDoc(['medication'], MedicationRecord.fromSnapshot),
@@ -215,9 +209,24 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
-          name: 'Map',
-          path: '/map',
-          builder: (context, params) => const MapWidget(),
+          name: MapWidget.routeName,
+          path: MapWidget.routePath,
+          builder: (context, params) => MapWidget(),
+        ),
+        FFRoute(
+          name: ChatWidget.routeName,
+          path: ChatWidget.routePath,
+          builder: (context, params) => ChatWidget(),
+        ),
+        FFRoute(
+          name: TosWidget.routeName,
+          path: TosWidget.routePath,
+          builder: (context, params) => TosWidget(),
+        ),
+        FFRoute(
+          name: PrivacyWidget.routeName,
+          path: PrivacyWidget.routePath,
+          builder: (context, params) => PrivacyWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -404,13 +413,14 @@ class FFRoute {
                 )
               : builder(context, ffParams);
           final child = appStateNotifier.loading
-              ? Center(
-                  child: SizedBox(
-                    width: 50.0,
-                    height: 50.0,
-                    child: SpinKitDoubleBounce(
-                      color: FlutterFlowTheme.of(context).primary,
-                      size: 50.0,
+              ? Container(
+                  color: FlutterFlowTheme.of(context).info,
+                  child: Center(
+                    child: Image.asset(
+                      'assets/images/medtrack-logo.png',
+                      width: 256.0,
+                      height: 256.0,
+                      fit: BoxFit.contain,
                     ),
                   ),
                 )
@@ -456,7 +466,7 @@ class TransitionInfo {
   final Duration duration;
   final Alignment? alignment;
 
-  static TransitionInfo appDefault() => const TransitionInfo(hasTransition: false);
+  static TransitionInfo appDefault() => TransitionInfo(hasTransition: false);
 }
 
 class RootPageContext {

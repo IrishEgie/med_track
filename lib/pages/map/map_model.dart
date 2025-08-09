@@ -39,7 +39,7 @@ class MapModel extends FlutterFlowModel<MapWidget> {
   LatLng? googleMapsCenter;
   final googleMapsController = Completer<GoogleMapController>();
   // State field(s) for PlacePicker widget.
-  FFPlace placePickerValue = const FFPlace();
+  FFPlace placePickerValue = FFPlace();
 
   @override
   void initState(BuildContext context) {}

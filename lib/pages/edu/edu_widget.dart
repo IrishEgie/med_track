@@ -2,12 +2,17 @@ import '/components/page_card/page_card_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'edu_model.dart';
 export 'edu_model.dart';
 
 class EduWidget extends StatefulWidget {
   const EduWidget({super.key});
+
+  static String routeName = 'Edu';
+  static String routePath = '/edu';
 
   @override
   State<EduWidget> createState() => _EduWidgetState();
@@ -55,8 +60,19 @@ class _EduWidgetState extends State<EduWidget> {
                   'zdkqvu72' /* Education */,
                 ),
                 style: FlutterFlowTheme.of(context).headlineSmall.override(
-                      fontFamily: 'Outfit',
+                      font: GoogleFonts.outfit(
+                        fontWeight: FlutterFlowTheme.of(context)
+                            .headlineSmall
+                            .fontWeight,
+                        fontStyle: FlutterFlowTheme.of(context)
+                            .headlineSmall
+                            .fontStyle,
+                      ),
                       letterSpacing: 0.0,
+                      fontWeight:
+                          FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                      fontStyle:
+                          FlutterFlowTheme.of(context).headlineSmall.fontStyle,
                     ),
               ),
               FlutterFlowIconButton(
@@ -68,12 +84,12 @@ class _EduWidgetState extends State<EduWidget> {
                   size: 24.0,
                 ),
                 onPressed: () async {
-                  context.pushNamed('Intro');
+                  context.pushNamed(IntroWidget.routeName);
                 },
               ),
             ],
           ),
-          actions: const [],
+          actions: [],
           centerTitle: false,
           elevation: 2.0,
         ),
@@ -90,7 +106,7 @@ class _EduWidgetState extends State<EduWidget> {
                 fit: BoxFit.cover,
               ),
               Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+                padding: EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
                 child: Column(
                   mainAxisSize: MainAxisSize.max,
                   children: [
@@ -101,9 +117,17 @@ class _EduWidgetState extends State<EduWidget> {
                       textAlign: TextAlign.center,
                       style:
                           FlutterFlowTheme.of(context).displayMedium.override(
-                                fontFamily: 'Outfit',
+                                font: GoogleFonts.outfit(
+                                  fontWeight: FontWeight.bold,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .displayMedium
+                                      .fontStyle,
+                                ),
                                 letterSpacing: 0.0,
                                 fontWeight: FontWeight.bold,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .displayMedium
+                                    .fontStyle,
                               ),
                     ),
                     Row(
@@ -116,12 +140,12 @@ class _EduWidgetState extends State<EduWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
-                            context.pushNamed('Articles');
+                            context.pushNamed(ArticlesWidget.routeName);
                           },
                           child: wrapWithModel(
                             model: _model.pageCardModel1,
                             updateCallback: () => safeSetState(() {}),
-                            child: const PageCardWidget(
+                            child: PageCardWidget(
                               cardIcon: Icon(
                                 Icons.library_books_rounded,
                                 size: 36.0,
@@ -136,12 +160,12 @@ class _EduWidgetState extends State<EduWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
-                            context.pushNamed('Welcome');
+                            context.pushNamed(WelcomeWidget.routeName);
                           },
                           child: wrapWithModel(
                             model: _model.pageCardModel2,
                             updateCallback: () => safeSetState(() {}),
-                            child: const PageCardWidget(
+                            child: PageCardWidget(
                               cardIcon: Icon(
                                 Icons.menu_book_rounded,
                                 size: 36.0,
@@ -150,7 +174,7 @@ class _EduWidgetState extends State<EduWidget> {
                             ),
                           ),
                         ),
-                      ].divide(const SizedBox(width: 8.0)),
+                      ].divide(SizedBox(width: 8.0)),
                     ),
                     Row(
                       mainAxisSize: MainAxisSize.max,
@@ -162,12 +186,12 @@ class _EduWidgetState extends State<EduWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
-                            context.pushNamed('Map');
+                            context.pushNamed(MapWidget.routeName);
                           },
                           child: wrapWithModel(
                             model: _model.pageCardModel3,
                             updateCallback: () => safeSetState(() {}),
-                            child: const PageCardWidget(
+                            child: PageCardWidget(
                               cardIcon: Icon(
                                 Icons.map_rounded,
                                 size: 36.0,
@@ -176,12 +200,12 @@ class _EduWidgetState extends State<EduWidget> {
                             ),
                           ),
                         ),
-                      ].divide(const SizedBox(width: 8.0)),
+                      ].divide(SizedBox(width: 8.0)),
                     ),
-                  ].divide(const SizedBox(height: 8.0)),
+                  ].divide(SizedBox(height: 8.0)),
                 ),
               ),
-            ].divide(const SizedBox(height: 16.0)),
+            ].divide(SizedBox(height: 16.0)),
           ),
         ),
       ),

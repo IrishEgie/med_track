@@ -1,2 +1,2 @@
-PermissionGroupNotification = "Kailangan namin ng access sa mga notification para magpadala sa iyo ng mga paalala.";
 NSLocationWhenInUseUsageDescription = "Kailangan namin ng access sa iyong lokasyon upang irekomenda ang mga pinakamalapit na parmasya na malapit sa iyo.";
+PermissionGroupNotification = "Kailangan namin ng access sa mga notification para magpadala sa iyo ng mga paalala.";

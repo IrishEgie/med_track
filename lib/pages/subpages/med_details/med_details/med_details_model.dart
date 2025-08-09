@@ -1,5 +1,6 @@
 import '/components/med/med_details_tile/med_details_tile_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'med_details_widget.dart' show MedDetailsWidget;
 import 'package:flutter/material.dart';
 

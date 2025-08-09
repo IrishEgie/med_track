@@ -12,11 +12,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'map_model.dart';
 export 'map_model.dart';
 
 class MapWidget extends StatefulWidget {
   const MapWidget({super.key});
+
+  static String routeName = 'Map';
+  static String routePath = '/map';
 
   @override
   State<MapWidget> createState() => _MapWidgetState();
@@ -36,7 +40,7 @@ class _MapWidgetState extends State<MapWidget> {
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       currentUserLocationValue =
-          await getCurrentUserLocation(defaultLocation: const LatLng(0.0, 0.0));
+          await getCurrentUserLocation(defaultLocation: LatLng(0.0, 0.0));
       _model.near = await NearbySearchCall.call(
         lonLat: functions.locToString(currentUserLocationValue!),
         apiKey: FFDevEnvironmentValues().geoApifyPlaces,
@@ -66,7 +70,7 @@ class _MapWidgetState extends State<MapWidget> {
       safeSetState(() {});
     });
 
-    getCurrentUserLocation(defaultLocation: const LatLng(0.0, 0.0), cached: true)
+    getCurrentUserLocation(defaultLocation: LatLng(0.0, 0.0), cached: true)
         .then((loc) => safeSetState(() => currentUserLocationValue = loc));
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
@@ -127,11 +131,20 @@ class _MapWidgetState extends State<MapWidget> {
               'e3bi54fh' /* Healthcare Map */,
             ),
             style: FlutterFlowTheme.of(context).headlineSmall.override(
-                  fontFamily: 'Outfit',
+                  font: GoogleFonts.outfit(
+                    fontWeight:
+                        FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                    fontStyle:
+                        FlutterFlowTheme.of(context).headlineSmall.fontStyle,
+                  ),
                   letterSpacing: 0.0,
+                  fontWeight:
+                      FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                  fontStyle:
+                      FlutterFlowTheme.of(context).headlineSmall.fontStyle,
                 ),
           ),
-          actions: const [],
+          actions: [],
           centerTitle: true,
           elevation: 2.0,
         ),
@@ -175,7 +188,7 @@ class _MapWidgetState extends State<MapWidget> {
                     Container(
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: MediaQuery.sizeOf(context).height * 1.0,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [Colors.transparent, Colors.black],
                           stops: [0.7, 1.0],
@@ -185,7 +198,7 @@ class _MapWidgetState extends State<MapWidget> {
                       ),
                     ),
                     Align(
-                      alignment: const AlignmentDirectional(0.0, 0.0),
+                      alignment: AlignmentDirectional(0.0, 0.0),
                       child: Icon(
                         Icons.person_rounded,
                         color: FlutterFlowTheme.of(context).primary,
@@ -193,10 +206,10 @@ class _MapWidgetState extends State<MapWidget> {
                       ),
                     ),
                     Align(
-                      alignment: const AlignmentDirectional(0.0, 1.0),
+                      alignment: AlignmentDirectional(0.0, 1.0),
                       child: Padding(
                         padding:
-                            const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 8.0),
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 8.0),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -213,7 +226,7 @@ class _MapWidgetState extends State<MapWidget> {
                               onPressed: () async {
                                 currentUserLocationValue =
                                     await getCurrentUserLocation(
-                                        defaultLocation: const LatLng(0.0, 0.0));
+                                        defaultLocation: LatLng(0.0, 0.0));
                                 await _model.googleMapsController.future.then(
                                   (c) => c.animateCamera(
                                     CameraUpdate.newLatLng(
@@ -249,12 +262,25 @@ class _MapWidgetState extends State<MapWidget> {
                                 textStyle: FlutterFlowTheme.of(context)
                                     .titleSmall
                                     .override(
-                                      fontFamily: 'Manrope',
+                                      font: GoogleFonts.manrope(
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .fontStyle,
+                                      ),
                                       color: FlutterFlowTheme.of(context).info,
                                       letterSpacing: 0.0,
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontStyle,
                                     ),
                                 elevation: 0.0,
-                                borderSide: const BorderSide(
+                                borderSide: BorderSide(
                                   color: Colors.transparent,
                                   width: 1.0,
                                 ),
@@ -279,17 +305,30 @@ class _MapWidgetState extends State<MapWidget> {
                               ),
                               options: FFButtonOptions(
                                 height: 40.0,
-                                padding: const EdgeInsetsDirectional.fromSTEB(
+                                padding: EdgeInsetsDirectional.fromSTEB(
                                     16.0, 0.0, 16.0, 0.0),
-                                iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                                iconPadding: EdgeInsetsDirectional.fromSTEB(
                                     0.0, 0.0, 0.0, 0.0),
                                 color: FlutterFlowTheme.of(context).primary,
                                 textStyle: FlutterFlowTheme.of(context)
                                     .titleSmall
                                     .override(
-                                      fontFamily: 'Manrope',
+                                      font: GoogleFonts.manrope(
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .fontStyle,
+                                      ),
                                       color: Colors.white,
                                       letterSpacing: 0.0,
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontStyle,
                                     ),
                                 elevation: 0.0,
                                 borderRadius: BorderRadius.circular(8.0),
@@ -299,7 +338,7 @@ class _MapWidgetState extends State<MapWidget> {
                                     FlutterFlowTheme.of(context).secondaryText,
                               ),
                             ),
-                          ].divide(const SizedBox(width: 8.0)),
+                          ].divide(SizedBox(width: 8.0)),
                         ),
                       ),
                     ),
@@ -310,7 +349,7 @@ class _MapWidgetState extends State<MapWidget> {
                 width: MediaQuery.sizeOf(context).width * 1.0,
                 decoration: BoxDecoration(
                   color: FlutterFlowTheme.of(context).alternate,
-                  borderRadius: const BorderRadius.only(
+                  borderRadius: BorderRadius.only(
                     bottomLeft: Radius.circular(0.0),
                     bottomRight: Radius.circular(0.0),
                     topLeft: Radius.circular(24.0),
@@ -319,7 +358,7 @@ class _MapWidgetState extends State<MapWidget> {
                 ),
                 child: Padding(
                   padding:
-                      const EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
+                      EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     children: [
@@ -329,8 +368,21 @@ class _MapWidgetState extends State<MapWidget> {
                         ),
                         style:
                             FlutterFlowTheme.of(context).headlineSmall.override(
-                                  fontFamily: 'Outfit',
+                                  font: GoogleFonts.outfit(
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .headlineSmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .headlineSmall
+                                        .fontStyle,
+                                  ),
                                   letterSpacing: 0.0,
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .headlineSmall
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .headlineSmall
+                                      .fontStyle,
                                 ),
                       ),
                       Container(
@@ -350,7 +402,7 @@ class _MapWidgetState extends State<MapWidget> {
                               scrollDirection: Axis.vertical,
                               itemCount: nearbyHealth.length,
                               separatorBuilder: (_, __) =>
-                                  const SizedBox(height: 16.0),
+                                  SizedBox(height: 16.0),
                               itemBuilder: (context, nearbyHealthIndex) {
                                 final nearbyHealthItem =
                                     nearbyHealth[nearbyHealthIndex];
@@ -397,16 +449,16 @@ class _MapWidgetState extends State<MapWidget> {
                                     ),
                                     amenity:
                                         nearbyHealthItem.datasource.raw.amenity,
-                                    iconHospital: const FaIcon(
+                                    iconHospital: FaIcon(
                                       FontAwesomeIcons.clinicMedical,
                                     ),
-                                    iconClinic: const Icon(
+                                    iconClinic: Icon(
                                       Icons.local_hospital,
                                     ),
-                                    iconPharmacy: const Icon(
+                                    iconPharmacy: Icon(
                                       Icons.local_pharmacy_rounded,
                                     ),
-                                    iconDefault: const Icon(
+                                    iconDefault: Icon(
                                       Icons.medical_information_rounded,
                                     ),
                                   ),
@@ -416,7 +468,7 @@ class _MapWidgetState extends State<MapWidget> {
                           },
                         ),
                       ),
-                    ].divide(const SizedBox(height: 16.0)),
+                    ].divide(SizedBox(height: 16.0)),
                   ),
                 ),
               ),

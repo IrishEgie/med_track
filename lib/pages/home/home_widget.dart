@@ -2,14 +2,19 @@ import '/components/page_card/page_card_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'home_model.dart';
 export 'home_model.dart';
 
 class HomeWidget extends StatefulWidget {
   const HomeWidget({super.key});
+
+  static String routeName = 'Home';
+  static String routePath = '/home';
 
   @override
   State<HomeWidget> createState() => _HomeWidgetState();
@@ -57,8 +62,19 @@ class _HomeWidgetState extends State<HomeWidget> {
                   'jntalnzt' /* Home */,
                 ),
                 style: FlutterFlowTheme.of(context).headlineSmall.override(
-                      fontFamily: 'Outfit',
+                      font: GoogleFonts.outfit(
+                        fontWeight: FlutterFlowTheme.of(context)
+                            .headlineSmall
+                            .fontWeight,
+                        fontStyle: FlutterFlowTheme.of(context)
+                            .headlineSmall
+                            .fontStyle,
+                      ),
                       letterSpacing: 0.0,
+                      fontWeight:
+                          FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                      fontStyle:
+                          FlutterFlowTheme.of(context).headlineSmall.fontStyle,
                     ),
               ),
               FlutterFlowIconButton(
@@ -70,12 +86,12 @@ class _HomeWidgetState extends State<HomeWidget> {
                   size: 24.0,
                 ),
                 onPressed: () async {
-                  context.pushNamed('Settings');
+                  context.pushNamed(SettingsWidget.routeName);
                 },
               ),
             ],
           ),
-          actions: const [],
+          actions: [],
           centerTitle: false,
           elevation: 2.0,
         ),
@@ -93,7 +109,7 @@ class _HomeWidgetState extends State<HomeWidget> {
                   fit: BoxFit.fitWidth,
                 ),
                 Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+                  padding: EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     children: [
@@ -104,8 +120,21 @@ class _HomeWidgetState extends State<HomeWidget> {
                         textAlign: TextAlign.center,
                         style:
                             FlutterFlowTheme.of(context).displaySmall.override(
-                                  fontFamily: 'Outfit',
+                                  font: GoogleFonts.outfit(
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .displaySmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .displaySmall
+                                        .fontStyle,
+                                  ),
                                   letterSpacing: 0.0,
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .displaySmall
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .displaySmall
+                                      .fontStyle,
                                 ),
                       ),
                       Row(
@@ -118,93 +147,17 @@ class _HomeWidgetState extends State<HomeWidget> {
                             hoverColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () async {
-                              context.pushNamed('Med');
+                              context.pushNamed(MedWidget.routeName);
                             },
                             child: wrapWithModel(
                               model: _model.pageCardModel1,
                               updateCallback: () => safeSetState(() {}),
-                              child: const PageCardWidget(
+                              child: PageCardWidget(
                                 cardIcon: FaIcon(
                                   FontAwesomeIcons.heartbeat,
                                   size: 36.0,
                                 ),
                                 cardTitle: 'Meds',
-                              ),
-                            ),
-                          ),
-                          InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              await showDialog(
-                                context: context,
-                                builder: (alertDialogContext) {
-                                  return AlertDialog(
-                                    title: const Text('Oops!'),
-                                    content: const Text(
-                                        'Nothing here yet. Stay tuned for future updates to see what this feature is all about'),
-                                    actions: [
-                                      TextButton(
-                                        onPressed: () =>
-                                            Navigator.pop(alertDialogContext),
-                                        child: const Text('Ok'),
-                                      ),
-                                    ],
-                                  );
-                                },
-                              );
-                            },
-                            child: wrapWithModel(
-                              model: _model.pageCardModel2,
-                              updateCallback: () => safeSetState(() {}),
-                              child: const PageCardWidget(
-                                cardIcon: Icon(
-                                  Icons.chat_rounded,
-                                  size: 36.0,
-                                ),
-                                cardTitle: 'Ask a question',
-                              ),
-                            ),
-                          ),
-                        ].divide(const SizedBox(width: 8.0)),
-                      ),
-                      Align(
-                        alignment: const AlignmentDirectional(-1.0, 0.0),
-                        child: Text(
-                          FFLocalizations.of(context).getText(
-                            'm0ah3p8k' /* Emergency contacts */,
-                          ),
-                          textAlign: TextAlign.center,
-                          style:
-                              FlutterFlowTheme.of(context).labelLarge.override(
-                                    fontFamily: 'Manrope',
-                                    letterSpacing: 0.0,
-                                  ),
-                        ),
-                      ),
-                      Row(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              context.pushNamed('Emergency');
-                            },
-                            child: wrapWithModel(
-                              model: _model.pageCardModel3,
-                              updateCallback: () => safeSetState(() {}),
-                              child: const PageCardWidget(
-                                cardIcon: Icon(
-                                  Icons.contact_phone_outlined,
-                                  size: 36.0,
-                                ),
-                                cardTitle: 'Emergency\nContacts',
                               ),
                             ),
                           ),
@@ -220,9 +173,9 @@ class _HomeWidgetState extends State<HomeWidget> {
                               ));
                             },
                             child: wrapWithModel(
-                              model: _model.pageCardModel4,
+                              model: _model.pageCardModel2,
                               updateCallback: () => safeSetState(() {}),
-                              child: const PageCardWidget(
+                              child: PageCardWidget(
                                 cardIcon: Icon(
                                   Icons.call_rounded,
                                   size: 36.0,
@@ -231,17 +184,43 @@ class _HomeWidgetState extends State<HomeWidget> {
                               ),
                             ),
                           ),
-                        ].divide(const SizedBox(width: 8.0)),
+                        ].divide(SizedBox(width: 8.0)),
+                      ),
+                      Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          InkWell(
+                            splashColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () async {
+                              context.pushNamed(EmergencyWidget.routeName);
+                            },
+                            child: wrapWithModel(
+                              model: _model.pageCardModel3,
+                              updateCallback: () => safeSetState(() {}),
+                              child: PageCardWidget(
+                                cardIcon: Icon(
+                                  Icons.contact_phone_outlined,
+                                  size: 36.0,
+                                ),
+                                cardTitle: 'Emergency\nContacts',
+                              ),
+                            ),
+                          ),
+                        ].divide(SizedBox(width: 8.0)),
                       ),
                       Container(
                         width: double.infinity,
                         height: 100.0,
-                        decoration: const BoxDecoration(),
+                        decoration: BoxDecoration(),
                       ),
-                    ].divide(const SizedBox(height: 16.0)),
+                    ].divide(SizedBox(height: 8.0)),
                   ),
                 ),
-              ].divide(const SizedBox(height: 16.0)),
+              ].divide(SizedBox(height: 16.0)),
             ),
           ),
         ),

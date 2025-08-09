@@ -150,10 +150,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'How are you feeling today?',
       'tl': 'Ano ang pakiramdam mo ngayon?',
     },
-    'm0ah3p8k': {
-      'en': 'Emergency contacts',
-      'tl': 'Ano ang pakiramdam mo ngayon?',
-    },
     'jntalnzt': {
       'en': 'Home',
       'tl': 'Bahay',
@@ -323,10 +319,18 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'tl': 'Mga setting',
     },
     '02e1k9gd': {
-      'en': 'Notifications',
+      'en': 'App',
       'tl': 'Mga abiso',
     },
     '65qr99hz': {
+      'en': 'Ignore Battery Optimization',
+      'tl': 'Mga Push Notification',
+    },
+    'rd03nk8z': {
+      'en': 'Location',
+      'tl': 'Mga Push Notification',
+    },
+    'ihqqt6bb': {
       'en': 'Push Notifications',
       'tl': 'Mga Push Notification',
     },
@@ -343,7 +347,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'tl': 'Wika',
     },
     'wa8tj3i5': {
-      'en': 'Select...',
+      'en': 'Select',
       'tl': 'Pumili...',
     },
     'q31gixrh': {
@@ -361,10 +365,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     '6ho90gvw': {
       'en': 'Support',
       'tl': 'Suporta',
-    },
-    '32s0ry0n': {
-      'en': 'Help Center',
-      'tl': 'Help Center',
     },
     'k0vh7ovn': {
       'en': 'Contact Support',
@@ -408,32 +408,56 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Police, Fire, Ambulance',
       'tl': '',
     },
+    '91vu34y0': {
+      'en': 'Catbalogan PNP 1',
+      'tl': '',
+    },
+    'lkq5nszu': {
+      'en': 'Police Hotline',
+      'tl': '',
+    },
+    'qi05ptjq': {
+      'en': 'Catbalogan PNP 2',
+      'tl': '',
+    },
+    'jud5qbal': {
+      'en': 'Police Hotline',
+      'tl': '',
+    },
+    '6j34gqib': {
+      'en': 'Catbalogan BFP',
+      'tl': '',
+    },
+    '16wvd1i2': {
+      'en': 'Fire Emergency Hotline',
+      'tl': '',
+    },
     'iwerx4ac': {
       'en': 'Support Services',
       'tl': '',
     },
     'dr6ke2ui': {
-      'en': 'Crisis Helpline',
+      'en': 'Crisis Helpline 1',
       'tl': '',
     },
     'piwjizuj': {
       'en': '24/7 Support Available',
       'tl': '',
     },
-    'l18q7c13': {
-      'en': 'Would you like to add a new Contact?',
+    'cjp9krx7': {
+      'en': 'Crisis Helpline 2',
       'tl': '',
     },
-    'aaqggsjj': {
-      'en': 'Seems like you do not have any emergency contact yet',
+    'buq4myx6': {
+      'en': '24/7 Support Available',
       'tl': '',
     },
-    'yx7qgqpz': {
-      'en': 'Personal Contacts',
+    '10keeg7h': {
+      'en': 'Crisis Helpline 3',
       'tl': '',
     },
-    'iia18r42': {
-      'en': 'Add New Contact',
+    '5jc1hfmc': {
+      'en': '24/7 Support Available',
       'tl': '',
     },
   },
@@ -448,10 +472,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   {
     'cj4ze9pe': {
       'en': 'Medication Schedule',
-      'tl': '',
-    },
-    'ydqfld8p': {
-      'en': 'Pause reminders',
       'tl': '',
     },
     'gk73omvi': {
@@ -483,6 +503,47 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     'xrgacqdp': {
       'en': 'Nearby Locations',
+      'tl': '',
+    },
+  },
+  // Chat
+  {
+    'flbmnld9': {
+      'en': 'Chat',
+      'tl': 'Bahay',
+    },
+    'qmk1vspg': {
+      'en': 'Home',
+      'tl': 'Bahay',
+    },
+  },
+  // Tos
+  {
+    'j1z4z7uk': {
+      'en': 'Terms of Service',
+      'tl': '',
+    },
+    'pa5ck7dl': {
+      'en': 'MedTrack Terms of Service',
+      'tl': '',
+    },
+    'k6pp6tl3': {
+      'en': 'Last Updated: February 7, 2025',
+      'tl': '',
+    },
+  },
+  // Privacy
+  {
+    'h9q0p37c': {
+      'en': 'Terms of Service',
+      'tl': '',
+    },
+    'bgtjmt65': {
+      'en': 'MedTrack Privacy Policy',
+      'tl': '',
+    },
+    'paae9uom': {
+      'en': 'Last Updated: February 7, 2025',
       'tl': '',
     },
   },
@@ -775,12 +836,40 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'tl': '',
     },
     'ng83qfe4': {
+      'en': 'Update Contact',
+      'tl': '',
+    },
+    'wiuqpa75': {
       'en': 'Save Contact',
+      'tl': '',
+    },
+  },
+  // popUpMenu
+  {
+    '1199cg4c': {
+      'en': 'Edit',
+      'tl': '',
+    },
+    'bl1o8h04': {
+      'en': 'Delete',
       'tl': '',
     },
   },
   // Miscellaneous
   {
+    '5yy3rua7': {
+      'en':
+          'We need access to location to suggest nearby Health facilities for your care',
+      'tl': '',
+    },
+    'hwmbjdof': {
+      'en': '',
+      'tl': '',
+    },
+    'b6cpwus1': {
+      'en': '',
+      'tl': '',
+    },
     'g68bx16n': {
       'en': 'We need access to notifications to send you reminders.',
       'tl':

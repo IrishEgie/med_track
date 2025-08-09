@@ -2,14 +2,19 @@ import '/components/page_card/page_card_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'articles_model.dart';
 export 'articles_model.dart';
 
 class ArticlesWidget extends StatefulWidget {
   const ArticlesWidget({super.key});
+
+  static String routeName = 'Articles';
+  static String routePath = '/articles';
 
   @override
   State<ArticlesWidget> createState() => _ArticlesWidgetState();
@@ -67,11 +72,20 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
               'wfh0y58j' /* Articles */,
             ),
             style: FlutterFlowTheme.of(context).headlineSmall.override(
-                  fontFamily: 'Outfit',
+                  font: GoogleFonts.outfit(
+                    fontWeight:
+                        FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                    fontStyle:
+                        FlutterFlowTheme.of(context).headlineSmall.fontStyle,
+                  ),
                   letterSpacing: 0.0,
+                  fontWeight:
+                      FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                  fontStyle:
+                      FlutterFlowTheme.of(context).headlineSmall.fontStyle,
                 ),
           ),
-          actions: const [],
+          actions: [],
           centerTitle: true,
           elevation: 2.0,
         ),
@@ -89,12 +103,12 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                       width: double.infinity,
                       height: 300.0,
                       fit: BoxFit.cover,
-                      alignment: const Alignment(1.0, -1.0),
+                      alignment: Alignment(1.0, -1.0),
                     ),
                     Align(
-                      alignment: const AlignmentDirectional(1.0, -1.0),
+                      alignment: AlignmentDirectional(1.0, -1.0),
                       child: Padding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
+                        padding: EdgeInsetsDirectional.fromSTEB(
                             0.0, 16.0, 16.0, 0.0),
                         child: FlutterFlowIconButton(
                           borderRadius: 24.0,
@@ -106,7 +120,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                             size: 24.0,
                           ),
                           onPressed: () async {
-                            context.pushNamed('Home');
+                            context.pushNamed(HomeWidget.routeName);
                           },
                         ),
                       ),
@@ -114,7 +128,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                   ],
                 ),
                 Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+                  padding: EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     children: [
@@ -126,7 +140,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                       ),
                       Padding(
                         padding:
-                            const EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 0.0),
+                            EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 0.0),
                         child: Row(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -138,7 +152,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                               highlightColor: Colors.transparent,
                               onTap: () async {
                                 context.pushNamed(
-                                  'ReadArticle',
+                                  ReadArticleWidget.routeName,
                                   queryParameters: {
                                     'articleImage': serializeParam(
                                       'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/man2sbrij0yg/carolina-heza-zwPYmB1GlNE-unsplash.jpg',
@@ -163,7 +177,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                                 model: _model.pageCardModel1,
                                 updateCallback: () => safeSetState(() {}),
                                 child: PageCardWidget(
-                                  cardIcon: const Icon(
+                                  cardIcon: Icon(
                                     Icons.brightness_low,
                                     size: 36.0,
                                   ),
@@ -181,7 +195,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                               highlightColor: Colors.transparent,
                               onTap: () async {
                                 context.pushNamed(
-                                  'ReadArticle',
+                                  ReadArticleWidget.routeName,
                                   queryParameters: {
                                     'articleImage': serializeParam(
                                       'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/l5b58fxbslul/designecologist-ACt2UZwHsIk-unsplash.jpg',
@@ -206,7 +220,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                                 model: _model.pageCardModel2,
                                 updateCallback: () => safeSetState(() {}),
                                 child: PageCardWidget(
-                                  cardIcon: const FaIcon(
+                                  cardIcon: FaIcon(
                                     FontAwesomeIcons.heartbeat,
                                     size: 36.0,
                                   ),
@@ -217,7 +231,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                                 ),
                               ),
                             ),
-                          ].divide(const SizedBox(width: 8.0)),
+                          ].divide(SizedBox(width: 8.0)),
                         ),
                       ),
                       Row(
@@ -231,7 +245,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                             highlightColor: Colors.transparent,
                             onTap: () async {
                               context.pushNamed(
-                                'ReadArticle',
+                                ReadArticleWidget.routeName,
                                 queryParameters: {
                                   'articleImage': serializeParam(
                                     'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/25zi9alamk07/sporlab-XiZ7pRvCzro-unsplash.jpg',
@@ -256,7 +270,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                               model: _model.pageCardModel3,
                               updateCallback: () => safeSetState(() {}),
                               child: PageCardWidget(
-                                cardIcon: const FaIcon(
+                                cardIcon: FaIcon(
                                   FontAwesomeIcons.bone,
                                   size: 36.0,
                                 ),
@@ -273,7 +287,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                             highlightColor: Colors.transparent,
                             onTap: () async {
                               context.pushNamed(
-                                'ReadArticle',
+                                ReadArticleWidget.routeName,
                                 queryParameters: {
                                   'articleImage': serializeParam(
                                     'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/med-track-k207uy/assets/b7b2opxuvzp4/nigel-msipa-bKaS5pM4Rak-unsplash.jpg',
@@ -298,7 +312,7 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                               model: _model.pageCardModel4,
                               updateCallback: () => safeSetState(() {}),
                               child: PageCardWidget(
-                                cardIcon: const Icon(
+                                cardIcon: Icon(
                                   Icons.surfing,
                                   size: 36.0,
                                 ),
@@ -308,17 +322,17 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
                               ),
                             ),
                           ),
-                        ].divide(const SizedBox(width: 8.0)),
+                        ].divide(SizedBox(width: 8.0)),
                       ),
                       Container(
                         width: double.infinity,
                         height: 100.0,
-                        decoration: const BoxDecoration(),
+                        decoration: BoxDecoration(),
                       ),
-                    ].divide(const SizedBox(height: 8.0)),
+                    ].divide(SizedBox(height: 8.0)),
                   ),
                 ),
-              ].divide(const SizedBox(height: 16.0)),
+              ].divide(SizedBox(height: 16.0)),
             ),
           ),
         ),

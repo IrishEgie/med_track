@@ -1,5 +1,6 @@
 import '/components/page_card/page_card_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'home_widget.dart' show HomeWidget;
 import 'package:flutter/material.dart';
 
@@ -12,15 +13,12 @@ class HomeModel extends FlutterFlowModel<HomeWidget> {
   late PageCardModel pageCardModel2;
   // Model for PageCard component.
   late PageCardModel pageCardModel3;
-  // Model for PageCard component.
-  late PageCardModel pageCardModel4;
 
   @override
   void initState(BuildContext context) {
     pageCardModel1 = createModel(context, () => PageCardModel());
     pageCardModel2 = createModel(context, () => PageCardModel());
     pageCardModel3 = createModel(context, () => PageCardModel());
-    pageCardModel4 = createModel(context, () => PageCardModel());
   }
 
   @override
@@ -28,6 +26,5 @@ class HomeModel extends FlutterFlowModel<HomeWidget> {
     pageCardModel1.dispose();
     pageCardModel2.dispose();
     pageCardModel3.dispose();
-    pageCardModel4.dispose();
   }
 }
